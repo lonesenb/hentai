@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+	<meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>001牢狱之灾 - 大奉打更人 - 漫画之家</title>
+    <meta name="referrer" content="no-referrer">
+    <style>
+        :root { --bar-bg: rgba(15, 15, 15, 0.98); --accent: #f5a623; }
+        body { margin: 0; background-color: #121212; color: #eee; font-family: sans-serif; overflow-x: hidden; -webkit-tap-highlight-color: transparent; }
+
+        /* --- 🚀 工具栏 --- */
+        .ui-bar { position: fixed; left: 0; width: 100%; background: var(--bar-bg); z-index: 1000; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); display: flex; align-items: center; box-sizing: border-box; visibility: hidden; opacity: 0; }
+        .top-bar { top: 0; height: 50px; transform: translateY(-100%); border-bottom: 1px solid #222; padding: 0 15px; }
+        .bottom-bar { bottom: 0; height: 70px; transform: translateY(100%); border-top: 1px solid #222; justify-content: space-between; padding: 0 10px; }
+        .ui-bar.active { transform: translateY(0); visibility: visible; opacity: 1; }
+        
+        .ui-bar a, .ui-bar span, .ctrl-btn { color: #fff; text-decoration: none; font-size: 13px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: center; min-width: 45px; height: 100%; }
+        .title { flex: 1; text-align: center; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 10px; font-size: 15px; color: var(--accent); }
+
+        /* 页码选择器 */
+        .page-select-wrapper { 
+            position: relative; background: #333; height: 36px; padding: 0 12px; border-radius: 18px; 
+            display: flex; align-items: center; justify-content: center; border: 1px solid #444;
+        }
+        #pageLabel { font-size: 14px; font-weight: 900; color: #fff; pointer-events: none; }
+        #pageSelector { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; appearance: none; -webkit-appearance: none; }
+
+        .ctrl-group { display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+        .ctrl-group span { height: auto; font-size: 11px; color: #aaa; }
+        .ctrl-group b { font-size: 12px; color: #fff; }
+
+        /* --- 📖 阅读区域 --- */
+        #reader-container { width: 100%; max-width: 900px; margin: 0 auto; min-height: 100vh; transition: max-width 0.3s; }
+        
+        /* 🚀 宽屏模式：当启用时，取消 900px 限制 */
+        body.wide-mode #reader-container { max-width: 100%; }
+
+        .img-placeholder {
+            position: relative; width: 100%; min-height: 400px; background: #1a1a1a;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .spinner {
+            width: 35px; height: 35px; border: 3px solid rgba(245, 166, 35, 0.1);
+            border-top: 3px solid var(--accent); border-radius: 50%;
+            animation: spin 0.8s linear infinite; position: absolute; z-index: 1;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .manga-img { 
+            width: 100%; display: block; margin: 0 auto; transition: opacity 0.5s; 
+            opacity: 0; position: relative; z-index: 2; 
+        }
+        .manga-img.loaded { opacity: 1; }
+        .manga-img.loaded + .spinner { display: none; }
+
+        /* 🚀 书本模式优化：宽屏时允许滚动查看长图文字 */
+        .mode-book #reader-container { max-width: none; }
+        .mode-book .img-placeholder { height: 100vh; min-height: auto; background: #000; overflow-y: auto; }
+        .mode-book .manga-img { max-height: 100vh; width: auto; max-width: 100%; object-fit: contain; display: none; }
+        
+        /* 宽屏+书本模式：文字最大化 */
+        body.wide-mode.mode-book .manga-img { max-height: none; width: 100%; }
+
+        .mode-book .manga-img.active { display: block; }
+
+        .mode-btn { background: var(--accent); color: #000 !important; border: none; padding: 7px 12px; border-radius: 20px; font-weight: bold; font-size: 12px; margin: 0 2px; }
+        
+        /* 点击层：确保双指缩放时不被干扰 */
+        #click-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 50; display: flex; pointer-events: none; }
+        .side-zone, .center-zone { height: 100%; pointer-events: auto; }
+        .side-zone { width: 30%; }
+        .center-zone { width: 40%; }
+        
+        .page-counter { position: fixed; bottom: 85px; right: 15px; background: rgba(0,0,0,0.7); padding: 4px 12px; border-radius: 15px; font-size: 12px; z-index: 60; pointer-events: none; border: 1px solid rgba(255,255,255,0.1); }
+    </style>
+</head>
+<body class="mode-scroll">
+
+    <div class="ui-bar top-bar" id="topBar">
+        <a href="/comic/162496">⬅ 返回</a>
+        <div class="title">大奉打更人</div>
+        <a href="/">首页</a>
+    </div>
+
+    <div class="ui-bar bottom-bar" id="bottomBar">
+        <span onclick="changeChapter('prev')">上一章</span>
+        
+        <div class="ctrl-group">
+            <span onclick="scrollToTop()">▲ <b>到顶部</b></span>
+            <span onclick="scrollToEnd()">▼ <b>到底部</b></span>
+        </div>
+
+        <div style="display: flex; align-items: center;">
+            <button class="mode-btn" onclick="toggleWideMode()" id="zoomBtn">放大</button>
+            <button class="mode-btn" onclick="toggleMode()">翻页</button>
+        </div>
+
+        <div class="page-select-wrapper">
+            <span id="pageLabel">1 / 30</span>
+            <select id="pageSelector" onchange="jumpToPage(this.value)">
+                
+                <option value="0">1 / 30</option>
+                
+                <option value="1">2 / 30</option>
+                
+                <option value="2">3 / 30</option>
+                
+                <option value="3">4 / 30</option>
+                
+                <option value="4">5 / 30</option>
+                
+                <option value="5">6 / 30</option>
+                
+                <option value="6">7 / 30</option>
+                
+                <option value="7">8 / 30</option>
+                
+                <option value="8">9 / 30</option>
+                
+                <option value="9">10 / 30</option>
+                
+                <option value="10">11 / 30</option>
+                
+                <option value="11">12 / 30</option>
+                
+                <option value="12">13 / 30</option>
+                
+                <option value="13">14 / 30</option>
+                
+                <option value="14">15 / 30</option>
+                
+                <option value="15">16 / 30</option>
+                
+                <option value="16">17 / 30</option>
+                
+                <option value="17">18 / 30</option>
+                
+                <option value="18">19 / 30</option>
+                
+                <option value="19">20 / 30</option>
+                
+                <option value="20">21 / 30</option>
+                
+                <option value="21">22 / 30</option>
+                
+                <option value="22">23 / 30</option>
+                
+                <option value="23">24 / 30</option>
+                
+                <option value="24">25 / 30</option>
+                
+                <option value="25">26 / 30</option>
+                
+                <option value="26">27 / 30</option>
+                
+                <option value="27">28 / 30</option>
+                
+                <option value="28">29 / 30</option>
+                
+                <option value="29">30 / 30</option>
+                
+            </select>
+        </div>
+
+        <span onclick="changeChapter('next')">下一章</span>
+    </div>
+
+    <div class="page-counter" id="floatCounter">1 / 30</div>
+
+    <div id="click-overlay">
+        <div class="side-zone" onclick="prevPage()"></div>
+        <div class="center-zone" onclick="toggleUI()"></div>
+        <div class="side-zone" onclick="nextPage()"></div>
+    </div>
+
+    <div id="reader-container">
+        
+        <div class="img-placeholder">
+            <img 
+                 src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/1.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img active" 
+                data-index="0" 
+                alt="P1" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/2.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="1" 
+                alt="P2" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/3.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="2" 
+                alt="P3" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/4.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="3" 
+                alt="P4" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/5.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="4" 
+                alt="P5" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/6.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="5" 
+                alt="P6" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/7.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="6" 
+                alt="P7" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/8.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="7" 
+                alt="P8" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/9.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="8" 
+                alt="P9" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/10.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="9" 
+                alt="P10" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/11.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="10" 
+                alt="P11" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/12.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="11" 
+                alt="P12" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/13.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="12" 
+                alt="P13" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/14.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="13" 
+                alt="P14" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/15.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="14" 
+                alt="P15" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/16.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="15" 
+                alt="P16" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/17.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="16" 
+                alt="P17" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/18.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="17" 
+                alt="P18" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/19.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="18" 
+                alt="P19" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/20.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="19" 
+                alt="P20" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/21.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="20" 
+                alt="P21" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/22.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="21" 
+                alt="P22" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/23.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="22" 
+                alt="P23" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://s1.bzcdn.net/scomic/dafengdagengren-chuyingshe/0/2-gjl1/24.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="23" 
+                alt="P24" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://static-tw.baozimh.com/cover/kongbushoujiyouxi-zhongmantongchuang.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="24" 
+                alt="P25" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://static-tw.baozimh.com/cover/niwodeyueding-youye.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="25" 
+                alt="P26" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://static-tw.baozimh.com/cover/jinhualuoxuan-xiongmaorenmanhua.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="26" 
+                alt="P27" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://static-tw.baozimh.com/cover/ganraoyinsu-tangbaohtb.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="27" 
+                alt="P28" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://static-tw.baozimh.com/cover/shiaiangel-jiadijunye.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="28" 
+                alt="P29" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+        <div class="img-placeholder">
+            <img 
+                 src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-src="https://static-tw.baozimh.com/cover/cikexintiaoyingzhichuanqi-ubisoft.jpg" 
+                referrerpolicy="no-referrer" 
+                class="manga-img " 
+                data-index="29" 
+                alt="P30" 
+                onload="this.classList.add('loaded')"
+            >
+            <div class="spinner"></div>
+        </div>
+        
+    </div>
+
+    <script>
+        const images = document.querySelectorAll('.manga-img');
+        const topBar = document.getElementById('topBar');
+        const bottomBar = document.getElementById('bottomBar');
+        const floatCounter = document.getElementById('floatCounter');
+        const pageLabel = document.getElementById('pageLabel');
+        const pageSelector = document.getElementById('pageSelector');
+        const zoomBtn = document.getElementById('zoomBtn');
+        
+        let currentIndex = 0;
+        let isScrollMode = true;
+        let isWideMode = false;
+        let uiTimer = null;
+
+        const PREV_CHAPTER_ID = "None"; 
+        const NEXT_CHAPTER_ID = "9397281";
+
+        // 🚀 新增：切换宽屏模式
+        function toggleWideMode() {
+            isWideMode = !isWideMode;
+            document.body.classList.toggle('wide-mode', isWideMode);
+            zoomBtn.innerText = isWideMode ? "适应" : "放大";
+            if (isScrollMode) {
+                // 切换时保持当前位置
+                images[currentIndex].scrollIntoView();
+            }
+        }
+
+        function changeChapter(dir) {
+            const targetId = (dir === 'next') ? NEXT_CHAPTER_ID : PREV_CHAPTER_ID;
+            if (targetId && targetId !== "None" && targetId !== "") {
+                window.location.href = "/chapter/" + targetId;
+            } else {
+                alert(dir === 'next' ? "已经是最后一章了" : "已经是第一章了");
+            }
+        }
+
+        function jumpToPage(index) {
+            currentIndex = parseInt(index);
+            const targetImg = images[currentIndex];
+            if (targetImg.dataset.src) {
+                targetImg.src = targetImg.dataset.src;
+                targetImg.removeAttribute('data-src');
+            }
+            if (isScrollMode) {
+                targetImg.scrollIntoView({ behavior: 'auto' });
+            }
+            updatePageDisplay();
+            setTimeout(() => { topBar.classList.remove('active'); bottomBar.classList.remove('active'); }, 300);
+        }
+
+        function scrollToTop() { window.scrollTo({ top: 0, behavior: 'smooth' }); }
+        function scrollToEnd() { window.scrollTo({ top: document.body.scrollHeight, behavior: 'smooth' }); }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === "ArrowRight") nextPage();
+            if (e.key === "ArrowLeft") prevPage();
+            if (e.key === "ArrowUp") window.scrollBy({ top: -300, behavior: 'smooth' });
+            if (e.key === "ArrowDown") window.scrollBy({ top: 300, behavior: 'smooth' });
+        });
+
+        const imageObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const img = entry.target;
+                    if (img.dataset.src) { 
+                        img.src = img.dataset.src; 
+                        img.removeAttribute('data-src'); 
+                    }
+                    imageObserver.unobserve(img);
+                }
+            });
+        }, { rootMargin: '1500px 0px' });
+        document.querySelectorAll('.manga-img[data-src]').forEach(img => imageObserver.observe(img));
+
+        function toggleUI() {
+            const isActive = topBar.classList.contains('active');
+            clearTimeout(uiTimer);
+            if (!isActive) {
+                topBar.classList.add('active'); bottomBar.classList.add('active');
+                uiTimer = setTimeout(() => { topBar.classList.remove('active'); bottomBar.classList.remove('active'); }, 5000);
+            } else {
+                topBar.classList.remove('active'); bottomBar.classList.remove('active');
+            }
+        }
+
+        function toggleMode() {
+            isScrollMode = !isScrollMode;
+            document.body.className = isScrollMode ? 'mode-scroll' : 'mode-book';
+            if (isWideMode) document.body.classList.add('wide-mode'); // 保持宽屏状态
+
+            const placeholders = document.querySelectorAll('.img-placeholder');
+            if (!isScrollMode) {
+                placeholders.forEach((ph, i) => ph.style.display = (i === currentIndex) ? 'flex' : 'none');
+                window.scrollTo(0, 0);
+            } else {
+                placeholders.forEach(ph => ph.style.display = 'flex');
+                images[currentIndex].scrollIntoView();
+            }
+            updatePageDisplay();
+        }
+
+        function updatePageDisplay() {
+            const text = `${currentIndex + 1} / ${images.length}`;
+            floatCounter.innerText = text;
+            pageLabel.innerText = text;
+            pageSelector.value = currentIndex;
+            if (!isScrollMode) {
+                const placeholders = document.querySelectorAll('.img-placeholder');
+                placeholders.forEach((ph, i) => {
+                    ph.style.display = (i === currentIndex) ? 'flex' : 'none';
+                    const img = images[i];
+                    img.classList.toggle('active', i === currentIndex);
+                    if (i === currentIndex && img.dataset.src) {
+                        img.src = img.dataset.src;
+                        img.removeAttribute('data-src');
+                    }
+                });
+            }
+        }
+
+        function nextPage() {
+            if (isScrollMode) {
+                window.scrollBy({ top: window.innerHeight * 0.75, behavior: 'smooth' });
+            } else {
+                if (currentIndex < images.length - 1) { currentIndex++; updatePageDisplay(); }
+                else { changeChapter('next'); }
+            }
+        }
+
+        function prevPage() {
+            if (isScrollMode) {
+                window.scrollBy({ top: -window.innerHeight * 0.75, behavior: 'smooth' });
+            } else {
+                if (currentIndex > 0) { currentIndex--; updatePageDisplay(); }
+                else { changeChapter('prev'); }
+            }
+        }
+
+        window.addEventListener('scroll', () => {
+            if (isScrollMode && images.length > 0) {
+                let current = 0;
+                images.forEach((img, i) => {
+                    const rect = img.getBoundingClientRect();
+                    if (rect.top < window.innerHeight / 2) current = i;
+                });
+                if (currentIndex !== current) { currentIndex = current; updatePageDisplay(); }
+            }
+        });
+    </script>
+</body>
+</html>

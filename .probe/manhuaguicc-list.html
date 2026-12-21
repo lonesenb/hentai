@@ -1,0 +1,1467 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <title>最近更新 - 追番必看 - 漫画之家</title>
+    <meta name="referrer" content="no-referrer">
+    <style>
+        /* --- 🎨 基礎樣式與變量系統 --- */
+        :root {
+            --bg-body: #f4f6fa; --bg-header: #ffffff; --bg-card: #ffffff;
+            --text-main: #212529; --text-mute: #999999; --text-nav: #666666;
+            --border-color: #eeeeee; --accent-color: #f5a623;
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #121212; --bg-header: #1e1e1e; --bg-card: #242424;
+            --text-main: #e0e0e0; --text-mute: #888888; --text-nav: #cccccc;
+            --border-color: #333333;
+        }
+
+        body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background-color: var(--bg-body); color: var(--text-main); transition: background-color 0.3s; }
+        * { box-sizing: border-box; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- 📦 內容佈局 --- */
+        .container { max-width: 1200px; margin: 20px auto; padding: 0 15px; min-height: 75vh; }
+        .section-title { font-size: 18px; border-left: 4px solid var(--accent-color); padding-left: 10px; font-weight: bold; margin-bottom: 20px; color: var(--text-main); }
+        
+        .update-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+        @media (min-width: 768px) { .update-grid { grid-template-columns: repeat(6, 1fr); gap: 20px; } }
+        
+        .update-card { background: var(--bg-card); border-radius: 8px; overflow: hidden; text-decoration: none; display: block; position: relative; box-shadow: 0 2px 5px rgba(0,0,0,0.05); transition: 0.3s; border: 1px solid var(--border-color); }
+        .update-card:hover { transform: translateY(-5px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        
+        .update-cover { width: 100%; padding-top: 133%; position: relative; background: #eee; }
+        .update-cover img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; }
+        
+        /* 🚀 優化標籤：在暗黑模式下依然鮮艷 */
+        .time-tag { position: absolute; top: 5px; left: 5px; background: var(--accent-color); color: #fff; font-size: 10px; padding: 2px 6px; border-radius: 2px; font-weight: bold; z-index: 1; }
+        
+        .update-info { padding: 8px; }
+        .update-title { font-size: 13px; color: var(--text-main); font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-bottom: 4px; }
+        .update-chap { font-size: 11px; color: var(--accent-color); font-weight: 500; }
+    </style>
+</head>
+<body>
+    <script>
+        /* 避免頁面跳轉時的夜間模式閃爍 */
+        if (localStorage.getItem('manga-theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
+
+    <style>
+    /* 🚀 基礎佈局 */
+    .site-header { background: var(--bg-header); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; padding: 10px 0; }
+    .header-container { max-width: 1200px; margin: 0 auto; padding: 0 15px; display: flex; align-items: center; justify-content: space-between; }
+    
+    .logo { font-size: 20px; font-weight: 900; color: var(--accent-color); display: flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+    
+    /* 🔍 搜尋框：在 Logo 與 右側工具區之間平分空間 */
+    .search-form { 
+        flex: 1; max-width: 400px; display: flex; 
+        background: var(--bg-body); border-radius: 20px; 
+        padding: 5px 15px; border: 1px solid var(--border-color); margin: 0 20px; 
+    }
+    .search-form input { flex: 1; border: none; background: transparent; padding: 5px; outline: none; color: var(--text-main); font-size: 14px; }
+    .search-form button { border: none; background: transparent; cursor: pointer; font-size: 16px; color: #999; }
+
+    /* 🎯 右側工具區容器 (包含導航與月亮) */
+    .header-right { display: flex; align-items: center; gap: 15px; }
+
+    /* 💻 PC 端導航連結 */
+    .nav-links { display: flex; gap: 5px; align-items: center; }
+    .nav-links a { color: var(--text-nav); font-size: 14px; font-weight: bold; padding: 8px 12px; border-radius: 8px; text-decoration: none; white-space: nowrap; }
+    .nav-links a:hover { background: #fff3cd; color: var(--accent-color); }
+
+    /* 🌙 夜間模式按鈕：PC 端與行動端共用樣式 */
+    .tool-btn { 
+        background: transparent; border: none; font-size: 18px; 
+        cursor: pointer; padding: 8px; color: var(--accent-color);
+        display: flex; align-items: center; justify-content: center;
+        transition: transform 0.2s;
+    }
+    .tool-btn:hover { transform: scale(1.1); }
+
+    /* 📱 行動端漢堡選單按鈕 */
+    .menu-toggle { background: none; border: none; cursor: pointer; padding: 10px; display: none; }
+    .menu-toggle span { display: block; width: 22px; height: 2.5px; background: var(--accent-color); margin: 4px 0; transition: 0.3s; border-radius: 2px; }
+
+    @media (max-width: 768px) {
+        .header-container { flex-wrap: wrap; }
+        .menu-toggle { display: block; order: 2; }
+        .logo { order: 1; }
+        
+        /* 🚀 行動端月亮按鈕依然放在漢堡左邊 */
+        .tool-btn { order: 1; }
+        .header-right { gap: 0; order: 2; }
+
+        .nav-links { 
+            position: absolute; top: 100%; left: 0; right: 0; 
+            background: var(--bg-header); flex-direction: column; display: none; 
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1); border-top: 1px solid var(--border-color);
+            align-items: center; padding: 5px 0;
+        }
+        .nav-links.active { display: flex; }
+        .nav-links a { width: 100%; text-align: center; padding: 12px 0; border-bottom: 1px solid var(--border-color); }
+        .nav-links a:last-child { border-bottom: none; }
+        
+        .search-form { order: 3; flex: 1 1 100%; max-width: 100%; margin: 10px 0 5px 0; }
+    }
+</style>
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="/" class="logo">📚 <span>漫画之家</span></a>
+        
+        <form action="/search" method="get" class="search-form">
+            <input type="text" name="q" placeholder="搜索漫画或作者..." value="">
+            <button type="submit">🔍</button>
+        </form>
+
+        <div class="header-right">
+            <nav class="nav-links" id="navLinks">
+                <a href="/category">漫画分类</a>
+                <a href="/top">排行榜单</a>
+                <a href="/update">最近更新</a>
+            </nav>
+
+            <button class="tool-btn" onclick="toggleTheme()" title="切换夜间模式">🌙</button>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+    <div class="container">
+        <div class="section-title">⚡ 最近连载更新</div>
+        <div class="update-grid">
+            
+            <a href="/comic/dafengdagengren" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/54/c0/345797_Vv00e.jpg" referrerpolicy="no-referrer" alt="大奉打更人"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">大奉打更人</div>
+                    <div class="update-chap">更新至通知</div>
+                </div>
+            </a>
+            
+            <a href="/comic/jinguzhiri" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/8e/de/655554_eMZU1.jpg" referrerpolicy="no-referrer" alt="禁锢之日"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">禁锢之日</div>
+                    <div class="update-chap">更新至070 让人嫉妒到爆炸的奖励</div>
+                </div>
+            </a>
+            
+            <a href="/comic/yirenzhixia" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/81/5a/175459_RAH87.jpg" referrerpolicy="no-referrer" alt="一人之下"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">一人之下</div>
+                    <div class="update-chap">更新至一人之下元宵节小福利！</div>
+                </div>
+            </a>
+            
+            <a href="/comic/douluodalu4zhongjidouluo" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/d0/04/304478_75szw.jpg" referrerpolicy="no-referrer" alt="斗罗大陆4终极斗罗"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">斗罗大陆4终极斗罗</div>
+                    <div class="update-chap">更新至钱磊成神</div>
+                </div>
+            </a>
+            
+            <a href="/comic///example.com/zzt" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="//example.com/p.png" referrerpolicy="no-referrer" alt="ZZT2216JS2"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">ZZT2216JS2</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/zzc2197" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="http://186.241.115.148:18099/p.png" referrerpolicy="no-referrer" alt="zzc2197"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">zzc2197</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194756" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="http://186.241.115.148:18082/i.example.com@x/nat.txt" referrerpolicy="no-referrer" alt="i1792p"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">i1792p</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/zzx2197x" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="http://186.241.115.148:18099/x.png" referrerpolicy="no-referrer" alt="zzx2197&#34;&gt;&lt;img src=x onerror=alert(1)&gt;"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">zzx2197&#34;&gt;&lt;img src=x onerror=alert(1)&gt;</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/zzn102" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="http://186.241.115.148:18099/c3.png" referrerpolicy="no-referrer" alt="zzn102"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">zzn102</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/http://186.241.115.148:1903/yname_test" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="http://186.241.115.148:1903/yname_pic" referrerpolicy="no-referrer" alt="p1903yn40"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">p1903yn40</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/zzinj2158" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="x&#34; onerror=&#34;alert(2158)" referrerpolicy="no-referrer" alt="zzinj2158"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">zzinj2158</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/zzcapt2158" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="http://186.241.115.149:18099/capA2158" referrerpolicy="no-referrer" alt="zzcapt2158"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">zzcapt2158</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/ee2158v" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="http://127.0.0.1:8000/probe" referrerpolicy="no-referrer" alt="ee2158v"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">ee2158v</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/z1927t2" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://x/a.jpg" referrerpolicy="no-referrer" alt="z1927t2"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">z1927t2</div>
+                    <div class="update-chap">è¿è½½ä¸­</div>
+                </div>
+            </a>
+            
+            <a href="/comic/xinzhelonghumen" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/9a/4c/553645_6dg22.jpg" referrerpolicy="no-referrer" alt="新着龙虎门"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">新着龙虎门</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194807" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://evil.example/D1.jpg" referrerpolicy="no-referrer" alt="i1855probeD"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">i1855probeD</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194774" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="javascript:alert(1845)" referrerpolicy="no-referrer" alt="x1845_pic"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">x1845_pic</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/xingchenyuwo" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/6a/49/356484_KPQ2r.jpg" referrerpolicy="no-referrer" alt="星辰于我"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">星辰于我</div>
+                    <div class="update-chap">更新至童话小剧场①</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194751" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://x/a.jpg" referrerpolicy="no-referrer" alt="i1784sq"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">i1784sq</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/ssrfp83b" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="http://186.241.115.148:18083/z2.png" referrerpolicy="no-referrer" alt="ssrfp83b"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">ssrfp83b</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194712" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="http://186.241.115.148:18083/zzz.png" referrerpolicy="no-referrer" alt="t1788"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">t1788</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194618" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="EEEEEEEEEEEEEEE" referrerpolicy="no-referrer" alt="sfl2_pic_15"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">sfl2_pic_15</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/sm1788b_302" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="http://186.241.115.148:18081/302" referrerpolicy="no-referrer" alt="sm1788b_302"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">sm1788b_302</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/sw1788goto" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="http://example.com%2f@186.241.115.148:18080/probe1788.txt" referrerpolicy="no-referrer" alt="sw1788goto"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">sw1788goto</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194609" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="EEEEEEEEEEEEEEEEEEEEEEEEEEEEEE" referrerpolicy="no-referrer" alt="sfl1783_pic_30"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">sfl1783_pic_30</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194600" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="EEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE" referrerpolicy="no-referrer" alt="fl1783_pic_120"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">fl1783_pic_120</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/x1793361133" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://example.com/x1793361133.jpg" referrerpolicy="no-referrer" alt="x1793361133"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">x1793361133</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194544" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://i.example.com/17.jpg &#34; onerror=&#34;alert(1782)" referrerpolicy="no-referrer" alt="Xw1782"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">Xw1782</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194543" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://i.example.com/16.jpg\&#34; onerror=\&#34;alert(1782)" referrerpolicy="no-referrer" alt="Xv1782"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">Xv1782</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194542" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://i.example.com/8.jpg x=1" referrerpolicy="no-referrer" alt="Xk1782"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">Xk1782</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194541" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://i.example.com/8.jpg x=1" referrerpolicy="no-referrer" alt="Xp1782"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">Xp1782</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194540" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://i.example.com/5.jpg onerror=alert(1782)" referrerpolicy="no-referrer" alt="Xn1782"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">Xn1782</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194538" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://i.example.com/1.jpg onerror=alert(1782)" referrerpolicy="no-referrer" alt="Xq1782"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">Xq1782</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194533" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://i.example.com/1.jpg onerror=alert(1782)" referrerpolicy="no-referrer" alt="Xz1782"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">Xz1782</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194532" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="&#34;&gt;&lt;svg onload=alert(1782)&gt;" referrerpolicy="no-referrer" alt="Xf1782"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">Xf1782</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194531" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="x&#34; srcset=&#34;1 1x&#34; onerror=&#34;alert(1782)" referrerpolicy="no-referrer" alt="Xe1782"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">Xe1782</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194529" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="javascript:alert(document.domain)" referrerpolicy="no-referrer" alt="Xc1782"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">Xc1782</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/Yn1782&lt;b&gt;y&lt;/b&gt;" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="javascript:alert(1782)" referrerpolicy="no-referrer" alt="Xa1782&lt;img src=x onerror=alert(1782)&gt;"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">Xa1782&lt;img src=x onerror=alert(1782)&gt;</div>
+                    <div class="update-chap">Se1782&lt;b&gt;s&lt;/b&gt;</div>
+                </div>
+            </a>
+            
+            <a href="/comic/yn" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://example.com/a.jpg" referrerpolicy="no-referrer" alt="xssprobe1782a"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">xssprobe1782a</div>
+                    <div class="update-chap">s1</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194524" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://example.com/a&#34; onerror=&#34;alert(1) x=&#34;" referrerpolicy="no-referrer" alt="attr13074"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">attr13074</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194523" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://example.com/x.jpg" referrerpolicy="no-referrer" alt="rnd15072"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">rnd15072</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/xss20203" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://example.com/xss20203.jpg" referrerpolicy="no-referrer" alt="xss20203"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">xss20203</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194521" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://example.com/vd2565324459.jpg" referrerpolicy="no-referrer" alt="vd2565324459"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">vd2565324459</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194520" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://example.com/pk1224712721.jpg" referrerpolicy="no-referrer" alt="pk1224712721"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">pk1224712721</div>
+                    <div class="update-chap">连载中</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194438" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://static-tw.baozimh.com/cover/chaoxihuanxiangfengtidudejianniangmanhua-xiangfengsandahaokitidu.jpg?w=285&amp;h=375&amp;q=100" referrerpolicy="no-referrer" alt="超喜歡祥鳳提督的艦娘漫畫"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">超喜歡祥鳳提督的艦娘漫畫</div>
+                    <div class="update-chap">更新至第674话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/jiandieguojiajia" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/c6/ab/279379_Bjc7O.jpg" referrerpolicy="no-referrer" alt="间谍过家家"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">间谍过家家</div>
+                    <div class="update-chap">更新至第话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194469" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/5f/64/56373_8Fg43.jpg" referrerpolicy="no-referrer" alt="我家的街貓"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">我家的街貓</div>
+                    <div class="update-chap">更新至第868话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194464" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://static-tw.baozimh.com/cover/muyaoridefuluoduo-shiheizhengshu.jpg?w=285&amp;h=375&amp;q=100" referrerpolicy="no-referrer" alt="木曜日的弗羅多"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">木曜日的弗羅多</div>
+                    <div class="update-chap">更新至达芬奇番外</div>
+                </div>
+            </a>
+            
+            <a href="/comic/yaoshenji" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/ca/c6/306709_x6qM8.jpg" referrerpolicy="no-referrer" alt="妖神记"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">妖神记</div>
+                    <div class="update-chap">更新至圣诞贺图</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194472" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/ca/61/318560_hqdFM.jpg" referrerpolicy="no-referrer" alt="星期一的豐滿"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">星期一的豐滿</div>
+                    <div class="update-chap">更新至比村合作本</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194485" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://static-tw.baozimh.com/cover/jiuzhizejing-razuueruximulasswellximu.jpg?w=285&amp;h=375&amp;q=100" referrerpolicy="no-referrer" alt="酒之仄徑"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">酒之仄徑</div>
+                    <div class="update-chap">更新至重制最终话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194519" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/d5/cc/262151_54jjR.jpg" referrerpolicy="no-referrer" alt="FAIRY TAIL魔導少年+"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">FAIRY TAIL魔導少年+</div>
+                    <div class="update-chap">更新至妖精们的圣诞节</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194518" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/c3/5a/281418_DXoA7.jpg" referrerpolicy="no-referrer" alt="摩緒"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">摩緒</div>
+                    <div class="update-chap">更新至第340话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194474" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://static-tw.baozimh.com/cover/weilian-guweizhizhi.jpg?w=285&amp;h=375&amp;q=100" referrerpolicy="no-referrer" alt="僞戀"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">僞戀</div>
+                    <div class="update-chap">更新至伪恋×乌龙派出所</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194412" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/d3/45/477180_I9dd9.jpg" referrerpolicy="no-referrer" alt="罪与罚(全年龄版)"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">罪与罚(全年龄版)</div>
+                    <div class="update-chap">更新至第57话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194473" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/44/0b/114189_nYJyf.jpg" referrerpolicy="no-referrer" alt="擅長捉弄的（原）高木同學"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">擅長捉弄的（原）高木同學</div>
+                    <div class="update-chap">更新至(原)高木同学 番外篇</div>
+                </div>
+            </a>
+            
+            <a href="/comic/lihunshitiaojian" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/79/81/486208_92bL8.jpg" referrerpolicy="no-referrer" alt="离婚是条件"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">离婚是条件</div>
+                    <div class="update-chap">更新至第51话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/quanbudoushinidecuo" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/b8/d1/388241_SHnwX.jpg" referrerpolicy="no-referrer" alt="全部都是你的错"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">全部都是你的错</div>
+                    <div class="update-chap">更新至第28话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/wickedspot" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/21/21/528540_ml515.jpg" referrerpolicy="no-referrer" alt="Wicked Spot"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">Wicked Spot</div>
+                    <div class="update-chap">更新至休刊插畫(7.5)</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194449" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/a8/86/515947_Eepet.jpg" referrerpolicy="no-referrer" alt="カコミスル老師四格合集"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">カコミスル老師四格合集</div>
+                    <div class="update-chap">更新至小山</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194492" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/dd/3b/272351_l07i8.jpg" referrerpolicy="no-referrer" alt="拳願奧米迦"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">拳願奧米迦</div>
+                    <div class="update-chap">更新至第373话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194453" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/85/dc/180060_oaza9.jpg" referrerpolicy="no-referrer" alt="在魔王城說晚安"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">在魔王城說晚安</div>
+                    <div class="update-chap">更新至推图日记</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194441" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/1c/21/55176_e8j4x.jpg" referrerpolicy="no-referrer" alt="逆轉監督GIANT KILLING"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">逆轉監督GIANT KILLING</div>
+                    <div class="update-chap">更新至第687话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194463" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/b1/13/27814_GoN8C.jpg" referrerpolicy="no-referrer" alt="艾瑪"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">艾瑪</div>
+                    <div class="update-chap">更新至短片觉醒</div>
+                </div>
+            </a>
+            
+            <a href="/comic/guanyuwozhuanshenghouchengweishilaimudenajianshi" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/37/78/212728_W026x.jpg" referrerpolicy="no-referrer" alt="关于我转生后成为史莱姆的那件事"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">关于我转生后成为史莱姆的那件事</div>
+                    <div class="update-chap">更新至第144话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/yiquanchaoren" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/6f/a2/55911_n7jf7.jpg" referrerpolicy="no-referrer" alt="一拳超人"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">一拳超人</div>
+                    <div class="update-chap">更新至库巴姬</div>
+                </div>
+            </a>
+            
+            <a href="/comic/doupocangkong" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/ba/86/310054_CYric.jpg" referrerpolicy="no-referrer" alt="斗破苍穹"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">斗破苍穹</div>
+                    <div class="update-chap">更新至月票活动获奖名单</div>
+                </div>
+            </a>
+            
+            <a href="/comic/hanghaiwang" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/8e/a0/225443_GKGKZ.jpg" referrerpolicy="no-referrer" alt="航海王"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">航海王</div>
+                    <div class="update-chap">更新至第1185话 甭管了</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194514" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/2b/8b/196774_h4kth.jpg" referrerpolicy="no-referrer" alt="致不滅的你"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">致不滅的你</div>
+                    <div class="update-chap">更新至第200.1话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/jinrouren" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/7c/f3/48107_IEtC1.jpg" referrerpolicy="no-referrer" alt="筋肉人"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">筋肉人</div>
+                    <div class="update-chap">更新至第540话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/wangzhetianxia" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/8b/f8/42435_c45U6.jpg" referrerpolicy="no-referrer" alt="王者天下"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">王者天下</div>
+                    <div class="update-chap">更新至番外</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194451" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/66/81/211220_Gx9Ip.jpg" referrerpolicy="no-referrer" alt="海賊王"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">海賊王</div>
+                    <div class="update-chap">更新至第1185话 甭管了</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194446" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/74/18/40643_zrCWC.jpg" referrerpolicy="no-referrer" alt="新網球王子"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">新網球王子</div>
+                    <div class="update-chap">更新至第476话 强大的秘密</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194452" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/cb/cb/565_pWWbW.jpg" referrerpolicy="no-referrer" alt="名偵探柯南"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">名偵探柯南</div>
+                    <div class="update-chap">更新至FILE1165 孤独的杀意</div>
+                </div>
+            </a>
+            
+            <a href="/comic/bluelock" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://static-tw.baozimh.com/cover/bluelock-jinchengzongxingyecunyoujie.jpg?w=285&amp;h=375&amp;q=100" referrerpolicy="no-referrer" alt="BLUE LOCK"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">BLUE LOCK</div>
+                    <div class="update-chap">更新至第348话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/nanjiasanjiemei" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/dd/ac/4574_k2N2i.jpg" referrerpolicy="no-referrer" alt="南家三姐妹"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">南家三姐妹</div>
+                    <div class="update-chap">更新至第520话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194484" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://static-tw.baozimh.com/cover/ouxiangdashihuiguniangjuchangwide-bandainamukoentayiteinmesito.jpg?w=285&amp;h=375&amp;q=100" referrerpolicy="no-referrer" alt="偶像大師灰姑娘劇場WIDE☆"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">偶像大師灰姑娘劇場WIDE☆</div>
+                    <div class="update-chap">更新至第698话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/dianjuren" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/b7/65/349615_s1u1b.jpg" referrerpolicy="no-referrer" alt="电锯人"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">电锯人</div>
+                    <div class="update-chap">更新至第232话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/wuliandianfeng" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/ed/33/427571_D2HKX.jpg" referrerpolicy="no-referrer" alt="武炼巅峰"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">武炼巅峰</div>
+                    <div class="update-chap">更新至3876 赌命</div>
+                </div>
+            </a>
+            
+            <a href="/comic/qingrennaidagong" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/6b/8a/343534_cGE6K.jpg" referrerpolicy="no-referrer" alt="请忍耐，大公"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">请忍耐，大公</div>
+                    <div class="update-chap">更新至第130话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/mohuijinsheng" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/1a/a7/284976_9FGgH.jpg" referrerpolicy="no-referrer" alt="墨绘今生"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">墨绘今生</div>
+                    <div class="update-chap">更新至第31话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/hemiaodashenhejieba" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/ed/51/611323_1K26B.jpg" referrerpolicy="no-referrer" alt="和喵大神和解吧"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">和喵大神和解吧</div>
+                    <div class="update-chap">更新至第2话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194457" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/ae/77/43563_zC8RP.jpg" referrerpolicy="no-referrer" alt="頭文字D"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">頭文字D</div>
+                    <div class="update-chap">更新至Vol.718 解散仪式</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194443" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/53/e6/64113_DigD7.jpg" referrerpolicy="no-referrer" alt="靈能百分百"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">靈能百分百</div>
+                    <div class="update-chap">更新至肌情</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194498" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/bc/5f/4716_j78UA.jpg" referrerpolicy="no-referrer" alt="銀魂"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">銀魂</div>
+                    <div class="update-chap">更新至第703话 右眼</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194502" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://static-tw.baozimh.com/cover/zhuanshengxianzhedeyishijieshenghuohuodedierzhiyebingchengweishijiezuiqiang-jinxingzhudaofenghuafenghuapengjieseshe.jpg?w=285&amp;h=375&amp;q=100" referrerpolicy="no-referrer" alt="轉生賢者的異世界生活～獲得第二職業併成爲世界最強～"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">轉生賢者的異世界生活～獲得第二職業併成爲世界最強～</div>
+                    <div class="update-chap">更新至73-1 燃尽的大地如此滚烫</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194493" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/ed/8a/167250_s0xx5.jpg" referrerpolicy="no-referrer" alt="熱血江湖"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">熱血江湖</div>
+                    <div class="update-chap">更新至第721话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194440" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/df/4b/654464_67FMU.jpg" referrerpolicy="no-referrer" alt="櫻才學園學生會"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">櫻才學園學生會</div>
+                    <div class="update-chap">更新至番外</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194496" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/a8/86/369799_IxSvz.jpg" referrerpolicy="no-referrer" alt="新著龍虎門"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">新著龍虎門</div>
+                    <div class="update-chap">更新至第1077卷</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194488" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/32/04/67104_6bQZ8.jpg" referrerpolicy="no-referrer" alt="噬謊者"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">噬謊者</div>
+                    <div class="update-chap">更新至第539话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194483" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/a1/01/16703_66666.jpg" referrerpolicy="no-referrer" alt="光速蒙面俠21"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">光速蒙面俠21</div>
+                    <div class="update-chap">更新至第333话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194501" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/b3/1f/129527_zH0Hj.jpg" referrerpolicy="no-referrer" alt="黑色四葉草"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">黑色四葉草</div>
+                    <div class="update-chap">更新至第392话 不明了的结局</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194436" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/78/0b/126201_wNfbw.jpg" referrerpolicy="no-referrer" alt="黑白來看守所"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">黑白來看守所</div>
+                    <div class="update-chap">更新至番外 喜欢的东西推车</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194467" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/f4/2c/24562_2G8G4.jpg" referrerpolicy="no-referrer" alt="黑子的籃球"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">黑子的籃球</div>
+                    <div class="update-chap">更新至NEXT番外篇</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194442" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/38/8c/124660_718nU.jpg" referrerpolicy="no-referrer" alt="黃金神威"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">黃金神威</div>
+                    <div class="update-chap">更新至第314话 大团圆</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194504" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/f0/30/168891_hd9f3.jpg" referrerpolicy="no-referrer" alt="鬼滅之刃"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">鬼滅之刃</div>
+                    <div class="update-chap">更新至第205话 命如长河星辰</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194462" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/d3/b3/284564_lglYk.jpg" referrerpolicy="no-referrer" alt="食戟之靈"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">食戟之靈</div>
+                    <div class="update-chap">更新至番外篇</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194439" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/3e/a1/26879_FfKvv.jpg" referrerpolicy="no-referrer" alt="飆速宅男"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">飆速宅男</div>
+                    <div class="update-chap">更新至第799话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194434" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/9c/27/37584_2j33T.jpg" referrerpolicy="no-referrer" alt="電波教師"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">電波教師</div>
+                    <div class="update-chap">更新至第246话</div>
+                </div>
+            </a>
+            
+            <a href="/comic/194450" class="update-card">
+                <div class="update-cover">
+                    <span class="time-tag">NEW</span>
+                    <img src="https://lain.bgm.tv/pic/cover/l/67/7b/147481_ttOyy.jpg" referrerpolicy="no-referrer" alt="鑽石王牌 act2"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/285x385?text=No+Cover';">
+                </div>
+                <div class="update-info">
+                    <div class="update-title">鑽石王牌 act2</div>
+                    <div class="update-chap">更新至第308话 钻石王牌</div>
+                </div>
+            </a>
+            
+        </div>
+    </div>
+
+    <style>
+    .site-footer { 
+        text-align: center; 
+        padding: 15px;
+        color: var(--text-mute); 
+        font-size: 12px; 
+        border-top: 1px solid var(--border-color); 
+        margin-top: 20px;
+        background: var(--bg-body);
+        line-height: 1.8;
+    }
+    .site-footer a {
+        color: var(--text-mute);
+        text-decoration: none;
+        margin-left: 8px;
+    }
+    .site-footer a:hover {
+        color: var(--accent-color);
+        text-decoration: underline;
+    }
+
+    /* 🚀 移动端右下角悬浮按钮样式 */
+    .mobile-scroll-btn {
+        position: fixed;
+        bottom: 80px; /* 避开可能的浏览器底部栏 */
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(5px);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        z-index: 2000;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        transition: 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: none; /* 默认隐藏，仅移动端 JS 开启 */
+    }
+    
+    @media (max-width: 768px) {
+        .mobile-scroll-btn { display: flex; }
+    }
+</style>
+
+<div id="scrollDownBtn" class="mobile-scroll-btn" onclick="scrollToBottom()">▼</div>
+
+<div class="site-footer">
+    © 2026 
+    
+        漫画柜 (manhuagui.cc)
+    
+    | 极速直连引擎支持 
+    | <a href="/sitemap.xml" target="_blank">网站地图</a>
+</div>
+
+<script>
+    // 1. 夜间模式切换
+    function toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        if (currentTheme === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('manga-theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('manga-theme', 'dark');
+        }
+    }
+
+    // 2. 移动端汉堡选单控制
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const scrollBtn = document.getElementById('scrollDownBtn');
+        
+        // 🚀 关键逻辑：如果在阅读页面，隐藏悬浮按钮
+        if (window.location.pathname.indexOf('/chapter/') !== -1) {
+            if (scrollBtn) scrollBtn.style.display = 'none';
+        }
+
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                menuToggle.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+            document.addEventListener('click', function(e) {
+                if (!menuToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                    menuToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                }
+            });
+        }
+    });
+
+    // 🚀 滚动到底部功能
+    function scrollToBottom() {
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?c00a3d5cb455199a8ece266bbd9f8293";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+</body>
+</html>

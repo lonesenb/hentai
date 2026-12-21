@@ -1,0 +1,227 @@
+[
+ {
+  "key": "mhua5com",
+  "mode": "html",
+  "status": 200,
+  "bytes": 15455,
+  "hrefs": 49,
+  "interesting": 44,
+  "final": "https://mhua5.com/index.php/custom/update"
+ },
+ {
+  "key": "twmangacom",
+  "mode": "html",
+  "status": 200,
+  "bytes": 112113,
+  "hrefs": 118,
+  "interesting": 102,
+  "final": "https://www.twmanga.com/list/new"
+ },
+ {
+  "key": "manhuaguicom",
+  "mode": "json-var",
+  "status": 200,
+  "bytes": 12765,
+  "hrefs": 81,
+  "interesting": 24,
+  "final": "https://m.manhuagui.com/update/"
+ },
+ {
+  "key": "manhuaguicc",
+  "mode": "html",
+  "status": 200,
+  "bytes": 74434,
+  "hrefs": 107,
+  "interesting": 106,
+  "final": "https://manhuagui.cc/update"
+ },
+ {
+  "key": "baozimhorg",
+  "mode": "json-var",
+  "status": 200,
+  "bytes": 42311,
+  "hrefs": 105,
+  "interesting": 89,
+  "final": "https://baozimh.org/manga"
+ },
+ {
+  "key": "rawbakasite",
+  "mode": "html+js-decrypt",
+  "status": 200,
+  "bytes": 55340,
+  "hrefs": 96,
+  "interesting": 85,
+  "final": "https://rawbaka.site/?latest_page=1"
+ },
+ {
+  "key": "dm5com",
+  "mode": "json-var",
+  "status": 200,
+  "bytes": 18257,
+  "hrefs": 75,
+  "interesting": 71,
+  "final": "https://m.dm5.com/manhua-list/"
+ },
+ {
+  "key": "dm9com",
+  "mode": "json-var",
+  "status": 200,
+  "bytes": 18257,
+  "hrefs": 75,
+  "interesting": 71,
+  "final": "https://m.dm5.com/manhua-list/"
+ },
+ {
+  "key": "1kkkcom",
+  "mode": "json-var",
+  "status": 200,
+  "bytes": 17069,
+  "hrefs": 75,
+  "interesting": 71,
+  "final": "https://m.1kkk.com/manhua-list/"
+ },
+ {
+  "key": "mangabzcom",
+  "mode": "json-var",
+  "status": 200,
+  "bytes": 12480,
+  "hrefs": 40,
+  "interesting": 39,
+  "final": "https://www.mangabz.com/manga-list-1-0-0/"
+ },
+ {
+  "key": "yymanhuacom",
+  "mode": "json-var",
+  "status": 200,
+  "bytes": 10988,
+  "hrefs": 41,
+  "interesting": 40,
+  "final": "https://www.yymanhua.com/manga-list-1-0-0/"
+ },
+ {
+  "key": "fumanhuacom",
+  "mode": "json-var",
+  "status": 200,
+  "bytes": 22029,
+  "hrefs": 116,
+  "interesting": 95,
+  "final": "https://www.fumanhua.net/manhua/1/"
+ },
+ {
+  "key": "wnacgcom",
+  "mode": "html",
+  "status": 200,
+  "bytes": 22895,
+  "hrefs": 73,
+  "interesting": 47,
+  "final": "https://www.wnacg.com/albums-index-cate-1.html"
+ },
+ {
+  "key": "manhuayucn",
+  "mode": "spa",
+  "status": 200,
+  "bytes": 54888,
+  "hrefs": 199,
+  "interesting": 170,
+  "final": "https://www.manhuayu88.com/"
+ },
+ {
+  "key": "8comiccom",
+  "mode": "html",
+  "status": 200,
+  "bytes": 56965,
+  "hrefs": 264,
+  "interesting": 227,
+  "final": "https://www.8comic.com/comic/u-1.html"
+ },
+ {
+  "key": "boylovecc",
+  "mode": "spa",
+  "status": 200,
+  "bytes": 1187236,
+  "hrefs": 119,
+  "interesting": 62,
+  "final": "https://boylove.cc/"
+ },
+ {
+  "key": "kanmancom",
+  "mode": "spa",
+  "status": 200,
+  "bytes": 134269,
+  "hrefs": 596,
+  "interesting": 566,
+  "final": "https://www.kanman.com/"
+ },
+ {
+  "key": "kuaikanmanhua",
+  "mode": "spa",
+  "status": 200,
+  "bytes": 192900,
+  "hrefs": 35,
+  "interesting": 22,
+  "final": "https://m.kuaikanmanhua.com/"
+ },
+ {
+  "key": "acqqcom",
+  "mode": "spa",
+  "status": 200,
+  "bytes": 21313,
+  "hrefs": 42,
+  "interesting": 1,
+  "final": "https://m.ac.qq.com/category/index"
+ },
+ {
+  "key": "bilibilicom",
+  "mode": "spa",
+  "status": 200,
+  "bytes": 50130,
+  "hrefs": 66,
+  "interesting": 58,
+  "final": "https://manga.bilibili.com/updates"
+ },
+ {
+  "key": "webtoonszh",
+  "mode": "spa",
+  "status": 200,
+  "bytes": 111961,
+  "hrefs": 142,
+  "interesting": 1,
+  "final": "https://m.webtoons.com/zh-hant/?webtoon-platform-redirect=true"
+ },
+ {
+  "key": "dongmanmanhua",
+  "mode": "spa",
+  "status": 200,
+  "bytes": 205388,
+  "hrefs": 204,
+  "interesting": 127,
+  "final": "https://www.dongmanmanhua.cn/"
+ },
+ {
+  "key": "somancom",
+  "mode": "spa",
+  "status": 200,
+  "bytes": 14961,
+  "hrefs": 19,
+  "interesting": 1,
+  "final": "https://www.soman.com/"
+ },
+ {
+  "key": "mangacopy",
+  "mode": "spa",
+  "status": 200,
+  "bytes": 75234,
+  "hrefs": 0,
+  "interesting": 0,
+  "final": "https://www.mangacopy.com/h5"
+ },
+ {
+  "key": "twmanhuagui",
+  "mode": "json-var",
+  "status": 200,
+  "bytes": 245686,
+  "hrefs": 1547,
+  "interesting": 1429,
+  "final": "https://tw.manhuagui.com/update/"
+ }
+]

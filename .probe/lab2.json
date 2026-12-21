@@ -1,0 +1,5 @@
+[
+ {"tag":"dm9 mobile list","file":"dm9-l2.html","sels":["ul.manga-list-2 li","li.manga-list-2-item","a[href^='/manhua-']","p.manga-list-2-title a","img.manga-list-2-cover-img",".manga-list-2-cover"]},
+ {"tag":"yy list","file":"yy-l1.html","sels":[".manga-i-list-item","a[href$='bz/']",".manga-i-list-title"]},
+ {"tag":"yy chapter","file":"yy-c1.html","sels":["img","#images img"]}
+]

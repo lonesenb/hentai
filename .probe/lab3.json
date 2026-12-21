@@ -1,0 +1,8 @@
+[
+ {"tag":"mhg list","file":"manhuaguicom-list.html","sels":["#detail li","#detail li a[href^='/comic/']","#detail img[data-src]","#detail h3","#detail img"]},
+ {"tag":"tw list","file":"twmhg-list.html","sels":["#contList li","a.bcover","p.ell a","#contList img","#contList li a[href^='/comic/']"]},
+ {"tag":"dm5 detail","file":"dm5-d3.html","sels":["h1",".detail-list-title a span","img.lazy[data-original]","img[data-original]","#chapterlistload a","a[href^='/m']"]},
+ {"tag":"kkk detail","file":"kkk-d2.html","sels":["h1",".detail-list-title","img.lazy[data-original]",".detail-main-cover img","a[href^='/ch']"]},
+ {"tag":"tw detail cover","file":"twmhg-detail.html","sels":["img[src*=cpic]",".book-detail img","img"]},
+ {"tag":"mhg detail","file":"manhuaguicom-detail.html","sels":["img[src*=cpic]",".book-detail .thumb img","#chapterList li a"]}
+]

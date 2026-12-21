@@ -1,0 +1,15 @@
+import {get} from './lib.mjs';
+import {decompressFromBase64} from './lz.mjs';
+const c = await get('https://tw.manhuagui.com/comic/62716/929902.html');
+const b = c.body;
+const at = b.indexOf('function(p,a,c,k,e,d)');
+const j = b.indexOf('}(', at) + 2;
+const pEnd = b.indexOf("',", j);
+const kRest = b.slice(pEnd + 2);
+const nums = /^(\d+),(\d+),'/.exec(kRest);
+const kStart = pEnd + 2 + nums[0].length - 1;
+const kEnd = b.indexOf("'[", kStart + 1);
+const k = b.slice(kStart + 1, kEnd);
+console.log('k', k.length);
+const d = decompressFromBase64(k);
+console.log('lz out', d === null ? 'null' : d.length, d && d.slice(0, 300));

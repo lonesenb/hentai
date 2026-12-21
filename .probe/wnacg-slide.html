@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="referrer" content="no-referrer">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+        <title>LUXsumildo·被胁迫の母猪女骑士·纷争恶堕最终篇（拉特兰C汉化组） - 列表 - 紳士漫畫-專註分享漢化本子&#124;邪惡漫畫</title>
+<meta name="keywords" content="同人誌,雜誌單篇,單行本" />
+<meta name="description" content="紳士漫畫是壹個專註分享漢化本子的邪惡漫畫站" />
+
+<meta name="generator" content="MeiuPic 2.2.0" />
+<link rel="alternate" title="紳士漫畫-專註分享漢化本子&#124;邪惡漫畫" href="/feed-index-aid-412642.html" type="application/rss+xml" />
+        <link href="/themes/weitu/images/tailwindcss.mini.css" rel="stylesheet">
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="text/javascript" src="/photos-item-aid-412642.html"></script>
+    <link rel="stylesheet" type="text/css" href="/themes/mo/images/reader.m1.css" />
+    <style>
+    body:has(#viewport.mode-vertical) {
+    overflow-y: auto !important;
+    height: auto !important;
+    min-height: 100vh;
+    -webkit-overflow-scrolling: touch;
+    }
+    
+    body:has(#viewport.mode-vertical) #viewport.mode-vertical {
+        overflow: visible !important;
+        height: auto !important;
+        position: static !important;
+        display: block !important;
+    }
+    
+    body:has(#viewport.mode-vertical) #content {
+        height: auto !important;
+    }
+    
+    body:has(#viewport.mode-vertical) #bottom-bar {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+    body {
+        touch-action: manipulation; 
+    }
+    #viewport.mode-vertical img {
+        pointer-events: auto; 
+    }
+    #btn-s, #btn-d {
+        display: none !important;
+    }
+
+    @media (min-width: 640px) {
+        #btn-s {
+            display: block !important;
+        }
+    }
+    @media (min-width: 768px) {
+        #btn-d {
+            display: block !important;
+        }
+    }
+    /* 默認隱藏 */
+    #ad-footer { display: none !important; }
+
+    /* 只有下拉模式顯示 */
+    #viewport.mode-vertical #ad-footer {
+        display: flex !important;
+        padding-bottom: 80px; /* 底部留白，防誤觸 */
+    }
+    
+    /* ================= 1. 自動播放按鈕樣式 ================= */
+    #btn-auto { display: none; }
+    #btn-auto.ready { display: block !important; }
+    
+    /* 激活狀態：純色背景，無外發光 */
+    [data-theme="light"] #btn-auto.is-active {
+        background-color: #3b82f6 !important; /* 藍色背景 */
+        color: #ffffff !important;
+        box-shadow: none !important; /* 去除光暈 */
+    }
+    
+    [data-theme="dark"] #btn-auto.is-active {
+        background-color: #dc2626 !important; /* 紅色背景 */
+        color: #ffffff !important;
+        box-shadow: none !important; /* 去除光暈 */
+    }
+    
+    /* ================= 2. 豎向懸浮條容器 ================= */
+    #auto-menu {
+        position: absolute;
+        top: 100%;
+        left: 50%;
+        transform: translateX(-50%) translateY(10px);
+        margin-top: 18px; 
+        z-index: -1; /* 放在頂欄下方 */
+        
+        /* 強力磨砂 + 物理陰影 (去除顏色光暈) */
+        backdrop-filter: blur(24px) saturate(180%);
+        -webkit-backdrop-filter: blur(24px) saturate(180%);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25); /* 純黑陰影更自然 */
+        
+        /* 膠囊形狀 */
+        border-radius: 999px;
+        width: 44px;
+        height: 200px;
+        
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        /* 初始狀態：隱藏 */
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+        transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        transform-origin: top center;
+    }
+    
+    /* 顯示狀態 */
+    #auto-menu.show {
+        opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
+        transform: translateX(-50%) translateY(0);
+    }
+    
+    /* 配色 */
+    [data-theme="light"] #auto-menu {
+        background-color: rgba(255, 255, 255, 0.9);
+        border: 1px solid rgba(0, 0, 0, 0.1);
+    }
+    [data-theme="dark"] #auto-menu {
+        background-color: rgba(30, 30, 33, 0.85);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+    }
+    
+    /* ================= 3. 豎向滑塊組件 (iOS Clean Style) ================= */
+    
+    input[type=range] {
+        -webkit-appearance: none;
+        transform: rotate(-90deg);
+        width: 160px;
+        height: 44px;
+        background: transparent;
+        cursor: pointer;
+        touch-action: none;
+    }
+    input[type=range]:focus { outline: none; }
+    
+    /* 軌道條 (Track) */
+    input[type=range]::-webkit-slider-runnable-track {
+        width: 100%;
+        height: 4px; 
+        border-radius: 2px;
+        background: rgba(120, 120, 120, 0.3);
+        pointer-events: auto; 
+    }
+    [data-theme="dark"] input[type=range]::-webkit-slider-runnable-track {
+        background: rgba(255, 255, 255, 0.3);
+    }
+    
+    /* 滑塊圓鈕 (Thumb) - 純凈 iOS 風格 */
+    input[type=range]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        box-sizing: border-box;
+        height: 28px;
+        width: 28px;
+        border-radius: 50%;
+        margin-top: -12px;
+        
+        /* 純白背景 */
+        background: #ffffff;
+        
+        /* 統一的極細邊框 */
+        border: 0.5px solid rgba(0,0,0,0.1);
+        
+        /* 物理投影：關鍵在於去除顏色的 box-shadow，只留黑/灰影 */
+        box-shadow: 0 2px 6px rgba(0,0,0,0.15), 0 1px 2px rgba(0,0,0,0.1);
+        
+        transition: transform 0.1s, box-shadow 0.1s;
+    }
+    
+    [data-theme="dark"] input[type=range]::-webkit-slider-thumb {
+        background: #f4f4f5;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+        border: none;
+    }
+    
+    /* 按下時放大 */
+    input[type=range]:active::-webkit-slider-thumb {
+        transform: scale(1.15); 
+        box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    }
+    /* 1. 韓漫去除底部圖片邊距 */
+    .cate-20 #v-container > div.mb-1,
+    .cate-21 #v-container > div.mb-1 {
+        margin-bottom: 0 !important;
+    }
+    
+    /* 2. 韓漫去除圖片底部圓角和陰影 */
+    .cate-20 #v-container img,
+    .cate-21 #v-container img {
+        border-radius: 0 !important;
+        box-shadow: none !important;
+    }
+    </style>
+    <script>window.mReader = {};</script>
+</head><body class="select-none font-sans cate-1"><a href="https://www.wnacg.com/cdn-cgi/content?id=7sVOHGDz0F0_Y5U2Kgw5RJLj734WSdi4k9dqNUXHeCQ-1797063423.8155174-1.2.1.1-n1rIdCIdf3ESK8iqNudQyjOMnJ7T5VVYgHz4MYNyZznI6HVL61jAWe9yF.HpGY_y" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+    
+    <div id="loading-layer" class="fixed inset-0 z-[10000] bg-[#18181b] flex flex-col items-center justify-center transition-opacity duration-300">
+        <div class="loader mb-4"></div>
+        <p class="text-zinc-500 text-[10px] tracking-[0.2em] font-medium uppercase">Initializing</p>
+    </div>
+
+    <div id="top-bar" class="glass-panel fixed top-0 left-0 w-full p-2 flex justify-between items-center transition-transform duration-300">
+        <div class="flex items-center gap-3 pl-2 overflow-hidden flex-1">
+            <a id="btn-back" href="/" class="btn-glass standalone pl-2 pr-3 py-1.5 text-xs rounded-full flex items-center gap-1 active:scale-95 no-underline backdrop-blur-sm group">
+                <svg class="w-3.5 h-3.5 opacity-80 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+                <span class="font-medium opacity-90 group-hover:opacity-100 transition-opacity tracking-wide">返回</span>
+            </a>
+        </div>
+        
+
+        <div class="flex items-center gap-2 pr-1">
+            
+        <div id="auto-wrapper" class="relative flex items-center h-full ml-2">
+            <button id="btn-auto" onclick="reader.toggleMenu()" class="btn-glass standalone px-3 py-1.5 text-xs rounded-full font-medium transition-colors duration-300" style="display:none;">
+                <span id="auto-text">自動：關</span>
+            </button>
+
+            <div id="auto-menu">
+            </div>
+        </div>
+            
+            <button id="btn-width" onclick="reader.cycleWidth()" class="btn-glass standalone px-3 py-1.5 text-xs rounded-full font-medium backdrop-blur-sm hidden active:scale-95">
+                <span id="width-text">自適應</span>
+            </button>
+            
+            <button id="btn-anim" onclick="reader.toggleAnim()" class="btn-glass standalone px-3 py-1.5 text-xs rounded-full font-medium backdrop-blur-sm hidden active:scale-95">
+                <span id="anim-text">動畫: 滑動</span>
+            </button>
+            
+            <button id="btn-dir" onclick="reader.toggleDir()" class="btn-glass standalone px-3 py-1.5 text-xs rounded-full font-medium backdrop-blur-sm hidden active:scale-95">
+                <span id="dir-text">翻頁: 日漫(←)</span>
+            </button>
+
+            <button onclick="reader.toggleTheme()" class="btn-glass standalone w-8 h-8 rounded-full flex items-center justify-center active:scale-95 backdrop-blur-sm">
+                <svg id="icon-sun" class="w-4 h-4 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
+                <svg id="icon-moon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                </svg>
+            </button>
+
+            <div id="mode-switcher" class="flex rounded-full p-1 gap-1 backdrop-blur-md transition-colors duration-300">
+                <button onclick="reader.setMode('vertical')" class="switcher-btn px-3 py-1.5 text-xs rounded-full transition-all duration-300" id="btn-v">下拉</button>
+                <button onclick="reader.setMode('single')" class="switcher-btn px-3 py-1.5 text-xs rounded-full transition-all duration-300" id="btn-s">單頁</button>
+                <button onclick="reader.setMode('double')" class="switcher-btn px-3 py-1.5 text-xs rounded-full transition-all duration-300" id="btn-d">雙頁</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="viewport" tabindex="0" onclick="reader.toggleUI()" class="outline-none">
+        <div id="content" class="w-full h-full relative"></div>
+        <!-- 本話完(2026-10-08):合集章節讀到尾頁時的上一話 / 下一話。直排 = 跟在最後一張圖下面;單頁/雙頁 = 翻到最後一頁時浮在工具條上方(reader-bar.js 切 rb-end-float)。
+             手機頂欄、底部工具條都沒位置再放切換章節按鈕,所以只放這裡。點擊不往外冒,免得觸發 viewport 的隱藏 UI -->
+                <div id="ad-footer" class="w-full justify-center items-center py-10 hidden">
+        <div id="ad-6abbd6464e0796da590d2b24" data-adxad-v3="6abbd6464e0796da590d2b24" style="width:300px;height:100px"></div>
+<script defer src="https://static.adxadserv.com/js/adbld.js"></script>        </div>
+    </div>
+
+    <div id="click-zones" class="hidden">
+        <div class="click-zone fixed left-0 top-0 bottom-0 w-1/5 cursor-pointer hover:bg-white/5 group z-40" onclick="reader.clickLeft(); event.stopPropagation();">
+            <div id="icon-left" class="absolute left-4 top-1/2 -translate-y-1/2 text-white/20 text-4xl opacity-0 group-hover:opacity-100 font-bold transition duration-300 transform group-hover:-translate-x-1">&lt;</div>
+        </div>
+        <div class="click-zone fixed right-0 top-0 bottom-0 w-1/5 cursor-pointer hover:bg-white/5 group z-40" onclick="reader.clickRight(); event.stopPropagation();">
+            <div id="icon-right" class="absolute right-4 top-1/2 -translate-y-1/2 text-white/20 text-4xl opacity-0 group-hover:opacity-100 font-bold transition duration-300 transform group-hover:translate-x-1">&gt;</div>
+        </div>
+    </div>
+
+        <!-- 底部工具條(2026-09-22):和 PC 同一套 reader-bar.css / .js(單一來源,別各留一份);
+             rb-onlight 讓亮色主題走手機版的白底配色(手機 reader.m1.css 的 --bg-glass 亮色是白的,PC 那支仍是深色)。
+             書架/章節/收藏狀態由 photos.ctl::_reader_bar() 隨頁渲染,不呼叫 ctl=api。 -->
+        <div id="bottom-bar" class="rb-onlight transition-transform duration-300">
+            <div class="rb-pop" id="rb-favpop"><div class="rb-pop-hd"><b>收藏到哪個書架</b><button type="button" class="rb-x">×</button></div>
+                <div class="rb-list"><div class="rb-empty">還沒有書架,先建立一個<br><a class="rb-link" href="/users-favclass.html" target="_blank" rel="noopener">去建立書架 ›</a></div></div>
+            </div>
+                        <div class="rb-slider" id="rb-sliderrow">
+                <span class="rb-lbl">頁碼</span>
+                <input type="range" id="rb-range" min="1" max="1" step="1" value="1" aria-label="頁碼" />
+                <span class="rb-num"><b id="rb-cur">1</b>/<span id="rb-total">--</span></span>
+            </div>
+            <div class="rb-btns">
+                <button type="button" class="rb-btn" id="rb-fav" title="收藏到書架"><svg viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg><span>收藏</span></button>
+                <a class="rb-btn" id="rb-dl" href="/download-index-aid-412642.html" target="_blank" rel="noopener" title="下載整本"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg><span>下載</span></a>
+                                <a class="rb-btn" id="rb-cmt" href="/comment-index-aid-412642.html" target="_blank" rel="noopener" title="查看 / 發表評論"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>評論</span></a>            </div>
+            <button type="button" class="rb-page" id="rb-page" title="點擊開合進度條"><span class="rb-page-txt" id="rb-pagetxt">-- / --</span><svg class="rb-page-chev" viewBox="0 0 24 24"><path d="M6 15l6-6 6 6"/></svg></button>
+        </div>
+    <link rel="stylesheet" href="/themes/weitu/images/reader-bar.css?v=1791447304" />
+    <script>window.mReader.cfg = { aid: 412642, sid: 0, idx: 0, total: 0, act: 'slide', seamless: 0, mtr: 0, mcolor: 1,
+        hasMtr: 0, hasColor: 0, colorStyle: '',
+        fav: 0, logged: 0, loginUrl: '/users-login.html',
+        saveFavUrl: '/users-save_fav-id-412642.html', favDelUrl: '/users-fav_del-aid-412642.html', favDelOk: '刪除收藏成功' };</script>
+    <script type="text/javascript" src="/themes/mo/images/reader.m.mini.2026092201.js?v=1793479318"></script>
+    <script type="text/javascript" src="/themes/weitu/images/reader-bar.20261031.js"></script>
+    <!-- 漫畫 AI 翻譯(2026-11-01):工具條「翻譯」按鈕 + 功能面板 + 譯文疊加層 -->
+    <link rel="stylesheet" href="/themes/weitu/images/mtr.css?v=1796403976" />
+    <script type="text/javascript" src="/themes/weitu/images/mtr.js?v=1796403976"></script>
+       <!-- 從合集進來:返回回合集詳情,不回章節詳情 -->
+    <script type="text/javascript" >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(88763966, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/88763966" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</body>
+</html>

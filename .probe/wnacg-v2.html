@@ -1,0 +1,342 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0, minimum-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="format-detection" content="telephone=no"/>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="white">
+        <meta name="wap-font-scale" content="no">
+        
+    <meta name="Keywords" content="漫畫,成人漫畫,手機漫畫,紳士漫畫,同人志"/>
+    <meta name="Description"
+          content="紳士漫畫移動版-專注分享漢化本子"/>
+    <title>紳士漫畫移動版-專注分享漢化本子</title>
+
+    <link href="/themes/mo/images/global.css" rel="stylesheet" type="text/css"/>
+    <link type="text/css" href="/themes/mo/images/style.css?=23.11.19" rel="stylesheet"/>
+    <link rel="stylesheet" type="text/css" href="/themes/mo/images/mo-modal.css?v=3"/>
+    <script type="text/javascript" src="/themes/mo/images/common.2026100201.js"></script>
+    <script type="text/javascript" src="/themes/mo/images/jquery-1.9.1.min.js"></script>
+    <script type="text/javascript" src="/themes/mo/images/jquery.cookie.js" charset="utf-8"></script>
+    <script type="text/javascript" src="/themes/mo/images/search.js"></script>
+    <script type="text/javascript" src="/themes/mo/images/nav.js"></script>
+    <script type="text/javascript" src="/themes/mo/images/m_classify.js" ></script>
+    <script src="https://s2.pstatp.com/cdn/expire-1-M/jquery.lazyload/1.9.1/jquery.lazyload.min.js" data-no-instant></script>
+    <script type="text/javascript">
+      $(function() {
+          $("img").lazyload({ 
+          placeholder : "loading.jpg",
+                 effect: "fadeIn"
+           });  
+      });
+    </script>
+    <style>
+    #meiu_float_box {
+        width: 320px;
+}
+    .searInput {
+            height: 28px;
+            margin: 8px 0 0 0px;
+    }
+    .classBox .classopen ul {
+        position: absolute;
+        z-index: 9999;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        border: 1px solid #ddd;
+    }
+    .nav li {
+        width: 16.666% !important;
+    }
+    
+    .nav li:nth-child(5) {
+        background: url(/themes/mo/images/nav_line.gif) no-repeat right center !important;
+        background-size: 1px 50% !important;
+    }
+    
+    .nav li:nth-child(6),
+    .nav li:last-child {
+        background: none !important;
+    }
+    
+    .nav li a {
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    .classBox .OperaBar li a {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: block;
+    }
+    .classBox .classopen li a {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    </style>
+</head>
+
+<body><a href="https://www.wnacg.com/cdn-cgi/content?id=POmio4uYz94N7ZXrB3Ziv_ZB1BsmEhohm5I1UR2gC30-1797064133.419362-1.2.1.1-2VWdzYdY5Wy2SsBN0F5xKMDCZQlhs5LPza1XLmGuJsgyCryYY5RW0rSp4Vd09Vek" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<div id="meiu_float_box" style="position:fixed!important;position:absolute;top:0;left:0;z-index:1001;width:320px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.2);display:none;"></div>
+
+    <!--head-->
+    <div class="header">
+        <!--搜索-->
+        <div class="serCh" id="serCh">
+            <form id="searchForm album_search" action="/search/" method="get"> 
+     <a href="javascript:void(0);" onclick="m_global.closed('serCh')" class="searClose"></a> 
+     <a href="javascript:void(0);" onclick="serchAction()" class="searBtn"></a> 
+                <div class="serChinputBox"><input type="text" class="searInput" name="q" value="" title="搜索漫畫" id="searInput"><input style="display:none" type="radio" name="f" value="_all" checked />
+<input style="display:none" name="s" value="create_time_DESC" />
+<input style="display:none" name="syn" value="yes" />
+<button style="display:none" type="" name=""></button></div>
+            </form>
+        </div>
+
+        <!--导航入口-->
+        <!--<div class="menuBar" id="menuBar">
+            <ul>
+                <li><a href="/" title="漫畫">漫畫</a></li>
+                <li><a href="https://forum.wnacg.com" title="論壇">論壇</a></li>
+                <li><a href="#" title=""></a></li>
+            </ul>
+            <a href="javascript:void(0);" class="searClose" onClick="m_global.closed('menuBar')"></a>
+        </div>-->
+        <!--导航入口 end-->
+        <div class="logo"><a href="/"><img src="/themes/mo/images/logo.png" width="105" height="44"></a></div>
+        <a href="#" title="" class="icon setup" onClick="m_global.Open('menuBar')"></a>
+        <a href="javascript:;" title="" class="icon serch" onClick="m_global.serchAction('serCh')"></a>
+                <a title="" class="icon head" href="/users-login.html"><span class="tip" id="subscribe"></span></a>        <a href="https://wnacg01.link/" target="_blank" rel="noopener" title="發佈頁" style="float:right;margin: 10px 20px 0 0;padding: 2px 15px;border-radius: 10px;font-size: 14px;line-height: 18px;background: #e0edff;border: 1px solid #2f7df6;color: #2f7df6;text-decoration:none;white-space:nowrap;">發佈頁</a>
+    </div>
+    <!--head end-->
+
+    <ul class="nav autoHeight">
+        <li><a href="/" title="推荐">推荐</a></li>
+        <li><a href="/albums.html" class="cur" title="更新">更新</a></li>
+        <li><a href="/albums-favorite_ranking.html" title="排行">排行</a></li>
+        <li><a href="/app/" title="app">APP</a></li>
+        <li><a href="https://www.yeyuai.me/explore/app/?ranking=recommended_rank&ref=6g3g" title="紳士AI">紳士AI</a></li>
+        <li><a href="https://www.yeyuai.me/tools/list/?ref=8tdm" title="AI脱衣换脸">AI脱衣</a></li>
+    </ul>
+    <div class="classBox autoHeight">
+        <ul class="OperaBar" id="classTit">
+                            <li><a href="javascript:void(0);">同人志</a></li>
+                            <li><a href="javascript:void(0);">單行本</a></li>
+                            <li><a href="javascript:void(0);">雜誌&短篇</a></li>
+                                                </ul>
+        <div class="classopen" id="classCon">
+
+                            <ul>
+                                            <li><a href="/albums-index-cate-5.html">全部</a></li>
+                                            <li><a href="/albums-index-cate-1.html">漢化</a></li>
+                                            <li><a href="/albums-index-cate-12.html">日語</a></li>
+                                            <li><a href="/albums-index-cate-16.html">English</a></li>
+                                            <li><a href="/albums-index-cate-2.html">CG畫集</a></li>
+                                            <li><a href="/albums-index-cate-3.html">Cosplay</a></li>
+                                            <li><a href="/albums-index-cate-22.html">3D漫畫</a></li>
+                                            <li><a href="/albums-index-cate-37.html">AI圖集</a></li>
+                                    </ul>
+                            <ul>
+                                            <li><a href="/albums-index-cate-6.html">全部</a></li>
+                                            <li><a href="/albums-index-cate-9.html">漢化</a></li>
+                                            <li><a href="/albums-index-cate-13.html">日語</a></li>
+                                            <li><a href="/albums-index-cate-17.html">English</a></li>
+                                    </ul>
+                            <ul>
+                                            <li><a href="/albums-index-cate-7.html">全部</a></li>
+                                            <li><a href="/albums-index-cate-10.html">漢化</a></li>
+                                            <li><a href="/albums-index-cate-14.html">日語</a></li>
+                                            <li><a href="/albums-index-cate-18.html">English</a></li>
+                                    </ul>
+                                        
+        </div>
+ <div class="imgBox">
+<div><a href="/link-index-aid-3.html" target="_blank"><img alt="天下布魔" style="width: 100%;" src="//t4.qy0.ru/data/t/3537/74/17750661191178.webp"></a></div><br />
+<div><a href="https://h4kq.m3j2u00w.shop/?dc=FNGPS" target="_blank"><img alt="黄豆短剧" style="width: 100%;" src="//t4.qy0.ru/data/t/3496/bb799a62e12589cf.gif"></a></div><script  type="text/javascript">
+window.onload = function() {
+	var local1=document.getElementById('videoID');
+	local1.autoplay = true;
+	local1.loop = true;
+	local1.muted=true;
+	if(local1.paused){ 
+		local1.play();  
+	} else {
+		local1.pause();  
+	}
+}
+function btn(){
+	var local=document.getElementById('videoID');  
+	if(local.paused){ 
+		local.play(); 
+	} else {
+		local.pause(); 
+	}
+}
+</script>
+        <div class="Sub_H2 classify">
+<span class="Title classify">
+            	<a href="/">首頁</a><em>&gt;</em><a href="/albums-index-cate-5.html">同人誌</a><em>&gt;</em><a href="/albums-index-cate-2.html">CG畫集</a><em>&gt;</em><a href="/photos-index-aid-7761.html">(18禁ゲームCG) [080425]11eyes~罪と罰と贖いの少女~</a><em>&gt;</em>ev_yu14a</span>
+</div><style type="text/css">
+  span.pre_cur{
+      cursor: url("/themes/mo/images/pre.cur"), auto;
+  }
+  span.next_cur{
+      cursor: url("/themes/mo/images/next.cur"), auto;
+  }
+</style>
+<div id="bodywrap">
+    <table class="layout">
+        <tr>
+            <td class="left">
+                <div class="mainbody">
+                    <div class="innercol grid">
+                        <div id="pic_block" class="tbmu">
+                            <div class="f_left">
+                              <ul id="photo_modify_icons">
+                              <li class="share"><!-- JiaThis Button BEGIN -->
+<div id="ckepop">
+<a href="javascript:void(0)" class="jiathis jiathis_txt" target="_blank"><img src="http://v2.jiathis.com/code_mini/images/btn/v1/jiathis1.gif" border="0" /></a>
+</div>
+<!-- JiaThis Button END -->
+</li>
+                                                            </ul>
+                            </div>
+                            <div class="f_right">
+                                <a href="/photos-view-id-413371.html#pic_block" class="btnprev">上一張</a>                                 <span class="pipe">|</span>
+                                <a href="/photos-view-id-412594.html#pic_block" class="btnnext">下一張</a>                                <span class="gray">
+                                (當前第1550張，共1675張)
+                                </span>
+                            </div>
+                        </div>
+                        
+                        <div id="photo_body">
+                                                        <span id="imgarea">
+                                <img class="photo" alt="ev_yu14a" src="//img1.qy0.ru/data/0077/61/ev_yu14a.jpg?verify=1797055200-xxOUStZyqsx6d3cQsIVRk3cLO84_rsTwWZcegZvNWHc" />
+                            </span>
+                        </div>
+                        <div id="photo_infos">
+                            
+                            <div class="photo_main">
+                                <h1>
+                                                                        <div class="inline">
+                                        ev_yu14a                                    </div>
+                                                                    </h1>
+                                <div class="desc">
+                                                                        <div class="inline">
+                                                                            </div>
+                                                                    </div>
+                                <div class="tags">
+                                                                        <div class="inline">
+                                                                            </div>
+                                                                    </div>
+                            </div>
+                            <div class="clear"></div>
+                        </div>
+<script type="text/javascript" src="/themes/mo/photo.js"></script>
+<script type="text/javascript">
+    ImgContol.lang = {
+      next_photo:'下一張',
+      prev_photo:'上一張'
+    };
+    ImgContol.ajax = '/photos-nav.html';
+    ImgContol.prev = "/photos-view-id-413371.html";
+    ImgContol.next = "/photos-view-id-412594.html";
+    ImgContol.album_id = '7761';
+    ImgContol.last_rank = parseInt('1674');
+    ImgContol.current_rank = parseInt('1549');
+    //调整图片，填入目标图片原始宽度，原始高度，最大宽度和最大高度
+    ImgContol.resize_img(parseInt('800'),parseInt('600'),750,750);
+    ImgContol.init();
+</script>
+                                        
+                    </div>
+                </div>
+            </td>
+            <td class="right">
+                <div class="sidebar">
+                    <div class="pic_nav">
+                        <h2 class="titbg">(18禁ゲームCG) [080425]11eyes~罪と罰と贖いの少女~ </h2>
+                        <div class="pic_nav_body">
+                        <ul>
+                          <li>
+                                                    <a href="/photos-view-id-413371.html#pic_block">
+                              <span class="thumbnail_container">
+                                <img src="//t1.qy0.ru/data/thumb/0077/61/ev_yu13z.jpg" style="height:58px;left:-9px" />
+                              </span>
+                            </a>
+                                                    </li>
+                          <li><a class="current" href="/photos-view-id-412642.html#pic_block">
+                              <span class="thumbnail_container">
+                                <img src="//t1.qy0.ru/data/thumb/0077/61/ev_yu14a.jpg" style="height:58px;left:-9px" />
+                              </span>
+                            </a>
+                          </li>
+                          <li>
+                                                      <a href="/photos-view-id-412594.html#pic_block">
+                              <span class="thumbnail_container">
+                                <img src="//t1.qy0.ru/data/thumb/0077/61/ev_yu14b.jpg" style="height:58px;left:-9px" />
+                              </span>
+                            </a>
+                                                    </li>
+                        </ul>
+                        <div class="nav_ctl">
+                          <span class="nav_ctl_prev"><a href="javascript:void(0)" onclick="ImgContol.nav_prev()">上一張</a></span>
+                          <span class="slideshow"><span class="i_slideshow sprite"></span> <a href="/photos-slide-aid-7761.html">幻燈瀏覽</a></span>
+                          <span class="nav_ctl_next"><a href="javascript:void(0)" onclick="ImgContol.nav_next()">下一張</a></span>
+                          <div class="clear"></div>
+                        </div>
+                        </div>
+                    </div>
+                    <!-- todo -->
+                    <div class="mb10 mt15 tinfo">
+                        <p>上傳於: 2014-01-22</p>
+                                                <p>圖片尺寸: 800×600 <a href="//img1.qy0.ru/data/0077/61/ev_yu14a.jpg?verify=1797055200-xxOUStZyqsx6d3cQsIVRk3cLO84_rsTwWZcegZvNWHc" target="_blank">查看原圖</a></p>
+                        <p>被查看了31次</p>
+                                            </div>
+                                    </div>
+            </td>
+        </tr>
+    </table>
+</div>
+<!-- JiaThis JS BEGIN -->
+<script type="text/javascript" >
+var jiathis_config={
+  title:"",
+  pic:"//img1.qy0.ru/data/0077/61/ev_yu14a.jpg?verify=1797055200-xxOUStZyqsx6d3cQsIVRk3cLO84_rsTwWZcegZvNWHc",
+  hideMore:false
+}
+</script>
+<script type="text/javascript" src="http://v2.jiathis.com/code_mini/jia.js" charset="utf-8"></script>
+<!-- JiaThis JS END -->
+<div class="bottom">
+        <div class="pageLine"><img src="/themes/mo/images/head_line.gif" width="100%"></div>
+        <ul class="subNav">
+            <li><a href=""></a></li>
+            <li><a href=""></a></li>
+            <li class="last"><a href="javascript:;" onClick="m_global.toTop()"><span class="a6">返回頂部</span></a></li>
+        </ul>
+    </div>
+<div style="display:none"></div>
+    <!-- Yandex.Metrika counter -->
+<script type="text/javascript" >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(88763966, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/88763966" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"5f55a2f78bfe4692b239baeff667b245","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

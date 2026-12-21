@@ -1,0 +1,1743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <link rel="icon" type="image/png" href="/favicon.png">
+    <link rel="apple-touch-icon" href="/favicon.png">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    
+    <link rel="canonical" href="https://manhuagui.cc/comic/dafengdagengren">
+
+    <title>大奉打更人 - 漫画柜</title>
+
+    <meta name="description" content="大奉打更人最新章节由漫画柜第一时间提供。这个世界，有儒；有道；有佛；有妖；有术士。
+警校毕业的许七安幽幽醒来，发现自己身处牢狱之中，三日后流放边陲.....
+他起初的目的只是自保，顺便在这个...">
+    
+    <meta name="referrer" content="no-referrer">
+
+    <style>
+        /* --- 🎨 基础样式与变量 --- */
+        :root {
+            --bg-body: #f4f6fa; --bg-header: #ffffff; --bg-card: #ffffff;
+            --text-main: #212529; --text-mute: #999999; --text-nav: #666666;
+            --border-color: #eeeeee; --accent-color: #f5a623;
+        }
+        [data-theme="dark"] {
+            --bg-body: #121212; --bg-header: #1e1e1e; --bg-card: #242424;
+            --text-main: #e0e0e0; --text-mute: #888888; --text-nav: #cccccc;
+            --border-color: #333333;
+        }
+
+        body { margin: 0; font-family: -apple-system, system-ui, sans-serif; background-color: var(--bg-body); color: var(--text-main); transition: background-color 0.3s; }
+        * { box-sizing: border-box; }
+        a { text-decoration: none; color: inherit; }
+
+        /* --- 📦 详情主体 --- */
+        .container { max-width: 1200px; margin: 15px auto; padding: 0 10px; }
+        .detail-box { background: var(--bg-card); border-radius: 8px; padding: 20px; display: flex; gap: 20px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        
+        .cover-wrapper { width: 160px; flex-shrink: 0; }
+        .cover-wrapper img { width: 100%; height: auto; border-radius: 6px; display: block; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        
+        .info-wrapper { flex: 1; min-width: 0; }
+        .info-wrapper h1 { margin: 0 0 10px; font-size: 22px; color: var(--text-main); }
+        
+        .meta-item { font-size: 13px; color: var(--text-mute); margin-bottom: 5px; }
+        .meta-item b { color: var(--text-main); }
+        
+        .summary { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--text-nav); border-top: 1px dashed var(--border-color); padding-top: 10px; }
+        
+        .action-group { display: flex; gap: 10px; margin-top: 15px; flex-wrap: wrap; }
+        .action-btn { padding: 10px 30px; background: var(--accent-color); color: #fff; text-decoration: none; border-radius: 20px; font-weight: bold; font-size: 14px; transition: 0.3s; }
+        .action-btn.secondary { background: var(--bg-body); color: var(--text-main); border: 1px solid var(--border-color); }
+        .action-btn:hover { opacity: 0.9; transform: translateY(-2px); }
+
+        /* --- 📑 章节列表 --- */
+        .chapters-section { background: var(--bg-card); margin-top: 12px; border-radius: 8px; padding: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        .chapters-header { display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border-color); padding-bottom: 10px; margin-bottom: 15px; }
+        .chapters-header h3 { margin: 0; font-size: 16px; border-left: 3px solid var(--accent-color); padding-left: 8px; color: var(--text-main); }
+        
+        .sort-btn { background: var(--bg-body); border: 1px solid var(--border-color); padding: 4px 12px; border-radius: 15px; cursor: pointer; font-size: 12px; color: var(--text-nav); }
+        
+        .chapters-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(100px, 1fr)); gap: 8px; }
+        .chapter-item { display: block; padding: 8px; text-align: center; background: var(--bg-body); color: var(--text-main); text-decoration: none; border-radius: 4px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border: 1px solid var(--border-color); transition: 0.2s; }
+        .chapter-item:hover { background: #fff3cd; color: var(--accent-color); border-color: var(--accent-color); }
+
+        @media (max-width: 600px) {
+            .detail-box { padding: 15px; gap: 15px; }
+            .cover-wrapper { width: 100px; }
+            .info-wrapper h1 { font-size: 18px; }
+            .summary { display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+            .action-btn { flex: 1; text-align: center; }
+            .chapters-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <script>
+        if (localStorage.getItem('manga-theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+        }
+    </script>
+
+    <style>
+    /* 🚀 基礎佈局 */
+    .site-header { background: var(--bg-header); box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 1000; padding: 10px 0; }
+    .header-container { max-width: 1200px; margin: 0 auto; padding: 0 15px; display: flex; align-items: center; justify-content: space-between; }
+    
+    .logo { font-size: 20px; font-weight: 900; color: var(--accent-color); display: flex; align-items: center; text-decoration: none; flex-shrink: 0; }
+    
+    /* 🔍 搜尋框：在 Logo 與 右側工具區之間平分空間 */
+    .search-form { 
+        flex: 1; max-width: 400px; display: flex; 
+        background: var(--bg-body); border-radius: 20px; 
+        padding: 5px 15px; border: 1px solid var(--border-color); margin: 0 20px; 
+    }
+    .search-form input { flex: 1; border: none; background: transparent; padding: 5px; outline: none; color: var(--text-main); font-size: 14px; }
+    .search-form button { border: none; background: transparent; cursor: pointer; font-size: 16px; color: #999; }
+
+    /* 🎯 右側工具區容器 (包含導航與月亮) */
+    .header-right { display: flex; align-items: center; gap: 15px; }
+
+    /* 💻 PC 端導航連結 */
+    .nav-links { display: flex; gap: 5px; align-items: center; }
+    .nav-links a { color: var(--text-nav); font-size: 14px; font-weight: bold; padding: 8px 12px; border-radius: 8px; text-decoration: none; white-space: nowrap; }
+    .nav-links a:hover { background: #fff3cd; color: var(--accent-color); }
+
+    /* 🌙 夜間模式按鈕：PC 端與行動端共用樣式 */
+    .tool-btn { 
+        background: transparent; border: none; font-size: 18px; 
+        cursor: pointer; padding: 8px; color: var(--accent-color);
+        display: flex; align-items: center; justify-content: center;
+        transition: transform 0.2s;
+    }
+    .tool-btn:hover { transform: scale(1.1); }
+
+    /* 📱 行動端漢堡選單按鈕 */
+    .menu-toggle { background: none; border: none; cursor: pointer; padding: 10px; display: none; }
+    .menu-toggle span { display: block; width: 22px; height: 2.5px; background: var(--accent-color); margin: 4px 0; transition: 0.3s; border-radius: 2px; }
+
+    @media (max-width: 768px) {
+        .header-container { flex-wrap: wrap; }
+        .menu-toggle { display: block; order: 2; }
+        .logo { order: 1; }
+        
+        /* 🚀 行動端月亮按鈕依然放在漢堡左邊 */
+        .tool-btn { order: 1; }
+        .header-right { gap: 0; order: 2; }
+
+        .nav-links { 
+            position: absolute; top: 100%; left: 0; right: 0; 
+            background: var(--bg-header); flex-direction: column; display: none; 
+            box-shadow: 0 10px 15px rgba(0,0,0,0.1); border-top: 1px solid var(--border-color);
+            align-items: center; padding: 5px 0;
+        }
+        .nav-links.active { display: flex; }
+        .nav-links a { width: 100%; text-align: center; padding: 12px 0; border-bottom: 1px solid var(--border-color); }
+        .nav-links a:last-child { border-bottom: none; }
+        
+        .search-form { order: 3; flex: 1 1 100%; max-width: 100%; margin: 10px 0 5px 0; }
+    }
+</style>
+
+<header class="site-header">
+    <div class="header-container">
+        <a href="/" class="logo">📚 <span>漫画之家</span></a>
+        
+        <form action="/search" method="get" class="search-form">
+            <input type="text" name="q" placeholder="搜索漫画或作者..." value="">
+            <button type="submit">🔍</button>
+        </form>
+
+        <div class="header-right">
+            <nav class="nav-links" id="navLinks">
+                <a href="/category">漫画分类</a>
+                <a href="/top">排行榜单</a>
+                <a href="/update">最近更新</a>
+            </nav>
+
+            <button class="tool-btn" onclick="toggleTheme()" title="切换夜间模式">🌙</button>
+            
+            <button class="menu-toggle" id="menuToggle">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </div>
+</header>
+
+    <div class="container">
+        <div class="detail-box">
+            <div class="cover-wrapper">
+                <img src="https://lain.bgm.tv/pic/cover/l/54/c0/345797_Vv00e.jpg" referrerpolicy="no-referrer" alt="大奉打更人"
+                     onerror="this.src='https://via.placeholder.com/160x220?text=No+Cover';">
+            </div>
+            <div class="info-wrapper">
+                <h1>大奉打更人</h1>
+                <div class="meta-item">作者：<b>卖报小郎君</b></div>
+                <div class="meta-item">状态：<b>更新至通知</b></div>
+                <div class="summary">
+                    <b>简介：</b>这个世界，有儒；有道；有佛；有妖；有术士。
+警校毕业的许七安幽幽醒来，发现自己身处牢狱之中，三日后流放边陲.....
+他起初的目的只是自保，顺便在这个没有人权的社会里当个富家翁悠闲度日。
+......
+多年后，许七安回首前尘，身后是早已逝去的敌人，以及累累白骨。
+滚滚长江东逝水，浪花淘尽英雄，是非成败转头空。
+青山依旧在，几度夕阳红。
+                </div>
+                
+                <div class="action-group">
+                    
+                        <a href="/chapter/9397282" class="action-btn">开始阅读</a>
+                        <a href="/chapter/11436357" class="action-btn secondary">最新章节</a>
+                    
+                </div>
+            </div>
+        </div>
+
+        <div class="chapters-section">
+            <div class="chapters-header">
+                <h3>章节列表</h3>
+                <button class="sort-btn" id="sortBtn" onclick="toggleSort()">正序 ↓</button>
+            </div>
+            <div class="chapters-grid" id="chapterGrid">
+                
+                <a href="/chapter/11436357" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11436354" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11436351" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11436349" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11436345" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11436343" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11430912" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11430910" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11430233" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11430234" class="chapter-item" title="有关许七安头发的通告">有关许七安头发的通告</a>
+                
+                <a href="/chapter/11430235" class="chapter-item" title="预告">预告</a>
+                
+                <a href="/chapter/11430236" class="chapter-item" title="放料">放料</a>
+                
+                <a href="/chapter/11430237" class="chapter-item" title="686人脉遍布九州的圣子">686人脉遍布九州的圣子</a>
+                
+                <a href="/chapter/11430238" class="chapter-item" title="685不可化解的矛盾">685不可化解的矛盾</a>
+                
+                <a href="/chapter/11430239" class="chapter-item" title="684搏一搏，单车变摩托">684搏一搏，单车变摩托</a>
+                
+                <a href="/chapter/11430240" class="chapter-item" title="683交换情报">683交换情报</a>
+                
+                <a href="/chapter/11430241" class="chapter-item" title="682我从未去过教坊司">682我从未去过教坊司</a>
+                
+                <a href="/chapter/11430242" class="chapter-item" title="681逃脱">681逃脱</a>
+                
+                <a href="/chapter/11430243" class="chapter-item" title="680半个故人">680半个故人</a>
+                
+                <a href="/chapter/11430244" class="chapter-item" title="679庭院冲突">679庭院冲突</a>
+                
+                <a href="/chapter/11430245" class="chapter-item" title="678姐妹花入怀来">678姐妹花入怀来</a>
+                
+                <a href="/chapter/11430246" class="chapter-item" title="677宏愿">677宏愿</a>
+                
+                <a href="/chapter/11430247" class="chapter-item" title="676不平事">676不平事</a>
+                
+                <a href="/chapter/11430248" class="chapter-item" title="675跳水">675跳水</a>
+                
+                <a href="/chapter/11430249" class="chapter-item" title="674师门败类">674师门败类</a>
+                
+                <a href="/chapter/11430250" class="chapter-item" title="673吓唬">673吓唬</a>
+                
+                <a href="/chapter/11430163" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11430164" class="chapter-item" title="有关许七安头发的通告">有关许七安头发的通告</a>
+                
+                <a href="/chapter/11430165" class="chapter-item" title="预告">预告</a>
+                
+                <a href="/chapter/11430166" class="chapter-item" title="放料">放料</a>
+                
+                <a href="/chapter/11430167" class="chapter-item" title="668探墓">668探墓</a>
+                
+                <a href="/chapter/11430168" class="chapter-item" title="667雨来">667雨来</a>
+                
+                <a href="/chapter/11430169" class="chapter-item" title="666公孙秀">666公孙秀</a>
+                
+                <a href="/chapter/11430170" class="chapter-item" title="665渴饮砒霜，味道真正！">665渴饮砒霜，味道真正！</a>
+                
+                <a href="/chapter/11430171" class="chapter-item" title="664来两斤砒霜">664来两斤砒霜</a>
+                
+                <a href="/chapter/11430172" class="chapter-item" title="663潜龙城">663潜龙城</a>
+                
+                <a href="/chapter/11430173" class="chapter-item" title="662少年羁旅">662少年羁旅</a>
+                
+                <a href="/chapter/11430174" class="chapter-item" title="661我愿意">661我愿意</a>
+                
+                <a href="/chapter/11430175" class="chapter-item" title="660嘴上的胭脂">660嘴上的胭脂</a>
+                
+                <a href="/chapter/11430176" class="chapter-item" title="659偷偷甜蜜的爱情">659偷偷甜蜜的爱情</a>
+                
+                <a href="/chapter/11430177" class="chapter-item" title="658七日之约">658七日之约</a>
+                
+                <a href="/chapter/11430178" class="chapter-item" title="657有缘人">657有缘人</a>
+                
+                <a href="/chapter/11430179" class="chapter-item" title="656七绝蛊">656七绝蛊</a>
+                
+                <a href="/chapter/11430180" class="chapter-item" title="655海王的基本修养">655海王的基本修养</a>
+                
+                <a href="/chapter/11429137" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11429131" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11429110" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11429106" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11428981" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/11428982" class="chapter-item" title="有关许七安头发的通告">有关许七安头发的通告</a>
+                
+                <a href="/chapter/11428983" class="chapter-item" title="预告">预告</a>
+                
+                <a href="/chapter/11428984" class="chapter-item" title="放料">放料</a>
+                
+                <a href="/chapter/11428985" class="chapter-item" title="646奇袭，白衣术士">646奇袭，白衣术士</a>
+                
+                <a href="/chapter/11428986" class="chapter-item" title="645大凶之兆">645大凶之兆</a>
+                
+                <a href="/chapter/11428987" class="chapter-item" title="644烟消云散">644烟消云散</a>
+                
+                <a href="/chapter/11428988" class="chapter-item" title="643私生子？">643私生子？</a>
+                
+                <a href="/chapter/11428989" class="chapter-item" title="642镇国剑">642镇国剑</a>
+                
+                <a href="/chapter/11428990" class="chapter-item" title="641龙">641龙</a>
+                
+                <a href="/chapter/9403362" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/9403363" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/9396641" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/9396642" class="chapter-item" title="通知">通知</a>
+                
+                <a href="/chapter/9396643" class="chapter-item" title="有关许七安头发的通告">有关许七安头发的通告</a>
+                
+                <a href="/chapter/9396644" class="chapter-item" title="预告">预告</a>
+                
+                <a href="/chapter/9396645" class="chapter-item" title="放料">放料</a>
+                
+                <a href="/chapter/9396646" class="chapter-item" title="633对弈">633对弈</a>
+                
+                <a href="/chapter/9396647" class="chapter-item" title="632元景之死">632元景之死</a>
+                
+                <a href="/chapter/9396648" class="chapter-item" title="631帝无道，伐！">631帝无道，伐！</a>
+                
+                <a href="/chapter/9396649" class="chapter-item" title="630匹夫一怒">630匹夫一怒</a>
+                
+                <a href="/chapter/9396650" class="chapter-item" title="629造反">629造反</a>
+                
+                <a href="/chapter/9396651" class="chapter-item" title="628造反">628造反</a>
+                
+                <a href="/chapter/9396652" class="chapter-item" title="628讨债">628讨债</a>
+                
+                <a href="/chapter/9396653" class="chapter-item" title="627好大的官威">627好大的官威</a>
+                
+                <a href="/chapter/9396654" class="chapter-item" title="626忠什么君？">626忠什么君？</a>
+                
+                <a href="/chapter/9396655" class="chapter-item" title="625叫一声大哥吧">625叫一声大哥吧</a>
+                
+                <a href="/chapter/9396656" class="chapter-item" title="624“鸡”不可失">624“鸡”不可失</a>
+                
+                <a href="/chapter/9396657" class="chapter-item" title="623一拳一个老监正？">623一拳一个老监正？</a>
+                
+                <a href="/chapter/9396658" class="chapter-item" title="622弑君！">622弑君！</a>
+                
+                <a href="/chapter/9396659" class="chapter-item" title="621魏渊的后手">621魏渊的后手</a>
+                
+                <a href="/chapter/9396660" class="chapter-item" title="620揭开阴谋">620揭开阴谋</a>
+                
+                <a href="/chapter/9396661" class="chapter-item" title="619蛊神">619蛊神</a>
+                
+                <a href="/chapter/9396662" class="chapter-item" title="618许七安苏醒">618许七安苏醒</a>
+                
+                <a href="/chapter/9396663" class="chapter-item" title="617无官一身轻">617无官一身轻</a>
+                
+                <a href="/chapter/9396664" class="chapter-item" title="616奇耻大辱">616奇耻大辱</a>
+                
+                <a href="/chapter/9396665" class="chapter-item" title="615打更人的危机">615打更人的危机</a>
+                
+                <a href="/chapter/9396666" class="chapter-item" title="614告御状">614告御状</a>
+                
+                <a href="/chapter/9396667" class="chapter-item" title="613他在笑">613他在笑</a>
+                
+                <a href="/chapter/9396668" class="chapter-item" title="612陛下，何故造反？">612陛下，何故造反？</a>
+                
+                <a href="/chapter/9396669" class="chapter-item" title="611什么？许银锣一剑斩了数十万敌军？">611什么？许银锣一剑斩了数十万敌军？</a>
+                
+                <a href="/chapter/9396670" class="chapter-item" title="610传说的开始">610传说的开始</a>
+                
+                <a href="/chapter/9396671" class="chapter-item" title="609回京">609回京</a>
+                
+                <a href="/chapter/9396672" class="chapter-item" title="608既生安，何生幻">608既生安，何生幻</a>
+                
+                <a href="/chapter/9396673" class="chapter-item" title="607深夜来客">607深夜来客</a>
+                
+                <a href="/chapter/9396674" class="chapter-item" title="606垂死">606垂死</a>
+                
+                <a href="/chapter/9396675" class="chapter-item" title="605万军丛中取敌将首级">605万军丛中取敌将首级</a>
+                
+                <a href="/chapter/9396676" class="chapter-item" title="604围杀">604围杀</a>
+                
+                <a href="/chapter/9396677" class="chapter-item" title="603你也配辱他？">603你也配辱他？</a>
+                
+                <a href="/chapter/9396678" class="chapter-item" title="602一人">602一人</a>
+                
+                <a href="/chapter/9396679" class="chapter-item" title="601大奉武夫许七安">601大奉武夫许七安</a>
+                
+                <a href="/chapter/9396680" class="chapter-item" title="600魏渊的往事">600魏渊的往事</a>
+                
+                <a href="/chapter/9396681" class="chapter-item" title="599声东击西">599声东击西</a>
+                
+                <a href="/chapter/9396682" class="chapter-item" title="598禁杀生">598禁杀生</a>
+                
+                <a href="/chapter/9396683" class="chapter-item" title="597混战">597混战</a>
+                
+                <a href="/chapter/9396684" class="chapter-item" title="596交锋">596交锋</a>
+                
+                <a href="/chapter/9396685" class="chapter-item" title="595攻城">595攻城</a>
+                
+                <a href="/chapter/9396686" class="chapter-item" title="594敌袭">594敌袭</a>
+                
+                <a href="/chapter/9396687" class="chapter-item" title="593领头者">593领头者</a>
+                
+                <a href="/chapter/9396688" class="chapter-item" title="592是胜是败？">592是胜是败？</a>
+                
+                <a href="/chapter/9396689" class="chapter-item" title="591送终">591送终</a>
+                
+                <a href="/chapter/9396690" class="chapter-item" title="590再无军神">590再无军神</a>
+                
+                <a href="/chapter/9396691" class="chapter-item" title="589噩耗">589噩耗</a>
+                
+                <a href="/chapter/9396692" class="chapter-item" title="588国士无双">588国士无双</a>
+                
+                <a href="/chapter/9396693" class="chapter-item" title="587巫神">587巫神</a>
+                
+                <a href="/chapter/9396694" class="chapter-item" title="586巅峰对决">586巅峰对决</a>
+                
+                <a href="/chapter/9396695" class="chapter-item" title="585儒圣">585儒圣</a>
+                
+                <a href="/chapter/9396696" class="chapter-item" title="584一切的真相">584一切的真相</a>
+                
+                <a href="/chapter/9396697" class="chapter-item" title="583 阳神">583 阳神</a>
+                
+                <a href="/chapter/9396698" class="chapter-item" title="582一品！">582一品！</a>
+                
+                <a href="/chapter/9396699" class="chapter-item" title="581勇气可嘉">581勇气可嘉</a>
+                
+                <a href="/chapter/9396700" class="chapter-item" title="580再会！">580再会！</a>
+                
+                <a href="/chapter/9396701" class="chapter-item" title="579苦战">579苦战</a>
+                
+                <a href="/chapter/9396702" class="chapter-item" title="578承认现实">578承认现实</a>
+                
+                <a href="/chapter/9396703" class="chapter-item" title="577真相大白">577真相大白</a>
+                
+                <a href="/chapter/9396704" class="chapter-item" title="576疑点重重">576疑点重重</a>
+                
+                <a href="/chapter/9396705" class="chapter-item" title="575拯救恒远">575拯救恒远</a>
+                
+                <a href="/chapter/9396706" class="chapter-item" title="574魂丹的用途">574魂丹的用途</a>
+                
+                <a href="/chapter/9396707" class="chapter-item" title="573马甲掉了">573马甲掉了</a>
+                
+                <a href="/chapter/9396708" class="chapter-item" title="572奇怪的过往">572奇怪的过往</a>
+                
+                <a href="/chapter/9396709" class="chapter-item" title="571魏渊的决定">571魏渊的决定</a>
+                
+                <a href="/chapter/9396710" class="chapter-item" title="570一号的真面目">570一号的真面目</a>
+                
+                <a href="/chapter/9396711" class="chapter-item" title="569污染的真相">569污染的真相</a>
+                
+                <a href="/chapter/9396712" class="chapter-item" title="568定力">568定力</a>
+                
+                <a href="/chapter/9396713" class="chapter-item" title="567炎国的防御">567炎国的防御</a>
+                
+                <a href="/chapter/9396714" class="chapter-item" title="566深入调查">566深入调查</a>
+                
+                <a href="/chapter/9396715" class="chapter-item" title="565声望提升">565声望提升</a>
+                
+                <a href="/chapter/9396716" class="chapter-item" title="564军帐议事">564军帐议事</a>
+                
+                <a href="/chapter/9396717" class="chapter-item" title="563与国师商议">563与国师商议</a>
+                
+                <a href="/chapter/9396718" class="chapter-item" title="562密道的秘密">562密道的秘密</a>
+                
+                <a href="/chapter/9396719" class="chapter-item" title="561一号的真实身份">561一号的真实身份</a>
+                
+                <a href="/chapter/9396720" class="chapter-item" title="560套话">560套话</a>
+                
+                <a href="/chapter/9396721" class="chapter-item" title="559大幕拉开了">559大幕拉开了</a>
+                
+                <a href="/chapter/9396722" class="chapter-item" title="558擂鼓送行">558擂鼓送行</a>
+                
+                <a href="/chapter/9396723" class="chapter-item" title="557平远伯府的秘密">557平远伯府的秘密</a>
+                
+                <a href="/chapter/9396724" class="chapter-item" title="556参军">556参军</a>
+                
+                <a href="/chapter/9396725" class="chapter-item" title="555开启私聊">555开启私聊</a>
+                
+                <a href="/chapter/9396726" class="chapter-item" title="554羊入虎口">554羊入虎口</a>
+                
+                <a href="/chapter/9396727" class="chapter-item" title="553兵法探讨">553兵法探讨</a>
+                
+                <a href="/chapter/9396728" class="chapter-item" title="552大巫师">552大巫师</a>
+                
+                <a href="/chapter/9396729" class="chapter-item" title="551岁月静好">551岁月静好</a>
+                
+                <a href="/chapter/9396730" class="chapter-item" title="550一场大戏">550一场大戏</a>
+                
+                <a href="/chapter/9396731" class="chapter-item" title="549可怕的对手">549可怕的对手</a>
+                
+                <a href="/chapter/9396732" class="chapter-item" title="548王思慕来访">548王思慕来访</a>
+                
+                <a href="/chapter/9396733" class="chapter-item" title="547扎心了老铁">547扎心了老铁</a>
+                
+                <a href="/chapter/9396734" class="chapter-item" title="546扳回一城">546扳回一城</a>
+                
+                <a href="/chapter/9396735" class="chapter-item" title="545无形装逼">545无形装逼</a>
+                
+                <a href="/chapter/9396736" class="chapter-item" title="544甘拜下风">544甘拜下风</a>
+                
+                <a href="/chapter/9396737" class="chapter-item" title="543书院应战">543书院应战</a>
+                
+                <a href="/chapter/9396738" class="chapter-item" title="542针锋相对">542针锋相对</a>
+                
+                <a href="/chapter/9396739" class="chapter-item" title="541文会">541文会</a>
+                
+                <a href="/chapter/9396740" class="chapter-item" title="540蛮族的计谋">540蛮族的计谋</a>
+                
+                <a href="/chapter/9396741" class="chapter-item" title="539蛮族入京">539蛮族入京</a>
+                
+                <a href="/chapter/9396742" class="chapter-item" title="538小姨的馈赠">538小姨的馈赠</a>
+                
+                <a href="/chapter/9396743" class="chapter-item" title="537各方的准备">537各方的准备</a>
+                
+                <a href="/chapter/9396744" class="chapter-item" title="536巨大提升">536巨大提升</a>
+                
+                <a href="/chapter/9396745" class="chapter-item" title="535不幸中的万幸">535不幸中的万幸</a>
+                
+                <a href="/chapter/9396746" class="chapter-item" title="534变故">534变故</a>
+                
+                <a href="/chapter/9396747" class="chapter-item" title="533恒远的危机">533恒远的危机</a>
+                
+                <a href="/chapter/9396748" class="chapter-item" title="532回家">532回家</a>
+                
+                <a href="/chapter/9396749" class="chapter-item" title="531山雨欲来风满楼">531山雨欲来风满楼</a>
+                
+                <a href="/chapter/9396750" class="chapter-item" title="530但求心安">530但求心安</a>
+                
+                <a href="/chapter/9396751" class="chapter-item" title="529香消玉殒">529香消玉殒</a>
+                
+                <a href="/chapter/9396752" class="chapter-item" title="528重病">528重病</a>
+                
+                <a href="/chapter/9396753" class="chapter-item" title="527一家主母">527一家主母</a>
+                
+                <a href="/chapter/9396754" class="chapter-item" title="526幽会">526幽会</a>
+                
+                <a href="/chapter/9396755" class="chapter-item" title="525易容">525易容</a>
+                
+                <a href="/chapter/9396756" class="chapter-item" title="524达成合作">524达成合作</a>
+                
+                <a href="/chapter/9396757" class="chapter-item" title="523苦肉计">523苦肉计</a>
+                
+                <a href="/chapter/9396758" class="chapter-item" title="522疏远">522疏远</a>
+                
+                <a href="/chapter/9396759" class="chapter-item" title="521案牍库">521案牍库</a>
+                
+                <a href="/chapter/9396760" class="chapter-item" title="520兄弟商讨">520兄弟商讨</a>
+                
+                <a href="/chapter/9396761" class="chapter-item" title="519意外之喜">519意外之喜</a>
+                
+                <a href="/chapter/9396762" class="chapter-item" title="518魏公的信任">518魏公的信任</a>
+                
+                <a href="/chapter/9396763" class="chapter-item" title="517真心话大冒险">517真心话大冒险</a>
+                
+                <a href="/chapter/9396764" class="chapter-item" title="516返京">516返京</a>
+                
+                <a href="/chapter/9396765" class="chapter-item" title="515绝世神兵">515绝世神兵</a>
+                
+                <a href="/chapter/9396766" class="chapter-item" title="514太平刀出世">514太平刀出世</a>
+                
+                <a href="/chapter/9396767" class="chapter-item" title="513高祖皇帝">513高祖皇帝</a>
+                
+                <a href="/chapter/9396768" class="chapter-item" title="512收获莲子">512收获莲子</a>
+                
+                <a href="/chapter/9396769" class="chapter-item" title="511压制">511压制</a>
+                
+                <a href="/chapter/9396770" class="chapter-item" title="510小姨的实力">510小姨的实力</a>
+                
+                <a href="/chapter/9396771" class="chapter-item" title="509小姨救我！">509小姨救我！</a>
+                
+                <a href="/chapter/9396772" class="chapter-item" title="508晋升">508晋升</a>
+                
+                <a href="/chapter/9396773" class="chapter-item" title="507对攻">507对攻</a>
+                
+                <a href="/chapter/9396774" class="chapter-item" title="506势如破竹">506势如破竹</a>
+                
+                <a href="/chapter/9396775" class="chapter-item" title="505莲花成熟">505莲花成熟</a>
+                
+                <a href="/chapter/9396776" class="chapter-item" title="504魂飞魄散">504魂飞魄散</a>
+                
+                <a href="/chapter/9396777" class="chapter-item" title="503真相？">503真相？</a>
+                
+                <a href="/chapter/9396778" class="chapter-item" title="502国师的信物">502国师的信物</a>
+                
+                <a href="/chapter/9396779" class="chapter-item" title="501一剑之威">501一剑之威</a>
+                
+                <a href="/chapter/9396780" class="chapter-item" title="500谁要杀我？">500谁要杀我？</a>
+                
+                <a href="/chapter/9396781" class="chapter-item" title="499氪金玩家？">499氪金玩家？</a>
+                
+                <a href="/chapter/9396782" class="chapter-item" title="498激战！">498激战！</a>
+                
+                <a href="/chapter/9396783" class="chapter-item" title="497反击">497反击</a>
+                
+                <a href="/chapter/9396784" class="chapter-item" title="496结盟">496结盟</a>
+                
+                <a href="/chapter/9396785" class="chapter-item" title="495许七安的声望">495许七安的声望</a>
+                
+                <a href="/chapter/9396786" class="chapter-item" title="494给你面子？">494给你面子？</a>
+                
+                <a href="/chapter/9396787" class="chapter-item" title="493死守莲花">493死守莲花</a>
+                
+                <a href="/chapter/9396788" class="chapter-item" title="492支援月氏山庄">492支援月氏山庄</a>
+                
+                <a href="/chapter/9396789" class="chapter-item" title="491曹青阳">491曹青阳</a>
+                
+                <a href="/chapter/9396790" class="chapter-item" title="490剑州武林盟">490剑州武林盟</a>
+                
+                <a href="/chapter/9396791" class="chapter-item" title="489毫无线索">489毫无线索</a>
+                
+                <a href="/chapter/9396792" class="chapter-item" title="488兄弟再难相见">488兄弟再难相见</a>
+                
+                <a href="/chapter/9396793" class="chapter-item" title="487曹国公的私藏">487曹国公的私藏</a>
+                
+                <a href="/chapter/9396794" class="chapter-item" title="486重回许府">486重回许府</a>
+                
+                <a href="/chapter/9396795" class="chapter-item" title="485花神转世">485花神转世</a>
+                
+                <a href="/chapter/9396796" class="chapter-item" title="484神秘魂丹">484神秘魂丹</a>
+                
+                <a href="/chapter/9396797" class="chapter-item" title="483人尽皆知">483人尽皆知</a>
+                
+                <a href="/chapter/9396798" class="chapter-item" title="482罪己诏">482罪己诏</a>
+                
+                <a href="/chapter/9396799" class="chapter-item" title="481反击开始">481反击开始</a>
+                
+                <a href="/chapter/9396800" class="chapter-item" title="480斩二贼">480斩二贼</a>
+                
+                <a href="/chapter/9396801" class="chapter-item" title="479独挡午门">479独挡午门</a>
+                
+                <a href="/chapter/9396802" class="chapter-item" title="478尘埃落定">478尘埃落定</a>
+                
+                <a href="/chapter/9396803" class="chapter-item" title="477回家">477回家</a>
+                
+                <a href="/chapter/9396804" class="chapter-item" title="476帝皇之术">476帝皇之术</a>
+                
+                <a href="/chapter/9396805" class="chapter-item" title="475阙永修入京">475阙永修入京</a>
+                
+                <a href="/chapter/9396806" class="chapter-item" title="474不敌">474不敌</a>
+                
+                <a href="/chapter/9396807" class="chapter-item" title="473元景帝的后手">473元景帝的后手</a>
+                
+                <a href="/chapter/9396808" class="chapter-item" title="472朝堂博弈">472朝堂博弈</a>
+                
+                <a href="/chapter/9396809" class="chapter-item" title="471动荡不安">471动荡不安</a>
+                
+                <a href="/chapter/9396810" class="chapter-item" title="470回家">470回家</a>
+                
+                <a href="/chapter/9396811" class="chapter-item" title="469听取骂声一片">469听取骂声一片</a>
+                
+                <a href="/chapter/9396812" class="chapter-item" title="468重磅消息">468重磅消息</a>
+                
+                <a href="/chapter/9396813" class="chapter-item" title="467魏公的谋略">467魏公的谋略</a>
+                
+                <a href="/chapter/9396814" class="chapter-item" title="466回京面圣">466回京面圣</a>
+                
+                <a href="/chapter/9396815" class="chapter-item" title="465不过扬于尘土">465不过扬于尘土</a>
+                
+                <a href="/chapter/9396816" class="chapter-item" title="464世上再无王妃">464世上再无王妃</a>
+                
+                <a href="/chapter/9396817" class="chapter-item" title="463战后">463战后</a>
+                
+                <a href="/chapter/9396818" class="chapter-item" title="462陨落">462陨落</a>
+                
+                <a href="/chapter/9396819" class="chapter-item" title="461二品之力">461二品之力</a>
+                
+                <a href="/chapter/9396820" class="chapter-item" title="460联手">460联手</a>
+                
+                <a href="/chapter/9396821" class="chapter-item" title="459大混战">459大混战</a>
+                
+                <a href="/chapter/9396822" class="chapter-item" title="458德不配位">458德不配位</a>
+                
+                <a href="/chapter/9396823" class="chapter-item" title="457镇国剑">457镇国剑</a>
+                
+                <a href="/chapter/9396824" class="chapter-item" title="456混战">456混战</a>
+                
+                <a href="/chapter/9396825" class="chapter-item" title="455楚州城破！">455楚州城破！</a>
+                
+                <a href="/chapter/9396826" class="chapter-item" title="454蛮族入侵">454蛮族入侵</a>
+                
+                <a href="/chapter/9396827" class="chapter-item" title="453许七安的决定">453许七安的决定</a>
+                
+                <a href="/chapter/9396828" class="chapter-item" title="452共情">452共情</a>
+                
+                <a href="/chapter/9396829" class="chapter-item" title="451藏身之所">451藏身之所</a>
+                
+                <a href="/chapter/9396830" class="chapter-item" title="450埋伏！">450埋伏！</a>
+                
+                <a href="/chapter/9396831" class="chapter-item" title="449屠城真相！">449屠城真相！</a>
+                
+                <a href="/chapter/9396832" class="chapter-item" title="448真假布政使">448真假布政使</a>
+                
+                <a href="/chapter/9396833" class="chapter-item" title="447万妖国余孽">447万妖国余孽</a>
+                
+                <a href="/chapter/9396834" class="chapter-item" title="446偶遇妖族">446偶遇妖族</a>
+                
+                <a href="/chapter/9396835" class="chapter-item" title="445神秘公主">445神秘公主</a>
+                
+                <a href="/chapter/9396836" class="chapter-item" title="444慕楠栀的身世">444慕楠栀的身世</a>
+                
+                <a href="/chapter/9396837" class="chapter-item" title="443背后的真相">443背后的真相</a>
+                
+                <a href="/chapter/9396838" class="chapter-item" title="442看热闹">442看热闹</a>
+                
+                <a href="/chapter/9396839" class="chapter-item" title="441浮香的秘密">441浮香的秘密</a>
+                
+                <a href="/chapter/9396840" class="chapter-item" title="440打更人暗子">440打更人暗子</a>
+                
+                <a href="/chapter/9396841" class="chapter-item" title="439信息共享">439信息共享</a>
+                
+                <a href="/chapter/9396842" class="chapter-item" title="438镇北王的探子">438镇北王的探子</a>
+                
+                <a href="/chapter/9396843" class="chapter-item" title="437识破真身">437识破真身</a>
+                
+                <a href="/chapter/9396844" class="chapter-item" title="436王妃真容">436王妃真容</a>
+                
+                <a href="/chapter/9396845" class="chapter-item" title="435招魂">435招魂</a>
+                
+                <a href="/chapter/9396846" class="chapter-item" title="434碾压四品">434碾压四品</a>
+                
+                <a href="/chapter/9396847" class="chapter-item" title="433儒家法术书的威力">433儒家法术书的威力</a>
+                
+                <a href="/chapter/9396848" class="chapter-item" title="432追兵已至">432追兵已至</a>
+                
+                <a href="/chapter/9396849" class="chapter-item" title="431逃亡">431逃亡</a>
+                
+                <a href="/chapter/9396850" class="chapter-item" title="430遇袭！">430遇袭！</a>
+                
+                <a href="/chapter/9396851" class="chapter-item" title="429靠岸休整">429靠岸休整</a>
+                
+                <a href="/chapter/9396852" class="chapter-item" title="428水鬼传说">428水鬼传说</a>
+                
+                <a href="/chapter/9396853" class="chapter-item" title="427得人心">427得人心</a>
+                
+                <a href="/chapter/9396854" class="chapter-item" title="426不是冤家不聚头">426不是冤家不聚头</a>
+                
+                <a href="/chapter/9396855" class="chapter-item" title="425白嫖魔法书">425白嫖魔法书</a>
+                
+                <a href="/chapter/9396856" class="chapter-item" title="424担任主办官">424担任主办官</a>
+                
+                <a href="/chapter/9396857" class="chapter-item" title="423禁忌的人体炼成">423禁忌的人体炼成</a>
+                
+                <a href="/chapter/9396858" class="chapter-item" title="422天地会齐聚">422天地会齐聚</a>
+                
+                <a href="/chapter/9396859" class="chapter-item" title="421逐渐逼近真相">421逐渐逼近真相</a>
+                
+                <a href="/chapter/9396860" class="chapter-item" title="420撬开吃货的嘴">420撬开吃货的嘴</a>
+                
+                <a href="/chapter/9396861" class="chapter-item" title="419得罪魏公的后果">419得罪魏公的后果</a>
+                
+                <a href="/chapter/9396862" class="chapter-item" title="418言出法随的威力">418言出法随的威力</a>
+                
+                <a href="/chapter/9396863" class="chapter-item" title="417一挑二">417一挑二</a>
+                
+                <a href="/chapter/9396864" class="chapter-item" title="416强行加入">416强行加入</a>
+                
+                <a href="/chapter/9396865" class="chapter-item" title="415天人之争">415天人之争</a>
+                
+                <a href="/chapter/9396866" class="chapter-item" title="414无人应战">414无人应战</a>
+                
+                <a href="/chapter/9396867" class="chapter-item" title="413约战">413约战</a>
+                
+                <a href="/chapter/9396868" class="chapter-item" title="412科举之路结束">412科举之路结束</a>
+                
+                <a href="/chapter/9396869" class="chapter-item" title="411朝廷的决定">411朝廷的决定</a>
+                
+                <a href="/chapter/9396870" class="chapter-item" title="410北方有变">410北方有变</a>
+                
+                <a href="/chapter/9396871" class="chapter-item" title="409入住许府">409入住许府</a>
+                
+                <a href="/chapter/9396872" class="chapter-item" title="408血屠三千里">408血屠三千里</a>
+                
+                <a href="/chapter/9396873" class="chapter-item" title="407佛像神韵">407佛像神韵</a>
+                
+                <a href="/chapter/9396874" class="chapter-item" title="406结案">406结案</a>
+                
+                <a href="/chapter/9396875" class="chapter-item" title="405午门挡诸公">405午门挡诸公</a>
+                
+                <a href="/chapter/9396876" class="chapter-item" title="404自证清白！">404自证清白！</a>
+                
+                <a href="/chapter/9396877" class="chapter-item" title="403朝堂博弈">403朝堂博弈</a>
+                
+                <a href="/chapter/9396878" class="chapter-item" title="402舞弊案真凶">402舞弊案真凶</a>
+                
+                <a href="/chapter/9396879" class="chapter-item" title="401神秘的许家主母">401神秘的许家主母</a>
+                
+                <a href="/chapter/9396880" class="chapter-item" title="400应对之法">400应对之法</a>
+                
+                <a href="/chapter/9396881" class="chapter-item" title="399如何破局">399如何破局</a>
+                
+                <a href="/chapter/9396882" class="chapter-item" title="398入狱">398入狱</a>
+                
+                <a href="/chapter/9396883" class="chapter-item" title="397舞弊风波">397舞弊风波</a>
+                
+                <a href="/chapter/9396884" class="chapter-item" title="396借住许府">396借住许府</a>
+                
+                <a href="/chapter/9396885" class="chapter-item" title="395讨要丹药">395讨要丹药</a>
+                
+                <a href="/chapter/9396886" class="chapter-item" title="394古怪的气运">394古怪的气运</a>
+                
+                <a href="/chapter/9396887" class="chapter-item" title="393野生术士的来历">393野生术士的来历</a>
+                
+                <a href="/chapter/9396888" class="chapter-item" title="392脱险">392脱险</a>
+                
+                <a href="/chapter/9396889" class="chapter-item" title="391交换信息">391交换信息</a>
+                
+                <a href="/chapter/9396890" class="chapter-item" title="390不灭之躯">390不灭之躯</a>
+                
+                <a href="/chapter/9396891" class="chapter-item" title="389邪物苏醒">389邪物苏醒</a>
+                
+                <a href="/chapter/9396892" class="chapter-item" title="388帝皇之墓">388帝皇之墓</a>
+                
+                <a href="/chapter/9396893" class="chapter-item" title="387墓内凶兽">387墓内凶兽</a>
+                
+                <a href="/chapter/9396894" class="chapter-item" title="386重逢">386重逢</a>
+                
+                <a href="/chapter/9396895" class="chapter-item" title="385下墓！">385下墓！</a>
+                
+                <a href="/chapter/9396896" class="chapter-item" title="384查明下落">384查明下落</a>
+                
+                <a href="/chapter/9396897" class="chapter-item" title="383打听消息">383打听消息</a>
+                
+                <a href="/chapter/9396898" class="chapter-item" title="382倒霉的预言师">382倒霉的预言师</a>
+                
+                <a href="/chapter/9396899" class="chapter-item" title="381五号失联">381五号失联</a>
+                
+                <a href="/chapter/9396900" class="chapter-item" title="380拿捏临安">380拿捏临安</a>
+                
+                <a href="/chapter/9396901" class="chapter-item" title="379思慕的应对">379思慕的应对</a>
+                
+                <a href="/chapter/9396902" class="chapter-item" title="379文会冲突">379文会冲突</a>
+                
+                <a href="/chapter/9396903" class="chapter-item" title="378文会冲突">378文会冲突</a>
+                
+                <a href="/chapter/9396904" class="chapter-item" title="378文会">378文会</a>
+                
+                <a href="/chapter/9396905" class="chapter-item" title="377文会">377文会</a>
+                
+                <a href="/chapter/9396906" class="chapter-item" title="376丹书铁券">376丹书铁券</a>
+                
+                <a href="/chapter/9396907" class="chapter-item" title="375圣人刻刀">375圣人刻刀</a>
+                
+                <a href="/chapter/9396908" class="chapter-item" title="374慕楠栀">374慕楠栀</a>
+                
+                <a href="/chapter/9396909" class="chapter-item" title="373不跪！">373不跪！</a>
+                
+                <a href="/chapter/9396910" class="chapter-item" title="372金刚不败！">372金刚不败！</a>
+                
+                <a href="/chapter/9396911" class="chapter-item" title="371顿悟">371顿悟</a>
+                
+                <a href="/chapter/9396912" class="chapter-item" title="370大乘佛法">370大乘佛法</a>
+                
+                <a href="/chapter/9396913" class="chapter-item" title="369老禅师了">369老禅师了</a>
+                
+                <a href="/chapter/9396914" class="chapter-item" title="368试图嘴炮">368试图嘴炮</a>
+                
+                <a href="/chapter/9396915" class="chapter-item" title="367众生之力">367众生之力</a>
+                
+                <a href="/chapter/9396916" class="chapter-item" title="366八苦阵">366八苦阵</a>
+                
+                <a href="/chapter/9396917" class="chapter-item" title="365出场">365出场</a>
+                
+                <a href="/chapter/9396918" class="chapter-item" title="364你去斗法">364你去斗法</a>
+                
+                <a href="/chapter/9396919" class="chapter-item" title="363兄弟如初">363兄弟如初</a>
+                
+                <a href="/chapter/9396920" class="chapter-item" title="362金刚怒目法相">362金刚怒目法相</a>
+                
+                <a href="/chapter/9396921" class="chapter-item" title="361惊天佛像">361惊天佛像</a>
+                
+                <a href="/chapter/9396922" class="chapter-item" title="360极深渊源之人">360极深渊源之人</a>
+                
+                <a href="/chapter/9396923" class="chapter-item" title="359佛门施压">359佛门施压</a>
+                
+                <a href="/chapter/9396924" class="chapter-item" title="358亦真亦假">358亦真亦假</a>
+                
+                <a href="/chapter/9396925" class="chapter-item" title="357暴徒">357暴徒</a>
+                
+                <a href="/chapter/9396926" class="chapter-item" title="356套话五品">356套话五品</a>
+                
+                <a href="/chapter/9396927" class="chapter-item" title="355混入其中">355混入其中</a>
+                
+                <a href="/chapter/9396928" class="chapter-item" title="354书院震惊">354书院震惊</a>
+                
+                <a href="/chapter/9396929" class="chapter-item" title="353赠书">353赠书</a>
+                
+                <a href="/chapter/9396930" class="chapter-item" title="352榜下捉婿">352榜下捉婿</a>
+                
+                <a href="/chapter/9396931" class="chapter-item" title="351今科会元">351今科会元</a>
+                
+                <a href="/chapter/9396932" class="chapter-item" title="350千面女飞贼">350千面女飞贼</a>
+                
+                <a href="/chapter/9396933" class="chapter-item" title="349另有其人">349另有其人</a>
+                
+                <a href="/chapter/9396934" class="chapter-item" title="348荷包还你">348荷包还你</a>
+                
+                <a href="/chapter/9396935" class="chapter-item" title="347差距太大">347差距太大</a>
+                
+                <a href="/chapter/9396936" class="chapter-item" title="346秘密">346秘密</a>
+                
+                <a href="/chapter/9396937" class="chapter-item" title="345最后一场">345最后一场</a>
+                
+                <a href="/chapter/9396938" class="chapter-item" title="344深不可测">344深不可测</a>
+                
+                <a href="/chapter/9396939" class="chapter-item" title="343智商感人的五号">343智商感人的五号</a>
+                
+                <a href="/chapter/9396940" class="chapter-item" title="342砍了个寂寞">342砍了个寂寞</a>
+                
+                <a href="/chapter/9396941" class="chapter-item" title="341切磋">341切磋</a>
+                
+                <a href="/chapter/9396942" class="chapter-item" title="340差点社死">340差点社死</a>
+                
+                <a href="/chapter/9396943" class="chapter-item" title="339巡街">339巡街</a>
+                
+                <a href="/chapter/9396944" class="chapter-item" title="338赠诗四号">338赠诗四号</a>
+                
+                <a href="/chapter/9396945" class="chapter-item" title="337神秘男人">337神秘男人</a>
+                
+                <a href="/chapter/9396946" class="chapter-item" title="336提拔银锣">336提拔银锣</a>
+                
+                <a href="/chapter/9396947" class="chapter-item" title="335春闱">335春闱</a>
+                
+                <a href="/chapter/9396948" class="chapter-item" title="334抓阄">334抓阄</a>
+                
+                <a href="/chapter/9396949" class="chapter-item" title="333李妙真的决定">333李妙真的决定</a>
+                
+                <a href="/chapter/9396950" class="chapter-item" title="332五品预言师">332五品预言师</a>
+                
+                <a href="/chapter/9396951" class="chapter-item" title="331出关">331出关</a>
+                
+                <a href="/chapter/9396952" class="chapter-item" title="330封爵">330封爵</a>
+                
+                <a href="/chapter/9396953" class="chapter-item" title="329结案">329结案</a>
+                
+                <a href="/chapter/9396954" class="chapter-item" title="328修道">328修道</a>
+                
+                <a href="/chapter/9396955" class="chapter-item" title="327高端内容">327高端内容</a>
+                
+                <a href="/chapter/9396956" class="chapter-item" title="326脱身">326脱身</a>
+                
+                <a href="/chapter/9396957" class="chapter-item" title="325赤裸裸的拉拢">325赤裸裸的拉拢</a>
+                
+                <a href="/chapter/9396958" class="chapter-item" title="324接近真相">324接近真相</a>
+                
+                <a href="/chapter/9396959" class="chapter-item" title="323临安出马">323临安出马</a>
+                
+                <a href="/chapter/9396960" class="chapter-item" title="322将死之人">322将死之人</a>
+                
+                <a href="/chapter/9396961" class="chapter-item" title="321国舅">321国舅</a>
+                
+                <a href="/chapter/9396962" class="chapter-item" title="320罪魁祸首">320罪魁祸首</a>
+                
+                <a href="/chapter/9396963" class="chapter-item" title="319虚假的真相">319虚假的真相</a>
+                
+                <a href="/chapter/9396964" class="chapter-item" title="318认罪">318认罪</a>
+                
+                <a href="/chapter/9396965" class="chapter-item" title="317极限反杀">317极限反杀</a>
+                
+                <a href="/chapter/9396966" class="chapter-item" title="316遇袭">316遇袭</a>
+                
+                <a href="/chapter/9396967" class="chapter-item" title="315后宫之主">315后宫之主</a>
+                
+                <a href="/chapter/9396968" class="chapter-item" title="314不守妇道">314不守妇道</a>
+                
+                <a href="/chapter/9396969" class="chapter-item" title="313查账">313查账</a>
+                
+                <a href="/chapter/9396970" class="chapter-item" title="312邪火焚身">312邪火焚身</a>
+                
+                <a href="/chapter/9396971" class="chapter-item" title="311解剖">311解剖</a>
+                
+                <a href="/chapter/9396972" class="chapter-item" title="310男人的嘴">310男人的嘴</a>
+                
+                <a href="/chapter/9396973" class="chapter-item" title="309交易">309交易</a>
+                
+                <a href="/chapter/9396974" class="chapter-item" title="308霸凌零容忍">308霸凌零容忍</a>
+                
+                <a href="/chapter/9396975" class="chapter-item" title="307仗势欺人">307仗势欺人</a>
+                
+                <a href="/chapter/9396976" class="chapter-item" title="306铃音的反抗">306铃音的反抗</a>
+                
+                <a href="/chapter/9396977" class="chapter-item" title="305皇家秘闻">305皇家秘闻</a>
+                
+                <a href="/chapter/9396978" class="chapter-item" title="304真凶">304真凶</a>
+                
+                <a href="/chapter/9396979" class="chapter-item" title="303逐一问话">303逐一问话</a>
+                
+                <a href="/chapter/9396980" class="chapter-item" title="302现场勘查">302现场勘查</a>
+                
+                <a href="/chapter/9396981" class="chapter-item" title="301探监">301探监</a>
+                
+                <a href="/chapter/9396982" class="chapter-item" title="300兄弟相见">300兄弟相见</a>
+                
+                <a href="/chapter/9396983" class="chapter-item" title="299重逢">299重逢</a>
+                
+                <a href="/chapter/9396984" class="chapter-item" title="298验尸">298验尸</a>
+                
+                <a href="/chapter/9396985" class="chapter-item" title="297详谈">297详谈</a>
+                
+                <a href="/chapter/9396986" class="chapter-item" title="296先查临安">296先查临安</a>
+                
+                <a href="/chapter/9396987" class="chapter-item" title="295撤销爵位">295撤销爵位</a>
+                
+                <a href="/chapter/9396988" class="chapter-item" title="294魏爸爸的关心">294魏爸爸的关心</a>
+                
+                <a href="/chapter/9396989" class="chapter-item" title="294大卤蛋">294大卤蛋</a>
+                
+                <a href="/chapter/9396990" class="chapter-item" title="292大哥活了！">292大哥活了！</a>
+                
+                <a href="/chapter/9396991" class="chapter-item" title="291诈尸">291诈尸</a>
+                
+                <a href="/chapter/9396992" class="chapter-item" title="290守灵">290守灵</a>
+                
+                <a href="/chapter/9396993" class="chapter-item" title="289回京">289回京</a>
+                
+                <a href="/chapter/9396994" class="chapter-item" title="288烫手山芋">288烫手山芋</a>
+                
+                <a href="/chapter/9396995" class="chapter-item" title="287入狱">287入狱</a>
+                
+                <a href="/chapter/9396996" class="chapter-item" title="286脱胎丸">286脱胎丸</a>
+                
+                <a href="/chapter/9396997" class="chapter-item" title="285">285</a>
+                
+                <a href="/chapter/9396998" class="chapter-item" title="284抚恤金">284抚恤金</a>
+                
+                <a href="/chapter/9396999" class="chapter-item" title="283天机师">283天机师</a>
+                
+                <a href="/chapter/9397000" class="chapter-item" title="282另有其人">282另有其人</a>
+                
+                <a href="/chapter/9397001" class="chapter-item" title="281魏渊的怒火">281魏渊的怒火</a>
+                
+                <a href="/chapter/9397002" class="chapter-item" title="280八百里加急">280八百里加急</a>
+                
+                <a href="/chapter/9397003" class="chapter-item" title="279许七安的信">279许七安的信</a>
+                
+                <a href="/chapter/9397004" class="chapter-item" title="278苏醒">278苏醒</a>
+                
+                <a href="/chapter/9397005" class="chapter-item" title="277守灵">277守灵</a>
+                
+                <a href="/chapter/9397006" class="chapter-item" title="276增援">276增援</a>
+                
+                <a href="/chapter/9397007" class="chapter-item" title="275武夫的实力">275武夫的实力</a>
+                
+                <a href="/chapter/9397008" class="chapter-item" title="274屏蔽天机">274屏蔽天机</a>
+                
+                <a href="/chapter/9397009" class="chapter-item" title="273许七安之死">273许七安之死</a>
+                
+                <a href="/chapter/9397010" class="chapter-item" title="272救兵">272救兵</a>
+                
+                <a href="/chapter/9397011" class="chapter-item" title="271请战魂！">271请战魂！</a>
+                
+                <a href="/chapter/9397012" class="chapter-item" title="270四品梦巫">270四品梦巫</a>
+                
+                <a href="/chapter/9397013" class="chapter-item" title="269摊牌">269摊牌</a>
+                
+                <a href="/chapter/9397014" class="chapter-item" title="268出事！">268出事！</a>
+                
+                <a href="/chapter/9397015" class="chapter-item" title="267畏罪自杀">267畏罪自杀</a>
+                
+                <a href="/chapter/9397016" class="chapter-item" title="266审话">266审话</a>
+                
+                <a href="/chapter/9397017" class="chapter-item" title="265慈不掌兵">265慈不掌兵</a>
+                
+                <a href="/chapter/9397018" class="chapter-item" title="264嘴炮">264嘴炮</a>
+                
+                <a href="/chapter/9397019" class="chapter-item" title="263诚意">263诚意</a>
+                
+                <a href="/chapter/9397020" class="chapter-item" title="262捅纸">262捅纸</a>
+                
+                <a href="/chapter/9397021" class="chapter-item" title="261都是人才">261都是人才</a>
+                
+                <a href="/chapter/9397022" class="chapter-item" title="260苏苏的夙愿">260苏苏的夙愿</a>
+                
+                <a href="/chapter/9397023" class="chapter-item" title="259男女授受不亲">259男女授受不亲</a>
+                
+                <a href="/chapter/9397024" class="chapter-item" title="258心理创伤">258心理创伤</a>
+                
+                <a href="/chapter/9397025" class="chapter-item" title="257诡异的案情">257诡异的案情</a>
+                
+                <a href="/chapter/9397026" class="chapter-item" title="256就是他！">256就是他！</a>
+                
+                <a href="/chapter/9397027" class="chapter-item" title="255另有隐情">255另有隐情</a>
+                
+                <a href="/chapter/9397028" class="chapter-item" title="254突袭">254突袭</a>
+                
+                <a href="/chapter/9397029" class="chapter-item" title="253汇报">253汇报</a>
+                
+                <a href="/chapter/9397030" class="chapter-item" title="252社死！">252社死！</a>
+                
+                <a href="/chapter/9397031" class="chapter-item" title="251公开处刑">251公开处刑</a>
+                
+                <a href="/chapter/9397032" class="chapter-item" title="250狗肉铺子">250狗肉铺子</a>
+                
+                <a href="/chapter/9397033" class="chapter-item" title="249收信">249收信</a>
+                
+                <a href="/chapter/9397034" class="chapter-item" title="248怀庆的压制">248怀庆的压制</a>
+                
+                <a href="/chapter/9397035" class="chapter-item" title="247黄历">247黄历</a>
+                
+                <a href="/chapter/9397036" class="chapter-item" title="246推理">246推理</a>
+                
+                <a href="/chapter/9397037" class="chapter-item" title="245吸头">245吸头</a>
+                
+                <a href="/chapter/9397038" class="chapter-item" title="244许七安的资质">244许七安的资质</a>
+                
+                <a href="/chapter/9397039" class="chapter-item" title="243魅">243魅</a>
+                
+                <a href="/chapter/9397040" class="chapter-item" title="242幻术">242幻术</a>
+                
+                <a href="/chapter/9397041" class="chapter-item" title="241钓鱼执法">241钓鱼执法</a>
+                
+                <a href="/chapter/9397042" class="chapter-item" title="240大胆的想法">240大胆的想法</a>
+                
+                <a href="/chapter/9397043" class="chapter-item" title="239深夜推理">239深夜推理</a>
+                
+                <a href="/chapter/9397044" class="chapter-item" title="238二号被怼">238二号被怼</a>
+                
+                <a href="/chapter/9397045" class="chapter-item" title="237枇杷">237枇杷</a>
+                
+                <a href="/chapter/9397046" class="chapter-item" title="236字谜">236字谜</a>
+                
+                <a href="/chapter/9397047" class="chapter-item" title="235字谜">235字谜</a>
+                
+                <a href="/chapter/9397048" class="chapter-item" title="234验尸">234验尸</a>
+                
+                <a href="/chapter/9397049" class="chapter-item" title="233府衙">233府衙</a>
+                
+                <a href="/chapter/9397050" class="chapter-item" title="232白帝城">232白帝城</a>
+                
+                <a href="/chapter/9397051" class="chapter-item" title="231未亡人">231未亡人</a>
+                
+                <a href="/chapter/9397052" class="chapter-item" title="230练手">230练手</a>
+                
+                <a href="/chapter/9397053" class="chapter-item" title="229遇袭">229遇袭</a>
+                
+                <a href="/chapter/9397054" class="chapter-item" title="228许七安的信">228许七安的信</a>
+                
+                <a href="/chapter/9397055" class="chapter-item" title="227题诗">227题诗</a>
+                
+                <a href="/chapter/9397056" class="chapter-item" title="226戒碑">226戒碑</a>
+                
+                <a href="/chapter/9397057" class="chapter-item" title="225水猴子">225水猴子</a>
+                
+                <a href="/chapter/9397058" class="chapter-item" title="224不去教坊司">224不去教坊司</a>
+                
+                <a href="/chapter/9397059" class="chapter-item" title="223谋杀">223谋杀</a>
+                
+                <a href="/chapter/9397060" class="chapter-item" title="222监守自盗">222监守自盗</a>
+                
+                <a href="/chapter/9397061" class="chapter-item" title="221晋升方法">221晋升方法</a>
+                
+                <a href="/chapter/9397062" class="chapter-item" title="220立命">220立命</a>
+                
+                <a href="/chapter/9397063" class="chapter-item" title="219我没有家人">219我没有家人</a>
+                
+                <a href="/chapter/9397064" class="chapter-item" title="218离京">218离京</a>
+                
+                <a href="/chapter/9397065" class="chapter-item" title="217满船清梦压星河">217满船清梦压星河</a>
+                
+                <a href="/chapter/9397066" class="chapter-item" title="216嘲讽">216嘲讽</a>
+                
+                <a href="/chapter/9397067" class="chapter-item" title="215关起门说话">215关起门说话</a>
+                
+                <a href="/chapter/9397068" class="chapter-item" title="214畅销的鸡精">214畅销的鸡精</a>
+                
+                <a href="/chapter/9397069" class="chapter-item" title="213守夜">213守夜</a>
+                
+                <a href="/chapter/9397070" class="chapter-item" title="212新宅入住">212新宅入住</a>
+                
+                <a href="/chapter/9397071" class="chapter-item" title="211请你吃面">211请你吃面</a>
+                
+                <a href="/chapter/9397072" class="chapter-item" title="210狮子吼">210狮子吼</a>
+                
+                <a href="/chapter/9397073" class="chapter-item" title="209粗制鸡精">209粗制鸡精</a>
+                
+                <a href="/chapter/9397074" class="chapter-item" title="208新宅购入">208新宅购入</a>
+                
+                <a href="/chapter/9397075" class="chapter-item" title="207共情">207共情</a>
+                
+                <a href="/chapter/9397076" class="chapter-item" title="206牢狱之灾">206牢狱之灾</a>
+                
+                <a href="/chapter/9397077" class="chapter-item" title="205巫神教的手段">205巫神教的手段</a>
+                
+                <a href="/chapter/9397078" class="chapter-item" title="204井底女鬼">204井底女鬼</a>
+                
+                <a href="/chapter/9397079" class="chapter-item" title="203井内邪气">203井内邪气</a>
+                
+                <a href="/chapter/9397080" class="chapter-item" title="202术士的本质">202术士的本质</a>
+                
+                <a href="/chapter/9397081" class="chapter-item" title="201许七安的日记">201许七安的日记</a>
+                
+                <a href="/chapter/9397082" class="chapter-item" title="200齐聚教司坊">200齐聚教司坊</a>
+                
+                <a href="/chapter/9397083" class="chapter-item" title="199背后黑手">199背后黑手</a>
+                
+                <a href="/chapter/9397084" class="chapter-item" title="198飞燕女侠">198飞燕女侠</a>
+                
+                <a href="/chapter/9397085" class="chapter-item" title="197周赤雄的下落">197周赤雄的下落</a>
+                
+                <a href="/chapter/9397086" class="chapter-item" title="196热爱白嫖">196热爱白嫖</a>
+                
+                <a href="/chapter/9397087" class="chapter-item" title="195审问">195审问</a>
+                
+                <a href="/chapter/9397088" class="chapter-item" title="194神殊大师">194神殊大师</a>
+                
+                <a href="/chapter/9397089" class="chapter-item" title="193寄生">193寄生</a>
+                
+                <a href="/chapter/9397090" class="chapter-item" title="192信">192信</a>
+                
+                <a href="/chapter/9397091" class="chapter-item" title="191简单的故事">191简单的故事</a>
+                
+                <a href="/chapter/9397092" class="chapter-item" title="190悲剧">190悲剧</a>
+                
+                <a href="/chapter/9397093" class="chapter-item" title="189往事">189往事</a>
+                
+                <a href="/chapter/9397094" class="chapter-item" title="188六号的行踪">188六号的行踪</a>
+                
+                <a href="/chapter/9397095" class="chapter-item" title="187为你写诗">187为你写诗</a>
+                
+                <a href="/chapter/9397096" class="chapter-item" title="186英雄出场">186英雄出场</a>
+                
+                <a href="/chapter/9397097" class="chapter-item" title="185狐妖">185狐妖</a>
+                
+                <a href="/chapter/9397098" class="chapter-item" title="184会所嫩模">184会所嫩模</a>
+                
+                <a href="/chapter/9397099" class="chapter-item" title="183抢男人！">183抢男人！</a>
+                
+                <a href="/chapter/9397100" class="chapter-item" title="182重伤">182重伤</a>
+                
+                <a href="/chapter/9397101" class="chapter-item" title="181四品术士">181四品术士</a>
+                
+                <a href="/chapter/9397102" class="chapter-item" title="180垂涎欲滴">180垂涎欲滴</a>
+                
+                <a href="/chapter/9397103" class="chapter-item" title="179誉王">179誉王</a>
+                
+                <a href="/chapter/9397104" class="chapter-item" title="178国师洛玉衡">178国师洛玉衡</a>
+                
+                <a href="/chapter/9397105" class="chapter-item" title="177拉拢">177拉拢</a>
+                
+                <a href="/chapter/9397106" class="chapter-item" title="176黑袍人">176黑袍人</a>
+                
+                <a href="/chapter/9397107" class="chapter-item" title="175黑猫道长">175黑猫道长</a>
+                
+                <a href="/chapter/9397108" class="chapter-item" title="174平远伯嫡子">174平远伯嫡子</a>
+                
+                <a href="/chapter/9397109" class="chapter-item" title="173蛊族">173蛊族</a>
+                
+                <a href="/chapter/9397110" class="chapter-item" title="172扬眉吐气">172扬眉吐气</a>
+                
+                <a href="/chapter/9397111" class="chapter-item" title="171闪瞎狗眼">171闪瞎狗眼</a>
+                
+                <a href="/chapter/9397112" class="chapter-item" title="170观想法相">170观想法相</a>
+                
+                <a href="/chapter/9397113" class="chapter-item" title="169安抚">169安抚</a>
+                
+                <a href="/chapter/9397114" class="chapter-item" title="168灵龙发狂">168灵龙发狂</a>
+                
+                <a href="/chapter/9397115" class="chapter-item" title="167小孩子才做选择">167小孩子才做选择</a>
+                
+                <a href="/chapter/9397116" class="chapter-item" title="166左右为难">166左右为难</a>
+                
+                <a href="/chapter/9397117" class="chapter-item" title="165对弈">165对弈</a>
+                
+                <a href="/chapter/9397118" class="chapter-item" title="164朝中秘密">164朝中秘密</a>
+                
+                <a href="/chapter/9397119" class="chapter-item" title="163光天化日">163光天化日</a>
+                
+                <a href="/chapter/9397120" class="chapter-item" title="162盘树大师">162盘树大师</a>
+                
+                <a href="/chapter/9397121" class="chapter-item" title="161非暴力不合作">161非暴力不合作</a>
+                
+                <a href="/chapter/9397122" class="chapter-item" title="160青龙寺">160青龙寺</a>
+                
+                <a href="/chapter/9397123" class="chapter-item" title="159做牛做马">159做牛做马</a>
+                
+                <a href="/chapter/9397124" class="chapter-item" title="158三家姓奴">158三家姓奴</a>
+                
+                <a href="/chapter/9397125" class="chapter-item" title="157骑我！">157骑我！</a>
+                
+                <a href="/chapter/9397126" class="chapter-item" title="156灵龙">156灵龙</a>
+                
+                <a href="/chapter/9397127" class="chapter-item" title="155效忠">155效忠</a>
+                
+                <a href="/chapter/9397128" class="chapter-item" title="154湖畔游玩">154湖畔游玩</a>
+                
+                <a href="/chapter/9397129" class="chapter-item" title="153离奇死亡">153离奇死亡</a>
+                
+                <a href="/chapter/9397130" class="chapter-item" title="152无中生友">152无中生友</a>
+                
+                <a href="/chapter/9397131" class="chapter-item" title="151分头行动">151分头行动</a>
+                
+                <a href="/chapter/9397132" class="chapter-item" title="150遇事不决……">150遇事不决……</a>
+                
+                <a href="/chapter/9397133" class="chapter-item" title="149初代监正">149初代监正</a>
+                
+                <a href="/chapter/9397134" class="chapter-item" title="148京察在即">148京察在即</a>
+                
+                <a href="/chapter/9397135" class="chapter-item" title="147真正的任务">147真正的任务</a>
+                
+                <a href="/chapter/9397136" class="chapter-item" title="146蛊神复苏">146蛊神复苏</a>
+                
+                <a href="/chapter/9397137" class="chapter-item" title="145雨夜">145雨夜</a>
+                
+                <a href="/chapter/9397138" class="chapter-item" title="144解除城禁">144解除城禁</a>
+                
+                <a href="/chapter/9397139" class="chapter-item" title="143捉拿人犯">143捉拿人犯</a>
+                
+                <a href="/chapter/9397140" class="chapter-item" title="142新的进展">142新的进展</a>
+                
+                <a href="/chapter/9397141" class="chapter-item" title="141金牌在手">141金牌在手</a>
+                
+                <a href="/chapter/9397142" class="chapter-item" title="140杀无赦！">140杀无赦！</a>
+                
+                <a href="/chapter/9397143" class="chapter-item" title="139水下的秘密">139水下的秘密</a>
+                
+                <a href="/chapter/9397144" class="chapter-item" title="138">138</a>
+                
+                <a href="/chapter/9397145" class="chapter-item" title="137将功赎罪">137将功赎罪</a>
+                
+                <a href="/chapter/9397146" class="chapter-item" title="136长生">136长生</a>
+                
+                <a href="/chapter/9397147" class="chapter-item" title="135桑泊被炸！">135桑泊被炸！</a>
+                
+                <a href="/chapter/9397148" class="chapter-item" title="134求救">134求救</a>
+                
+                <a href="/chapter/9397149" class="chapter-item" title="133请辞">133请辞</a>
+                
+                <a href="/chapter/9397150" class="chapter-item" title="132我的真心话">132我的真心话</a>
+                
+                <a href="/chapter/9397151" class="chapter-item" title="131重罪！">131重罪！</a>
+                
+                <a href="/chapter/9397152" class="chapter-item" title="130高于生命">130高于生命</a>
+                
+                <a href="/chapter/9397153" class="chapter-item" title="129禽兽不如">129禽兽不如</a>
+                
+                <a href="/chapter/9397154" class="chapter-item" title="128抄家">128抄家</a>
+                
+                <a href="/chapter/9397155" class="chapter-item" title="127今晚包场">127今晚包场</a>
+                
+                <a href="/chapter/9397156" class="chapter-item" title="126内幕消息">126内幕消息</a>
+                
+                <a href="/chapter/9397157" class="chapter-item" title="125镇北王">125镇北王</a>
+                
+                <a href="/chapter/9397158" class="chapter-item" title="124二公主临安">124二公主临安</a>
+                
+                <a href="/chapter/9397159" class="chapter-item" title="123异变">123异变</a>
+                
+                <a href="/chapter/9397160" class="chapter-item" title="122桑泊下的秘密">122桑泊下的秘密</a>
+                
+                <a href="/chapter/9397161" class="chapter-item" title="121元景帝">121元景帝</a>
+                
+                <a href="/chapter/9397162" class="chapter-item" title="120命案">120命案</a>
+                
+                <a href="/chapter/9397163" class="chapter-item" title="119焕然一新">119焕然一新</a>
+                
+                <a href="/chapter/9397164" class="chapter-item" title="118真正的炼金术">118真正的炼金术</a>
+                
+                <a href="/chapter/9397165" class="chapter-item" title="117果然是他！">117果然是他！</a>
+                
+                <a href="/chapter/9397166" class="chapter-item" title="116青橘">116青橘</a>
+                
+                <a href="/chapter/9397167" class="chapter-item" title="115金锣对打">115金锣对打</a>
+                
+                <a href="/chapter/9397168" class="chapter-item" title="114抢人">114抢人</a>
+                
+                <a href="/chapter/9397169" class="chapter-item" title="113恩重如山">113恩重如山</a>
+                
+                <a href="/chapter/9397170" class="chapter-item" title="112万妖国公主">112万妖国公主</a>
+                
+                <a href="/chapter/9397171" class="chapter-item" title="111查房">111查房</a>
+                
+                <a href="/chapter/9397172" class="chapter-item" title="110天才">110天才</a>
+                
+                <a href="/chapter/9397173" class="chapter-item" title="109一叶障目">109一叶障目</a>
+                
+                <a href="/chapter/9397174" class="chapter-item" title="108人前显圣">108人前显圣</a>
+                
+                <a href="/chapter/9397175" class="chapter-item" title="107闪瞎狗眼">107闪瞎狗眼</a>
+                
+                <a href="/chapter/9397176" class="chapter-item" title="106夜巡">106夜巡</a>
+                
+                <a href="/chapter/9397177" class="chapter-item" title="105二五仔">105二五仔</a>
+                
+                <a href="/chapter/9397178" class="chapter-item" title="104抱大腿">104抱大腿</a>
+                
+                <a href="/chapter/9397179" class="chapter-item" title="103狼人杀">103狼人杀</a>
+                
+                <a href="/chapter/9397180" class="chapter-item" title="102萌新报道">102萌新报道</a>
+                
+                <a href="/chapter/9397181" class="chapter-item" title="101宿命">101宿命</a>
+                
+                <a href="/chapter/9397182" class="chapter-item" title="100邀请">100邀请</a>
+                
+                <a href="/chapter/9397183" class="chapter-item" title="099万妖国">099万妖国</a>
+                
+                <a href="/chapter/9397184" class="chapter-item" title="098铜皮铁骨">098铜皮铁骨</a>
+                
+                <a href="/chapter/9397185" class="chapter-item" title="097替死鬼">097替死鬼</a>
+                
+                <a href="/chapter/9397186" class="chapter-item" title="096上交">096上交</a>
+                
+                <a href="/chapter/9397187" class="chapter-item" title="095天地会">095天地会</a>
+                
+                <a href="/chapter/9397188" class="chapter-item" title="094道门">094道门</a>
+                
+                <a href="/chapter/9397189" class="chapter-item" title="093地宗法宝">093地宗法宝</a>
+                
+                <a href="/chapter/9397190" class="chapter-item" title="092八品修身">092八品修身</a>
+                
+                <a href="/chapter/9397191" class="chapter-item" title="091一夜春风">091一夜春风</a>
+                
+                <a href="/chapter/9397192" class="chapter-item" title="090带薪休假">090带薪休假</a>
+                
+                <a href="/chapter/9397193" class="chapter-item" title="089击毙">089击毙</a>
+                
+                <a href="/chapter/9397194" class="chapter-item" title="088反击">088反击</a>
+                
+                <a href="/chapter/9397195" class="chapter-item" title="087炼神境的实力">087炼神境的实力</a>
+                
+                <a href="/chapter/9397196" class="chapter-item" title="086开战！">086开战！</a>
+                
+                <a href="/chapter/9397197" class="chapter-item" title="085硝石">085硝石</a>
+                
+                <a href="/chapter/9397198" class="chapter-item" title="084妖物作乱">084妖物作乱</a>
+                
+                <a href="/chapter/9397199" class="chapter-item" title="083成为打更人">083成为打更人</a>
+                
+                <a href="/chapter/9397200" class="chapter-item" title="082开天门">082开天门</a>
+                
+                <a href="/chapter/9397201" class="chapter-item" title="081资质">081资质</a>
+                
+                <a href="/chapter/9397202" class="chapter-item" title="080问心关">080问心关</a>
+                
+                <a href="/chapter/9397203" class="chapter-item" title="079测试">079测试</a>
+                
+                <a href="/chapter/9397204" class="chapter-item" title="078打更人的邀请">078打更人的邀请</a>
+                
+                <a href="/chapter/9397205" class="chapter-item" title="077衙门">077衙门</a>
+                
+                <a href="/chapter/9397206" class="chapter-item" title="076打更人">076打更人</a>
+                
+                <a href="/chapter/9397207" class="chapter-item" title="075和光同尘">075和光同尘</a>
+                
+                <a href="/chapter/9397208" class="chapter-item" title="074倒台">074倒台</a>
+                
+                <a href="/chapter/9397209" class="chapter-item" title="073劫持">073劫持</a>
+                
+                <a href="/chapter/9397210" class="chapter-item" title="072元素周期表">072元素周期表</a>
+                
+                <a href="/chapter/9397211" class="chapter-item" title="071长夜漫漫">071长夜漫漫</a>
+                
+                <a href="/chapter/9397212" class="chapter-item" title="070过夜">070过夜</a>
+                
+                <a href="/chapter/9397213" class="chapter-item" title="069打茶围">069打茶围</a>
+                
+                <a href="/chapter/9397214" class="chapter-item" title="068一家人整整齐齐">068一家人整整齐齐</a>
+                
+                <a href="/chapter/9397215" class="chapter-item" title="067有缘人">067有缘人</a>
+                
+                <a href="/chapter/9397216" class="chapter-item" title="066不去勾栏许七安">066不去勾栏许七安</a>
+                
+                <a href="/chapter/9397217" class="chapter-item" title="065驱虎吞狼">065驱虎吞狼</a>
+                
+                <a href="/chapter/9397218" class="chapter-item" title="064上青云山">064上青云山</a>
+                
+                <a href="/chapter/9397219" class="chapter-item" title="063跟踪">063跟踪</a>
+                
+                <a href="/chapter/9397220" class="chapter-item" title="062思想禁锢">062思想禁锢</a>
+                
+                <a href="/chapter/9397221" class="chapter-item" title="061帮我查一个人">061帮我查一个人</a>
+                
+                <a href="/chapter/9397222" class="chapter-item" title="060读书人的追求（下）">060读书人的追求（下）</a>
+                
+                <a href="/chapter/9397223" class="chapter-item" title="060读书人的追求（上）">060读书人的追求（上）</a>
+                
+                <a href="/chapter/9397224" class="chapter-item" title="059无冕之皇">059无冕之皇</a>
+                
+                <a href="/chapter/9397225" class="chapter-item" title="058游山">058游山</a>
+                
+                <a href="/chapter/9397226" class="chapter-item" title="057儒家的战斗">057儒家的战斗</a>
+                
+                <a href="/chapter/9397227" class="chapter-item" title="056长公主怀庆">056长公主怀庆</a>
+                
+                <a href="/chapter/9397228" class="chapter-item" title="055如何开天门">055如何开天门</a>
+                
+                <a href="/chapter/9397229" class="chapter-item" title="054绝世诗才">054绝世诗才</a>
+                
+                <a href="/chapter/9397230" class="chapter-item" title="053有一事相求">053有一事相求</a>
+                
+                <a href="/chapter/9397231" class="chapter-item" title="052云鹿书院">052云鹿书院</a>
+                
+                <a href="/chapter/9397232" class="chapter-item" title="051捣蛋鬼">051捣蛋鬼</a>
+                
+                <a href="/chapter/9397233" class="chapter-item" title="050制造罪名">050制造罪名</a>
+                
+                <a href="/chapter/9397234" class="chapter-item" title="049儒家屠龙术">049儒家屠龙术</a>
+                
+                <a href="/chapter/9397235" class="chapter-item" title="048两种可能">048两种可能</a>
+                
+                <a href="/chapter/9397236" class="chapter-item" title="047三个想法">047三个想法</a>
+                
+                <a href="/chapter/9397237" class="chapter-item" title="046婶婶的心意">046婶婶的心意</a>
+                
+                <a href="/chapter/9397238" class="chapter-item" title="045炼金术天才！">045炼金术天才！</a>
+                
+                <a href="/chapter/9397239" class="chapter-item" title="044气场！">044气场！</a>
+                
+                <a href="/chapter/9397240" class="chapter-item" title="043杂交技术">043杂交技术</a>
+                
+                <a href="/chapter/9397241" class="chapter-item" title="042神秘的大哥">042神秘的大哥</a>
+                
+                <a href="/chapter/9397242" class="chapter-item" title="041等价交换">041等价交换</a>
+                
+                <a href="/chapter/9397243" class="chapter-item" title="040望气术">040望气术</a>
+                
+                <a href="/chapter/9397244" class="chapter-item" title="039奇怪运气">039奇怪运气</a>
+                
+                <a href="/chapter/9397245" class="chapter-item" title="038以文乱法">038以文乱法</a>
+                
+                <a href="/chapter/9397246" class="chapter-item" title="037有种拍死我！">037有种拍死我！</a>
+                
+                <a href="/chapter/9397247" class="chapter-item" title="036监正的弟子！">036监正的弟子！</a>
+                
+                <a href="/chapter/9397248" class="chapter-item" title="035君子当诚">035君子当诚</a>
+                
+                <a href="/chapter/9397249" class="chapter-item" title="034放人！">034放人！</a>
+                
+                <a href="/chapter/9397250" class="chapter-item" title="033儒家德行">033儒家德行</a>
+                
+                <a href="/chapter/9397251" class="chapter-item" title="032四处求援">032四处求援</a>
+                
+                <a href="/chapter/9397252" class="chapter-item" title="031炼神境">031炼神境</a>
+                
+                <a href="/chapter/9397253" class="chapter-item" title="030借一两银子">030借一两银子</a>
+                
+                <a href="/chapter/9397254" class="chapter-item" title="029匹夫一怒">029匹夫一怒</a>
+                
+                <a href="/chapter/9397255" class="chapter-item" title="028官二代">028官二代</a>
+                
+                <a href="/chapter/9397256" class="chapter-item" title="027大哥在这">027大哥在这</a>
+                
+                <a href="/chapter/9397257" class="chapter-item" title="026天天捡钱">026天天捡钱</a>
+                
+                <a href="/chapter/9397258" class="chapter-item" title="025浩然正气">025浩然正气</a>
+                
+                <a href="/chapter/9397259" class="chapter-item" title="024绝世之诗">024绝世之诗</a>
+                
+                <a href="/chapter/9397260" class="chapter-item" title="023不能破身">023不能破身</a>
+                
+                <a href="/chapter/9397261" class="chapter-item" title="022作词">022作词</a>
+                
+                <a href="/chapter/9397262" class="chapter-item" title="021运气过人">021运气过人</a>
+                
+                <a href="/chapter/9397263" class="chapter-item" title="020一事无成">020一事无成</a>
+                
+                <a href="/chapter/9397264" class="chapter-item" title="019雏鸡初成长">019雏鸡初成长</a>
+                
+                <a href="/chapter/9397265" class="chapter-item" title="018囚徒困境">018囚徒困境</a>
+                
+                <a href="/chapter/9397266" class="chapter-item" title="017杀人案">017杀人案</a>
+                
+                <a href="/chapter/9397267" class="chapter-item" title="016疑点重重">016疑点重重</a>
+                
+                <a href="/chapter/9397268" class="chapter-item" title="015死而复生">015死而复生</a>
+                
+                <a href="/chapter/9397269" class="chapter-item" title="014司天监">014司天监</a>
+                
+                <a href="/chapter/9397270" class="chapter-item" title="013大奉王朝">013大奉王朝</a>
+                
+                <a href="/chapter/9397271" class="chapter-item" title="012案件真相">012案件真相</a>
+                
+                <a href="/chapter/9397272" class="chapter-item" title="011修炼体系">011修炼体系</a>
+                
+                <a href="/chapter/9397273" class="chapter-item" title="010天不生我许新年">010天不生我许新年</a>
+                
+                <a href="/chapter/9397274" class="chapter-item" title="009天赋异禀">009天赋异禀</a>
+                
+                <a href="/chapter/9397275" class="chapter-item" title="008满门忠烈">008满门忠烈</a>
+                
+                <a href="/chapter/9397276" class="chapter-item" title="007只收童子">007只收童子</a>
+                
+                <a href="/chapter/9397277" class="chapter-item" title="006高中化学">006高中化学</a>
+                
+                <a href="/chapter/9397278" class="chapter-item" title="005戴罪立功">005戴罪立功</a>
+                
+                <a href="/chapter/9397279" class="chapter-item" title="004人为事件">004人为事件</a>
+                
+                <a href="/chapter/9397280" class="chapter-item" title="003容我推理">003容我推理</a>
+                
+                <a href="/chapter/9397281" class="chapter-item" title="002妖物作祟">002妖物作祟</a>
+                
+                <a href="/chapter/9397282" class="chapter-item" title="001牢狱之灾">001牢狱之灾</a>
+                
+            </div>
+        </div>
+    </div>
+
+    <style>
+    .site-footer { 
+        text-align: center; 
+        padding: 15px;
+        color: var(--text-mute); 
+        font-size: 12px; 
+        border-top: 1px solid var(--border-color); 
+        margin-top: 20px;
+        background: var(--bg-body);
+        line-height: 1.8;
+    }
+    .site-footer a {
+        color: var(--text-mute);
+        text-decoration: none;
+        margin-left: 8px;
+    }
+    .site-footer a:hover {
+        color: var(--accent-color);
+        text-decoration: underline;
+    }
+
+    /* 🚀 移动端右下角悬浮按钮样式 */
+    .mobile-scroll-btn {
+        position: fixed;
+        bottom: 80px; /* 避开可能的浏览器底部栏 */
+        right: 20px;
+        width: 45px;
+        height: 45px;
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(5px);
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        z-index: 2000;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        transition: 0.3s;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: none; /* 默认隐藏，仅移动端 JS 开启 */
+    }
+    
+    @media (max-width: 768px) {
+        .mobile-scroll-btn { display: flex; }
+    }
+</style>
+
+<div id="scrollDownBtn" class="mobile-scroll-btn" onclick="scrollToBottom()">▼</div>
+
+<div class="site-footer">
+    © 2026 
+    
+        漫画柜 (manhuagui.cc)
+    
+    | 极速直连引擎支持 
+    | <a href="/sitemap.xml" target="_blank">网站地图</a>
+</div>
+
+<script>
+    // 1. 夜间模式切换
+    function toggleTheme() {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        if (currentTheme === 'dark') {
+            document.documentElement.removeAttribute('data-theme');
+            localStorage.setItem('manga-theme', 'light');
+        } else {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            localStorage.setItem('manga-theme', 'dark');
+        }
+    }
+
+    // 2. 移动端汉堡选单控制
+    document.addEventListener('DOMContentLoaded', function() {
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        const scrollBtn = document.getElementById('scrollDownBtn');
+        
+        // 🚀 关键逻辑：如果在阅读页面，隐藏悬浮按钮
+        if (window.location.pathname.indexOf('/chapter/') !== -1) {
+            if (scrollBtn) scrollBtn.style.display = 'none';
+        }
+
+        if (menuToggle && navLinks) {
+            menuToggle.addEventListener('click', function(e) {
+                e.stopPropagation();
+                menuToggle.classList.toggle('active');
+                navLinks.classList.toggle('active');
+            });
+            document.addEventListener('click', function(e) {
+                if (!menuToggle.contains(e.target) && !navLinks.contains(e.target)) {
+                    menuToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                }
+            });
+        }
+    });
+
+    // 🚀 滚动到底部功能
+    function scrollToBottom() {
+        window.scrollTo({
+            top: document.body.scrollHeight,
+            behavior: 'smooth'
+        });
+    }
+</script>
+
+<script>
+var _hmt = _hmt || [];
+(function() {
+  var hm = document.createElement("script");
+  hm.src = "https://hm.baidu.com/hm.js?c00a3d5cb455199a8ece266bbd9f8293";
+  var s = document.getElementsByTagName("script")[0]; 
+  s.parentNode.insertBefore(hm, s);
+})();
+</script>
+
+    <script>
+        // 🚀 章节排序功能
+        function toggleSort() {
+            const grid = document.getElementById('chapterGrid');
+            const items = Array.from(grid.children);
+            const btn = document.getElementById('sortBtn');
+            grid.innerHTML = "";
+            items.reverse().forEach(item => grid.appendChild(item));
+            btn.innerText = btn.innerText.includes("正序") ? "倒序 ↑" : "正序 ↓";
+        }
+    </script>
+</body>
+</html>

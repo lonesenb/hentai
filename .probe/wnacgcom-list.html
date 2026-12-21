@@ -1,0 +1,422 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
+    <meta name="viewport"
+          content="width=device-width,initial-scale=1.0, minimum-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+    <meta http-equiv="X-UA-Compatible" content="IE=edge"/>
+    <meta name="format-detection" content="telephone=no"/>
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="white">
+        <meta name="wap-font-scale" content="no">
+        
+    <meta name="Keywords" content="漫畫,成人漫畫,手機漫畫,紳士漫畫,同人志"/>
+    <meta name="Description"
+          content="紳士漫畫移動版-專注分享漢化本子"/>
+    <title>紳士漫畫移動版-專注分享漢化本子</title>
+
+    <link href="/themes/mo/images/global.css" rel="stylesheet" type="text/css"/>
+    <link type="text/css" href="/themes/mo/images/style.css?=23.11.19" rel="stylesheet"/>
+    <link rel="stylesheet" type="text/css" href="/themes/mo/images/mo-modal.css?v=3"/>
+    <script type="text/javascript" src="/themes/mo/images/common.2026100201.js"></script>
+    <script type="text/javascript" src="/themes/mo/images/jquery-1.9.1.min.js"></script>
+    <script type="text/javascript" src="/themes/mo/images/jquery.cookie.js" charset="utf-8"></script>
+    <script type="text/javascript" src="/themes/mo/images/search.js"></script>
+    <script type="text/javascript" src="/themes/mo/images/nav.js"></script>
+    <script type="text/javascript" src="/themes/mo/images/m_classify.js" ></script>
+    <script src="https://s2.pstatp.com/cdn/expire-1-M/jquery.lazyload/1.9.1/jquery.lazyload.min.js" data-no-instant></script>
+    <script type="text/javascript">
+      $(function() {
+          $("img").lazyload({ 
+          placeholder : "loading.jpg",
+                 effect: "fadeIn"
+           });  
+      });
+    </script>
+    <style>
+    #meiu_float_box {
+        width: 320px;
+}
+    .searInput {
+            height: 28px;
+            margin: 8px 0 0 0px;
+    }
+    .classBox .classopen ul {
+        position: absolute;
+        z-index: 9999;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        border: 1px solid #ddd;
+    }
+    .nav li {
+        width: 16.666% !important;
+    }
+    
+    .nav li:nth-child(5) {
+        background: url(/themes/mo/images/nav_line.gif) no-repeat right center !important;
+        background-size: 1px 50% !important;
+    }
+    
+    .nav li:nth-child(6),
+    .nav li:last-child {
+        background: none !important;
+    }
+    
+    .nav li a {
+        white-space: nowrap !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+    }
+    .classBox .OperaBar li a {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        display: block;
+    }
+    .classBox .classopen li a {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+    </style>
+</head>
+
+<body><a href="https://www.wnacg.com/cdn-cgi/content?id=nOr6K7H1gNNBiKqMwS5H5si4nIctiJ0z1YvuE3bvhEk-1797063311.2924247-1.2.1.1-D7LO3PJv2YLnMQtaVdySpYJapUhTM8iy4bXwsPfQcvGIR.DN_iJRhMCztbblqp0T" aria-hidden="true" rel="nofollow noopener" style="display: none !important; visibility: hidden !important"></a>
+<div id="meiu_float_box" style="position:fixed!important;position:absolute;top:0;left:0;z-index:1001;width:320px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 12px 40px rgba(0,0,0,.2);display:none;"></div>
+
+    <!--head-->
+    <div class="header">
+        <!--搜索-->
+        <div class="serCh" id="serCh">
+            <form id="searchForm album_search" action="/search/" method="get"> 
+     <a href="javascript:void(0);" onclick="m_global.closed('serCh')" class="searClose"></a> 
+     <a href="javascript:void(0);" onclick="serchAction()" class="searBtn"></a> 
+                <div class="serChinputBox"><input type="text" class="searInput" name="q" value="" title="搜索漫畫" id="searInput"><input style="display:none" type="radio" name="f" value="_all" checked />
+<input style="display:none" name="s" value="create_time_DESC" />
+<input style="display:none" name="syn" value="yes" />
+<button style="display:none" type="" name=""></button></div>
+            </form>
+        </div>
+
+        <!--导航入口-->
+        <!--<div class="menuBar" id="menuBar">
+            <ul>
+                <li><a href="/" title="漫畫">漫畫</a></li>
+                <li><a href="https://forum.wnacg.com" title="論壇">論壇</a></li>
+                <li><a href="#" title=""></a></li>
+            </ul>
+            <a href="javascript:void(0);" class="searClose" onClick="m_global.closed('menuBar')"></a>
+        </div>-->
+        <!--导航入口 end-->
+        <div class="logo"><a href="/"><img src="/themes/mo/images/logo.png" width="105" height="44"></a></div>
+        <a href="#" title="" class="icon setup" onClick="m_global.Open('menuBar')"></a>
+        <a href="javascript:;" title="" class="icon serch" onClick="m_global.serchAction('serCh')"></a>
+                <a title="" class="icon head" href="/users-login.html"><span class="tip" id="subscribe"></span></a>        <a href="https://wnacg01.link/" target="_blank" rel="noopener" title="發佈頁" style="float:right;margin: 10px 20px 0 0;padding: 2px 15px;border-radius: 10px;font-size: 14px;line-height: 18px;background: #e0edff;border: 1px solid #2f7df6;color: #2f7df6;text-decoration:none;white-space:nowrap;">發佈頁</a>
+    </div>
+    <!--head end-->
+
+    <ul class="nav autoHeight">
+        <li><a href="/" title="推荐">推荐</a></li>
+        <li><a href="/albums.html" class="cur" title="更新">更新</a></li>
+        <li><a href="/albums-favorite_ranking.html" title="排行">排行</a></li>
+        <li><a href="/app/" title="app">APP</a></li>
+        <li><a href="https://www.yeyuai.me/explore/app/?ranking=recommended_rank&ref=6g3g" title="紳士AI">紳士AI</a></li>
+        <li><a href="https://www.yeyuai.me/tools/list/?ref=8tdm" title="AI脱衣换脸">AI脱衣</a></li>
+    </ul>
+    <div class="classBox autoHeight">
+        <ul class="OperaBar" id="classTit">
+                            <li><a href="javascript:void(0);">同人志</a></li>
+                            <li><a href="javascript:void(0);">單行本</a></li>
+                            <li><a href="javascript:void(0);">雜誌&短篇</a></li>
+                                                </ul>
+        <div class="classopen" id="classCon">
+
+                            <ul>
+                                            <li><a href="/albums-index-cate-5.html">全部</a></li>
+                                            <li><a href="/albums-index-cate-1.html">漢化</a></li>
+                                            <li><a href="/albums-index-cate-12.html">日語</a></li>
+                                            <li><a href="/albums-index-cate-16.html">English</a></li>
+                                            <li><a href="/albums-index-cate-2.html">CG畫集</a></li>
+                                            <li><a href="/albums-index-cate-3.html">Cosplay</a></li>
+                                            <li><a href="/albums-index-cate-22.html">3D漫畫</a></li>
+                                            <li><a href="/albums-index-cate-37.html">AI圖集</a></li>
+                                    </ul>
+                            <ul>
+                                            <li><a href="/albums-index-cate-6.html">全部</a></li>
+                                            <li><a href="/albums-index-cate-9.html">漢化</a></li>
+                                            <li><a href="/albums-index-cate-13.html">日語</a></li>
+                                            <li><a href="/albums-index-cate-17.html">English</a></li>
+                                    </ul>
+                            <ul>
+                                            <li><a href="/albums-index-cate-7.html">全部</a></li>
+                                            <li><a href="/albums-index-cate-10.html">漢化</a></li>
+                                            <li><a href="/albums-index-cate-14.html">日語</a></li>
+                                            <li><a href="/albums-index-cate-18.html">English</a></li>
+                                    </ul>
+                                        
+        </div>
+ <div class="imgBox">
+<div><a href="https://attdownload-3.com/?attributionId=230" target="_blank"><img alt="星神少女" style="width: 100%;" src="//t4.qy0.ru/data/t/3725/09/xssnwap.gif"></a></div><br />
+<div><a href="https://ent.gbekw.shop/?n=1202-hz18" target="_blank"><img alt="海贼王18+" style="width: 100%;" src="//t4.qy0.ru/data/t/3537/99/17751175811601.gif"></a></div><script  type="text/javascript">
+window.onload = function() {
+	var local1=document.getElementById('videoID');
+	local1.autoplay = true;
+	local1.loop = true;
+	local1.muted=true;
+	if(local1.paused){ 
+		local1.play();  
+	} else {
+		local1.pause();  
+	}
+}
+function btn(){
+	var local=document.getElementById('videoID');  
+	if(local.paused){ 
+		local.play(); 
+	} else {
+		local.pause(); 
+	}
+}
+</script>
+        <div class="Sub_H2 classify">
+<span class="Title classify">
+            	<a href="/">首頁</a><em>&gt;</em><a href="/albums-index-cate-5.html">同人誌</a><em>&gt;</em>漢化</span>
+</div><link rel="stylesheet" href="/themes/weitu/images/series-tag.2026120401.css" />
+    <!--操作-->
+<ul class="col_2" id="classify_container">
+            <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412642.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/42/17970096302108619.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">LUXsumildo·被胁迫の母猪女骑士·纷争恶堕最终篇（拉特兰C汉化组）</a>
+            <span class="info">
+                30張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412641.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/41/17970096208952984.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">LUXsumildo·幸运色狼定制色图月度合集（拉特兰C汉化组）</a>
+            <span class="info">
+                17張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412640.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/40/1797009618795436.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">LUXsumildo·婊子造物主————Alpha·金！（拉特兰C汉化组）</a>
+            <span class="info">
+                26張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412638.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/38/17970095985535345.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[捕食少女 (カラスちゃん)] 私にこんな口聞いて、親ガチャ失敗したのか Lv.3｜敢這麼和我說話你的媽是批發的？ Lv3 [中国語] [DL版]</a>
+            <span class="info">
+                81張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412637.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/37/17970095967673716.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[いちごシロップ (こおり)] オレがハナちゃんになった日</a>
+            <span class="info">
+                32張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412636.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/36/17970095904573725.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[粉末抹茶 (いなそつ)] 水着ララアンセム (シャドウバース) [中国翻訳]</a>
+            <span class="info">
+                13張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412635.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/35/1797009584129288.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[爆π堂 (口VE)] BSS×NTR恋する爆乳ボーイッシュ・ガール前編 [中国翻訳]</a>
+            <span class="info">
+                60張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412634.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/34/17970095763475584.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[柵野14] 乳首マッサージでノーハンド射精しちゃうふたなりさんの話♡ [中国翻訳]</a>
+            <span class="info">
+                40張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412633.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/33/17970095761938635.jpg" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[会心屋 (家事王)] 護堂一冴 淫紋を刻まれる3 [DL版]</a>
+            <span class="info">
+                49張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412632.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/32/17970095726962213.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[リムダ] 公安局の三流悪党は、ちOぽ様に勝てない [中国翻訳]</a>
+            <span class="info">
+                8張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412631.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/31/17970095677842516.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[ミモネル] ３サキュバスと契約ハーレムえっち♥｜与3只契约魅魔的后宫做爱♥ [醋拌柠檬鱼汉化组]</a>
+            <span class="info">
+                8張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412630.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/30/17970095498703645.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[マメ] 五等分の花嫁 NTR Part (五等分の花嫁) [維蘭德湯谷性癖研究漢化組]</a>
+            <span class="info">
+                59張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412629.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/29/179700953184379.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[アイスクリウム (vanilla)] さぁこれから天使のお仕事の時間です!! 1~3｜来吧 接下来就是天使的工作时间了！！ 1~3 [耀依个人汉化]</a>
+            <span class="info">
+                100張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412628.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/28/17970095246871941.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[ろいやるびっち (haruhisky)] アオハルトラレ2 [Temp個人翻譯]  [DL版]</a>
+            <span class="info">
+                100張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412627.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/27/17970095234145259.jpg" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[まる桃] TSして美少女になったオレに会社の後輩がしれっと挿れてくる｜TS美少女的我，被公司的后辈若无其事地插了进来 [中国翻訳]</a>
+            <span class="info">
+                51張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412626.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/26/17970095200365111.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[ちみはうす (たかぴ)] 桜小鷹の露出日和 3 [中国翻訳] [DL版]</a>
+            <span class="info">
+                30張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412625.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/25/17970095159387403.jpg" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[じょん] Mo監督 (大神ミオ) [中国翻訳]</a>
+            <span class="info">
+                13張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412624.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/24/17970095142413915.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[じょん] Lmyちゃんサークル飲み (雪花ラミィ) [中国翻訳]</a>
+            <span class="info">
+                12張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412623.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/23/17970095081213664.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">[squeezecandyheaven (いちはや)] 双子の姉とHできる! [紫藤汉化组] [DL版]</a>
+            <span class="info">
+                28張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+                <li class="cate-1">
+                            <a class="ImgA autoHeight" href="/photos-index-aid-412622.html">
+                                            <img src="//t4.qy0.ru/data/t/4126/22/17970095044622378.webp" width="100%"/>
+                                                        </a>
+                        <a class="txtA">(C108) [ReON Cafe (ReON)] 虚狩りの甘く乱れる夜 (ゼンレスゾーンゼロ)｜虚狩的甜美沉沦之夜 [中国翻訳]</a>
+            <span class="info">
+                22張圖片，
+                                    創建於2026-12-12                            </span>
+             
+                    </li>
+    </ul>
+</div>
+<div class="sh">
+<div><a href="https://cfy0.hvdml9ei.shop/?dc=LESS16" target="_blank"><img alt="黄果短剧" style="width: 100%;" src="//t4.qy0.ru/data/t/3057/66/17908709708181.gif"></a></div></div>
+<div class="block-pagination">
+<div class="page">
+ <span class="thispage">1</span>  <a href="/albums-index-page-2-cate-1.html">2</a>  <a href="/albums-index-page-3-cate-1.html">3</a>  <a href="/albums-index-page-4-cate-1.html">4</a>  <a href="/albums-index-page-5-cate-1.html">5</a>  <a href="/albums-index-page-6136-cate-1.html">6136</a>  <span class="next"><a href="/albums-index-page-2-cate-1.html">後頁&gt;</a></span> </div>
+</div>
+
+<div class="bottom">
+        <div class="pageLine"><img src="/themes/mo/images/head_line.gif" width="100%"></div>
+        <ul class="subNav">
+            <li><a href=""></a></li>
+            <li><a href=""></a></li>
+            <li class="last"><a href="javascript:;" onClick="m_global.toTop()"><span class="a6">返回頂部</span></a></li>
+        </ul>
+    </div>
+<div style="display:none"></div>
+    <!-- Yandex.Metrika counter -->
+<script type="text/javascript" >
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+
+   ym(88763966, "init", {
+        clickmap:true,
+        trackLinks:true,
+        accurateTrackBounce:true,
+        webvisor:true
+   });
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/88763966" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"5f55a2f78bfe4692b239baeff667b245","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

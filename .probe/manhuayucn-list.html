@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>漫画鱼 - 在线免费看漫画</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="renderer" content="webkit">
+<meta name="keywords" content="漫画,免费漫画,漫画网站,手机漫画,漫画搜索">
+<meta name="description" content="漫画鱼是一个免费的漫画平台，提供海量的漫画在线免费观看。">
+<meta name="applicable-device" content="pc">
+<link rel="canonical" href="https://www.manhuayu88.com/" />
+<link rel="alternate" media="only screen and (max-width: 640px)" href="https://m.manhuayu88.com/" >
+<meta name="mobile-agent" content="format=html5;url=https://m.manhuayu88.com/" />
+<meta name="mobile-agent" content="format=xhtml;url=https://m.manhuayu88.com/" />
+<meta http-equiv="Cache-Control" content="no-transform " />
+<link rel="stylesheet" href="/static/libs/bulma/1.0.4/css/bulma.min.css">
+<link rel="stylesheet" href="/static/fonts/iconfont/iconfont.css?v=1.0.10">
+<link rel="stylesheet" href="/static/css/style.css?v=1.0.10">
+<script>
+(function () {
+    if (/iPhone|iPad|iPod|Android|Windows Phone|BlackBerry|Mobile/i.test(navigator.userAgent)) {
+        var CURRENT_URL = window.location.href;
+        if (CURRENT_URL.indexOf("?pc") < 0 && CURRENT_URL.indexOf("?mobile_redirect") < 0) {
+            var url = new URL(CURRENT_URL);
+            var pcDomain = 'www.';
+            var mDomain = 'm.';
+            if (url.hostname.startsWith(pcDomain)) {
+                url.hostname = url.hostname.replace(pcDomain, mDomain);
+                window.location.href = url.toString();
+            }
+        }
+    }
+})();
+</script>
+<script defer src="https://tj.manhuayu88.com/script.js" data-website-id="32d13395-eeea-44a1-bad5-c435ae66d307" data-domains="www.manhuayu88.com,m.manhuayu88.com"></script>
+</head>
+<body>
+<header class="header">
+    <div class="topbar">
+        <div class="container">
+            <nav class="level">
+                <div class="level-left">
+                    <div class="level-item">漫画鱼，在线免费看漫画！</div>
+                </div>
+                <div class="level-right">
+                    <div class="level-item">
+                        <div id="hTitle">
+                            <i class="iconfont icon-time-circle"></i>
+                            阅读记录
+                        </div>
+                        <div id="hContent" style="display: none;"></div>
+                    </div>
+                </div>
+            </nav>
+        </div>
+    </div>
+    <div class="container">
+        <div class="header-main level">
+            <div class="level-item">
+                <div class="logo">
+                    <a href="/"><img src="/static/img/logo.png" alt="漫画鱼"></a>
+                </div>
+            </div>
+            <div class="level-item">
+                <div>
+                    <form class="form-inline navbar-form" action="/search" method="post">
+                        <div class="field has-addons search-box">
+                            <p class="control">
+                                <input type="search" name="q" id="searchinput" value="" placeholder="请输入搜索关键词" class="input">
+                            </p>
+                            <p class="control">
+                                <button class="button">搜索</button>
+                            </p>
+                        </div>
+                    </form>
+                    <div class="search-keyword">
+                        <a href="/search?q=%E4%B8%80%E4%BA%BA%E4%B9%8B%E4%B8%8B">一人之下</a>
+                        <a href="/search?q=%E6%96%97%E7%BD%97%E5%A4%A7%E9%99%86">斗罗大陆</a>
+                        <a href="/search?q=%E6%96%97%E7%A0%B4%E8%8B%8D%E7%A9%B9">斗破苍穹</a>
+                        <a href="/search?q=%E5%A4%A7%E7%8E%8B%E9%A5%B6%E5%91%BD">大王饶命</a>
+                        <a href="/search?q=%E5%A4%A9%E5%AE%98%E8%B5%90%E7%A6%8F">天官赐福</a>
+                        <a href="/search?q=%E7%A5%9E%E5%8D%B0%E7%8E%8B%E5%BA%A7">神印王座</a>
+                        <a href="/search?q=%E7%8E%A9%E7%89%A9">玩物</a>
+                    </div>
+                </div>
+            </div>
+            <div class="level-item">
+                <div class="gg">
+                    <a href="javascript:void(0);"><img src="/static/img/234x60.png" border="0" width="234" height="60"></a>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+<nav class="navbar" role="navigation" aria-label="main navigation">
+    <div class="container">
+        <div id="navbarBasicExample" class="navbar-menu">
+            <div class="navbar-start">
+                <a href="/" class="navbar-item active">首页</a>
+                <a href="/category/area/guonei" class="navbar-item">国内</a>
+                <a href="/category/area/riben" class="navbar-item">日本</a>
+                <a href="/category/area/hanguo" class="navbar-item">韩国</a>
+                <a href="/update" class="navbar-item">最近更新</a>
+                <a href="/ranking" class="navbar-item">排行榜</a>
+                <a href="/category" class="navbar-item">全部漫画</a>
+            </div>
+        </div>
+    </div>
+</nav>
+<div class="subnav">
+    <div class="container">
+        <a href="/category/theme/rexue">热血</a>
+        <a href="/category/theme/xuanhuan">玄幻</a>
+        <a href="/category/theme/dushi">都市</a>
+        <a href="/category/theme/yanqing">言情</a>
+        <a href="/category/theme/xiaoyuan">校园</a>
+        <a href="/category/theme/lianai">恋爱</a>
+        <a href="/category/theme/chuanyue">穿越</a>
+        <a href="/category/theme/gaoxiao">搞笑</a>
+        <a href="/category/theme/jingji">竞技</a>
+        <a href="/category/theme/zhiyu">治愈</a>
+        <a href="/category/theme/danvzhu">大女主</a>
+        <a href="/category/theme/gedou">格斗</a>
+        <a href="/category/theme/tiyu">体育</a>
+        <a href="/category/theme/maoxian">冒险</a>
+        <a href="/category/theme/lizhi">励志</a>
+        <a href="/category/theme/chunqing">纯情</a>
+        <a href="/category/theme/qihuan">奇幻</a>
+        <a href="/category/theme/tuanchong">团宠</a>
+        <a href="/category/theme/xitong">系统</a>
+        <a href="/category/theme/gufeng">古风</a>
+    </div>
+</div>
+<main class="main-content">
+    <div class="container" id="content-container">
+        <div class="banner" id="top-banner">
+            <div class="banner_no1">
+                <ul>
+                    <li class="b1">
+                        <a href="/17513" target="_blank">
+                            <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17513.webp"></div>
+                            <div class="name">残缺姐妹</div>
+                        </a>
+                    </li>
+                    <li class="b2">
+                        <a href="/17512" target="_blank">
+                            <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17512.webp"></div>
+                            <div class="name">臆想记</div>
+                        </a>
+                    </li>
+                    <li class="b3">
+                        <a href="/17511" target="_blank">
+                            <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17511.webp"></div>
+                            <div class="name">好奇怪</div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="banner_no2">
+                <ul>
+                    <li class="b4">
+                        <a href="/17510" target="_blank">
+                            <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17510.webp"></div>
+                            <div class="name">上野同学开发完毕</div>
+                        </a>
+                    </li>
+                    <li class="b5">
+                        <a href="/17509" target="_blank">
+                            <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17509.webp"></div>
+                            <div class="name">FLEHMEN</div>
+                        </a>
+                    </li>
+                    <li class="b6">
+                        <a href="/17508" target="_blank">
+                            <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17508.webp"></div>
+                            <div class="name">宝宝勇者斗恶龙</div>
+                        </a>
+                    </li>
+                    <li class="b7">
+                        <a href="/17507" target="_blank">
+                            <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17507.webp"></div>
+                            <div class="name">恶役千金被聚集起来的结果～为了回到原来的世界，性格恶劣的大家以成为善人为目标～</div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+            <div class="banner_no3">
+                <a href="/17506" target="_blank">
+                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17506.webp"></div>
+                    <div class="name">向星辰许愿</div>
+                </a>
+            </div>
+        </div>
+        <div class="columns">
+            <div class="column is-9">
+                <div class="panel is-white">
+                    <div class="panel-heading">
+                        <h2>国内</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="grid is-col-min-5 is-gap-2">
+                            <div class="cell comic-item">
+    <a href="/17464" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17464.webp"></div>
+        <div class="name text-ignore">无限细菌死灵法师</div>
+    </a>
+    <p class="chapter">第21话 黄金时代背后的血</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17442" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17442.webp"></div>
+        <div class="name text-ignore">夜的命名术</div>
+    </a>
+    <p class="chapter">021 昆仑客</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17377" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17377.webp"></div>
+        <div class="name text-ignore">青丘女帝：夫君要造反</div>
+    </a>
+    <p class="chapter">第124话 再见了，南嘉</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17104-aDj7x" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17104-aDj7x.webp"></div>
+        <div class="name text-ignore">如果主角是一个过度沉迷于个人形象的角色，这会是个问题吗？</div>
+    </a>
+    <p class="chapter">第38话 第38话：屠龙之前先找路</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17348" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17348.webp"></div>
+        <div class="name text-ignore">龙女回归了/드래곤 여친이 귀환했다</div>
+    </a>
+    <p class="chapter">第12话 第12话：那道光与瞒不住的秘密</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17282" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17282.webp"></div>
+        <div class="name text-ignore">他是直男啊！</div>
+    </a>
+    <p class="chapter">第35话</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17277" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17277.webp"></div>
+        <div class="name text-ignore">嘿！臭宝</div>
+    </a>
+    <p class="chapter">第27话 你是我的唯一</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17273" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17273.webp"></div>
+        <div class="name text-ignore">技能无冷却？我化身亡灵天灾！</div>
+    </a>
+    <p class="chapter">04 最后通牒</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17265" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17265.webp"></div>
+        <div class="name text-ignore">暴食者.</div>
+    </a>
+    <p class="chapter">怀疑</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17264" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17264.webp"></div>
+        <div class="name text-ignore">暴君少女尼禄的叛乱/暴君少女ネロの反逆</div>
+    </a>
+    <p class="chapter">第19话 第19话：赤手碎屏障震慑全场</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17262" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17262.webp"></div>
+        <div class="name text-ignore">叫我森先生</div>
+    </a>
+    <p class="chapter">第422话 与猫大战2</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17261" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17261.webp"></div>
+        <div class="name text-ignore">老师别闹</div>
+    </a>
+    <p class="chapter">新作来了~</p>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-3">
+                <div class="panel is-white is-ranking">
+                    <div class="panel-heading">
+                        <h2>人气排行榜</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="media">
+                            <div class="media-left">
+                                <a href="/9197" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/9197.webp"></div>
+                                </a>
+                            </div>
+                            <div class="media-content">
+                                <p><a href="/9197" target="_blank">一人之下一人之下一人之下一人之下</a></p>
+                                <b>NO.1</b>
+                                <em>上车，一起耍！</em>
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">2</span></div>
+                            <div class="media-content">
+                                <a href="/9189">绍宋</a>
+                            </div>
+                            <div class="media-right">
+でじろう
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">3</span></div>
+                            <div class="media-content">
+                                <a href="/8550">元尊</a>
+                            </div>
+                            <div class="media-right">
+Dr.大
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">4</span></div>
+                            <div class="media-content">
+                                <a href="/8047">武动乾坤</a>
+                            </div>
+                            <div class="media-right">
+でじろう
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">5</span></div>
+                            <div class="media-content">
+                                <a href="/8968">妖神记</a>
+                            </div>
+                            <div class="media-right">
+踏雪动漫
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">6</span></div>
+                            <div class="media-content">
+                                <a href="/4218">大王饶命</a>
+                            </div>
+                            <div class="media-right">
+阅动文化
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">7</span></div>
+                            <div class="media-content">
+                                <a href="/9428">大象无形</a>
+                            </div>
+                            <div class="media-right">
+番奇动漫
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">8</span></div>
+                            <div class="media-content">
+                                <a href="/10487">武炼巅峰</a>
+                            </div>
+                            <div class="media-right">
+噼咔噼
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">9</span></div>
+                            <div class="media-content">
+                                <a href="/9039">顶级气运，悄悄修炼千年</a>
+                            </div>
+                            <div class="media-right">
+星空社
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="columns">
+            <div class="column is-9">
+                <div class="panel is-white">
+                    <div class="panel-heading">
+                        <h2>日本</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="grid is-col-min-5 is-gap-2">
+                            <div class="cell comic-item">
+    <a href="/17513" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17513.webp"></div>
+        <div class="name text-ignore">残缺姐妹</div>
+    </a>
+    <p class="chapter">第25话</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17512" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17512.webp"></div>
+        <div class="name text-ignore">臆想记</div>
+    </a>
+    <p class="chapter">第49话 未来保姆 （三）</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17511" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17511.webp"></div>
+        <div class="name text-ignore">好奇怪</div>
+    </a>
+    <p class="chapter">第125话 地下室 21</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17510" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17510.webp"></div>
+        <div class="name text-ignore">上野同学开发完毕</div>
+    </a>
+    <p class="chapter">第1卷</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17509" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17509.webp"></div>
+        <div class="name text-ignore">FLEHMEN</div>
+    </a>
+    <p class="chapter">全一卷</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17508" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17508.webp"></div>
+        <div class="name text-ignore">宝宝勇者斗恶龙</div>
+    </a>
+    <p class="chapter">第01话</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17507" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17507.webp"></div>
+        <div class="name text-ignore">恶役千金被聚集起来的结果～为了回到原来的世界，性格恶劣的大家以成为善人为目标～</div>
+    </a>
+    <p class="chapter">第01话</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17506" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17506.webp"></div>
+        <div class="name text-ignore">向星辰许愿</div>
+    </a>
+    <p class="chapter">短篇</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17505" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17505.webp"></div>
+        <div class="name text-ignore">蜘蛛格温：盛大首秀</div>
+    </a>
+    <p class="chapter">第02话</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17504" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17504.webp"></div>
+        <div class="name text-ignore">公司女孩</div>
+    </a>
+    <p class="chapter">机翻全一卷</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17503" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17503.webp"></div>
+        <div class="name text-ignore">优子铃作品集＆插画创作技巧 运用透明水彩描绘惹人怜爱的少女</div>
+    </a>
+    <p class="chapter">画集</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17502" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17502.webp"></div>
+        <div class="name text-ignore">和狼哥哥一起</div>
+    </a>
+    <p class="chapter">第01话</p>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-3">
+                <div class="panel is-white is-ranking">
+                    <div class="panel-heading">
+                        <h2>人气排行榜</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="media">
+                            <div class="media-left">
+                                <a href="/3388" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/3388.webp"></div>
+                                </a>
+                            </div>
+                            <div class="media-content">
+                                <p><a href="/3388" target="_blank">血十字：第一卷血十字：第一卷血十字：第一卷血十字：第一卷</a></p>
+                                <b>NO.1</b>
+                                <em>第9话</em>
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">2</span></div>
+                            <div class="media-content">
+                                <a href="/4224">古惑仔</a>
+                            </div>
+                            <div class="media-right">
+牛佬
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">3</span></div>
+                            <div class="media-content">
+                                <a href="/7369">魔都精兵的奴隶</a>
+                            </div>
+                            <div class="media-right">
+竹村洋平
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">4</span></div>
+                            <div class="media-content">
+                                <a href="/7509">海贼王</a>
+                            </div>
+                            <div class="media-right">
+尾田栄一郎
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">5</span></div>
+                            <div class="media-content">
+                                <a href="/4385">大蛇的新娘</a>
+                            </div>
+                            <div class="media-right">
+フシアシクモ
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">6</span></div>
+                            <div class="media-content">
+                                <a href="/8721-A22no">斗破苍穹</a>
+                            </div>
+                            <div class="media-right">
+任翔
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">7</span></div>
+                            <div class="media-content">
+                                <a href="/12680">神雕侠侣</a>
+                            </div>
+                            <div class="media-right">
+黄玉郎
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">8</span></div>
+                            <div class="media-content">
+                                <a href="/13175">看脸时代</a>
+                            </div>
+                            <div class="media-right">
+泰俊
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">9</span></div>
+                            <div class="media-content">
+                                <a href="/13240">去见妈妈的路上</a>
+                            </div>
+                            <div class="media-right">
+GOMYANG,GOMYANG
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="columns">
+            <div class="column is-9">
+                <div class="panel is-white">
+                    <div class="panel-heading">
+                        <h2>韩国</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="grid is-col-min-5 is-gap-2">
+                            <div class="cell comic-item">
+    <a href="/17486" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17486.webp"></div>
+        <div class="name text-ignore">魔法师的回忆录</div>
+    </a>
+    <p class="chapter">第3话</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17458" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17458.webp"></div>
+        <div class="name text-ignore">她成为了公爵家的男仆</div>
+    </a>
+    <p class="chapter">第27话</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17453" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17453.webp"></div>
+        <div class="name text-ignore">救救翻车鱼公主/개복치 공주를 살려라!</div>
+    </a>
+    <p class="chapter">第8话 父子决裂夺都之谋</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17452" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17452.webp"></div>
+        <div class="name text-ignore">华尔街天才的投资方法/월가 천재의 투자법/El método de inversión con fecha de caducidad de un genio de Wall Street</div>
+    </a>
+    <p class="chapter">第16话 枪口与基金之间的务实</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17451" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17451.webp"></div>
+        <div class="name text-ignore">第二个神之子</div>
+    </a>
+    <p class="chapter">第1话</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17450" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17450.webp"></div>
+        <div class="name text-ignore">朔风将至</div>
+    </a>
+    <p class="chapter">第20话</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17446" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17446.webp"></div>
+        <div class="name text-ignore">第七皇子想跑路/7황자는 도망치고 싶다</div>
+    </a>
+    <p class="chapter">第29话 时间倒回遇山贼</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17444" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17444.webp"></div>
+        <div class="name text-ignore">年上姐姐俱乐部</div>
+    </a>
+    <p class="chapter">[第26话] 在吉州岛发生的事(2)</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17443" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17443.webp"></div>
+        <div class="name text-ignore">出身于剑术名门的死灵法师/검술 명가의 네크로맨서/Sword of the Undying/The Necromancer of a Swordsmanship Family/The Necromancer of a Noble Sword Family/The Necromancer of a Renowned Sword Family/Sword of The Undying/The Necromancer of the RenownedSwordmaster Family</div>
+    </a>
+    <p class="chapter">第36话 第36话：生日蛋糕与净化请求</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17404" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17404.webp"></div>
+        <div class="name text-ignore">新入职公务员抓完反派就下班/신입 공무원은 빌런 잡고 퇴근합니다</div>
+    </a>
+    <p class="chapter">第11话 锁定毒王接头</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17394" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17394.webp"></div>
+        <div class="name text-ignore">北部大公的疯子女婿/북부 대공의 미친 데릴사위</div>
+    </a>
+    <p class="chapter">第11话 第8话：活下来的只有他</p>
+</div>
+                            <div class="cell comic-item">
+    <a href="/17385" target="_blank">
+        <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17385.webp"></div>
+        <div class="name text-ignore">玩乐关系</div>
+    </a>
+    <p class="chapter">第02话</p>
+</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-3">
+                <div class="panel is-white is-ranking">
+                    <div class="panel-heading">
+                        <h2>人气排行榜</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="media">
+                            <div class="media-left">
+                                <a href="/9696" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/9696.webp"></div>
+                                </a>
+                            </div>
+                            <div class="media-content">
+                                <p><a href="/9696" target="_blank">星剑大师星剑大师星剑大师星剑大师</a></p>
+                                <b>NO.1</b>
+                                <em>第146话</em>
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">2</span></div>
+                            <div class="media-content">
+                                <a href="/9027">全知读者视角</a>
+                            </div>
+                            <div class="media-right">
+Sleep-C
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">3</span></div>
+                            <div class="media-content">
+                                <a href="/9296">米德乌特</a>
+                            </div>
+                            <div class="media-right">
+원김
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">4</span></div>
+                            <div class="media-content">
+                                <a href="/15801">即使怪谈降临也要上班</a>
+                            </div>
+                            <div class="media-right">
+佚名
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">5</span></div>
+                            <div class="media-content">
+                                <a href="/2376">扑通扑通攻略记</a>
+                            </div>
+                            <div class="media-right">
+未知
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">6</span></div>
+                            <div class="media-content">
+                                <a href="/1361">罗莎娜：守护女主人公哥哥的方法</a>
+                            </div>
+                            <div class="media-right">
+BAEK JI-YEON
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">7</span></div>
+                            <div class="media-content">
+                                <a href="/8671">剑术名门的小儿子</a>
+                            </div>
+                            <div class="media-right">
+AZI
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">8</span></div>
+                            <div class="media-content">
+                                <a href="/16435">一日体验</a>
+                            </div>
+                            <div class="media-right">
+자연산새송이
+                            </div>
+                        </div>
+                        <div class="media">
+                            <div class="media-left"><span class="tag is-warning">9</span></div>
+                            <div class="media-content">
+                                <a href="/8870">少年佣兵</a>
+                            </div>
+                            <div class="media-right">
+孙继浩
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="columns">
+            <div class="column is-9">
+                <div class="panel is-white is-update-list">
+                    <div class="panel-heading">
+                        <h2>最近更新</h2>
+                    </div>
+                    <div class="panel-body">
+                        <ul>
+                            <li>
+                                <b><a href="/17194" target="_blank" title="鸠占鹊巢的你">鸠占鹊巢的你</a></b>
+                                <em>更新至: <a href="/17194/5.html" target="_blank">第05话</a></em>
+                                <p>作者: 藏人幸明</p>
+                                <dfn>12-12</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/16718" target="_blank" title="花与灰烬">花与灰烬</a></b>
+                                <em>更新至: <a href="/16718/39.html" target="_blank">第39话</a></em>
+                                <p>作者: 오루</p>
+                                <dfn>12-12</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/4118" target="_blank" title="养成了偏执男二">养成了偏执男二</a></b>
+                                <em>更新至: <a href="/4118/122.html" target="_blank">第121话</a></em>
+                                <p>作者: 윤하월</p>
+                                <dfn>12-12</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/13600" target="_blank" title="浪漫诅咒">浪漫诅咒</a></b>
+                                <em>更新至: <a href="/13600/92.html" target="_blank">第92话</a></em>
+                                <p>作者: DAWON</p>
+                                <dfn>12-11</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/9766" target="_blank" title="和反派成为了契约家人">和反派成为了契约家人</a></b>
+                                <em>更新至: <a href="/9766/173.html" target="_blank">外传第13话</a></em>
+                                <p>作者: 설이수</p>
+                                <dfn>12-11</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/9165" target="_blank" title="斗罗大陆 5 重生唐三">斗罗大陆 5 重生唐三</a></b>
+                                <em>更新至: <a href="/9165/330.html" target="_blank">313 影魔</a></em>
+                                <p>作者: 神漫君</p>
+                                <dfn>12-11</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/8296" target="_blank" title="黑手党保姆">黑手党保姆</a></b>
+                                <em>更新至: <a href="/8296/128.html" target="_blank">第119话</a></em>
+                                <p>作者: Violent Matter</p>
+                                <dfn>12-11</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/17215" target="_blank" title="隙中焰刃">隙中焰刃</a></b>
+                                <em>更新至: <a href="/17215/19.html" target="_blank">第19话</a></em>
+                                <p>作者: 熔五郎</p>
+                                <dfn>12-11</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/16741" target="_blank" title="本大爷是圣女　～本大爷是圣女而你是反派千金　由我们这对最强搭档来完美通关乙女游戏吧～">本大爷是圣女　～本大爷是圣女而你是反派千金　由我们这对最强搭档来完美通关乙女游戏吧～</a></b>
+                                <em>更新至: <a href="/16741/5.html" target="_blank">第05话</a></em>
+                                <p>作者: 寺井赤音</p>
+                                <dfn>12-11</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/15892" target="_blank" title="山剧">山剧</a></b>
+                                <em>更新至: <a href="/15892/30.html" target="_blank">第30话</a></em>
+                                <p>作者: 峰浪了(峰浪りょう)</p>
+                                <dfn>12-11</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/14941" target="_blank" title="怨灵日和">怨灵日和</a></b>
+                                <em>更新至: <a href="/14941/12.html" target="_blank">第12话</a></em>
+                                <p>作者: イマイ悠</p>
+                                <dfn>12-11</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/11542" target="_blank" title="暴力万岁">暴力万岁</a></b>
+                                <em>更新至: <a href="/11542/82.html" target="_blank">第80话</a></em>
+                                <p>作者: なだいにし</p>
+                                <dfn>12-11</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/7509" target="_blank" title="海贼王">海贼王</a></b>
+                                <em>更新至: <a href="/7509/406.html" target="_blank">第1201话</a></em>
+                                <p>作者: 尾田栄一郎</p>
+                                <dfn>12-11</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/10026" target="_blank" title="转生在男性禁入的游戏世界">转生在男性禁入的游戏世界</a></b>
+                                <em>更新至: <a href="/10026/19.html" target="_blank">第19话</a></em>
+                                <p>作者: 端桜了</p>
+                                <dfn>12-11</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/7658" target="_blank" title="私生活与在公司时的形象截然不同的二人">私生活与在公司时的形象截然不同的二人</a></b>
+                                <em>更新至: <a href="/7658/91.html" target="_blank">第83话</a></em>
+                                <p>作者: 金沢真之介</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/17450" target="_blank" title="朔风将至">朔风将至</a></b>
+                                <em>更新至: <a href="/17450/20.html" target="_blank">第20话</a></em>
+                                <p>作者: 스르륵코믹스</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/7629" target="_blank" title="超自然武装当哒当">超自然武装当哒当</a></b>
+                                <em>更新至: <a href="/7629/288.html" target="_blank">第255话</a></em>
+                                <p>作者: 龙幸伸</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/3173" target="_blank" title="帝都圣杯奇谭 Fate/type Redline">帝都圣杯奇谭 Fate/type Redline</a></b>
+                                <em>更新至: <a href="/3173/68.html" target="_blank">第26.1话</a></em>
+                                <p>作者: 平野棱二</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/13309" target="_blank" title="祸不单行">祸不单行</a></b>
+                                <em>更新至: <a href="/13309/91.html" target="_blank">第91话</a></em>
+                                <p>作者: 李惠</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/7346" target="_blank" title="重生后成为FFF级巫医">重生后成为FFF级巫医</a></b>
+                                <em>更新至: <a href="/7346/112.html" target="_blank">第112话完</a></em>
+                                <p>作者: Mr.BBark</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/12892-AZBLz" target="_blank" title="拳王归来">拳王归来</a></b>
+                                <em>更新至: <a href="/12892-AZBLz/83.html" target="_blank">第78话 拳王, 重返武林盟</a></em>
+                                <p>作者: 刘辰星/S2</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/4207" target="_blank" title="超人的时代">超人的时代</a></b>
+                                <em>更新至: <a href="/4207/263.html" target="_blank">[第二季] 第171话</a></em>
+                                <p>作者: Supp</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/17513" target="_blank" title="残缺姐妹">残缺姐妹</a></b>
+                                <em>更新至: <a href="/17513/25.html" target="_blank">第25话</a></em>
+                                <p>作者: ANI,GOMSI,Yum-Yu</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/17335" target="_blank" title="小姐讨厌拼命生活">小姐讨厌拼命生活</a></b>
+                                <em>更新至: <a href="/17335/7.html" target="_blank">第7话</a></em>
+                                <p>作者: LICO</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/17048" target="_blank" title="因为不想被反派千金打脸，于是以王宫高薪职员为目标，本应如此的">因为不想被反派千金打脸，于是以王宫高薪职员为目标，本应如此的</a></b>
+                                <em>更新至: <a href="/17048/10.html" target="_blank">第9话</a></em>
+                                <p>作者: 小森薫</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/16909" target="_blank" title="追债恋人">追债恋人</a></b>
+                                <em>更新至: <a href="/16909/28.html" target="_blank">第28话</a></em>
+                                <p>作者: Kimsoondol,Kimso</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/15976" target="_blank" title="杀手的营业术">杀手的营业术</a></b>
+                                <em>更新至: <a href="/15976/23.html" target="_blank">第23话</a></em>
+                                <p>作者: 野宫有</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/15660" target="_blank" title="军团Legion">军团Legion</a></b>
+                                <em>更新至: <a href="/15660/10.html" target="_blank">第10话</a></em>
+                                <p>作者: 辻やもり</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/15568" target="_blank" title="我不再爱你了">我不再爱你了</a></b>
+                                <em>更新至: <a href="/15568/73.html" target="_blank">第73话</a></em>
+                                <p>作者: ???</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/15355" target="_blank" title="欺骗你的夜晚">欺骗你的夜晚</a></b>
+                                <em>更新至: <a href="/15355/46.html" target="_blank">第47话</a></em>
+                                <p>作者: Seulleung Comics</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/14583" target="_blank" title="唐门传">唐门传</a></b>
+                                <em>更新至: <a href="/14583/48.html" target="_blank">第49话</a></em>
+                                <p>作者: song</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/13185" target="_blank" title="反派男主的绝症乳母">反派男主的绝症乳母</a></b>
+                                <em>更新至: <a href="/13185/84.html" target="_blank">第84话</a></em>
+                                <p>作者: Lee Seorae</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                            <li>
+                                <b><a href="/9592" target="_blank" title="不完整的灰姑娘">不完整的灰姑娘</a></b>
+                                <em>更新至: <a href="/9592/107.html" target="_blank">后记</a></em>
+                                <p>作者: 꿀밤조림</p>
+                                <dfn>12-10</dfn>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="column is-3">
+                <div class="panel is-white is-new">
+                    <div class="panel-heading">
+                        <h2>新番漫画</h2>
+                    </div>
+                    <div class="panel-body">
+                        <div class="grid is-col-min-5 is-gap-2">
+                            <div class="cell comic-item">
+                                <a href="/17513" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17513.webp"></div>
+                                    <div class="name text-ignore">残缺姐妹</div>
+                                </a>
+                                <p class="chapter">第25话</p>
+                            </div>
+                            <div class="cell comic-item">
+                                <a href="/17512" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17512.webp"></div>
+                                    <div class="name text-ignore">臆想记</div>
+                                </a>
+                                <p class="chapter">第49话 未来保姆 （三）</p>
+                            </div>
+                            <div class="cell comic-item">
+                                <a href="/17511" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17511.webp"></div>
+                                    <div class="name text-ignore">好奇怪</div>
+                                </a>
+                                <p class="chapter">第125话 地下室 21</p>
+                            </div>
+                            <div class="cell comic-item">
+                                <a href="/17510" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17510.webp"></div>
+                                    <div class="name text-ignore">上野同学开发完毕</div>
+                                </a>
+                                <p class="chapter">第1卷</p>
+                            </div>
+                            <div class="cell comic-item">
+                                <a href="/17509" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17509.webp"></div>
+                                    <div class="name text-ignore">FLEHMEN</div>
+                                </a>
+                                <p class="chapter">全一卷</p>
+                            </div>
+                            <div class="cell comic-item">
+                                <a href="/17508" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17508.webp"></div>
+                                    <div class="name text-ignore">宝宝勇者斗恶龙</div>
+                                </a>
+                                <p class="chapter">第01话</p>
+                            </div>
+                            <div class="cell comic-item">
+                                <a href="/17507" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17507.webp"></div>
+                                    <div class="name text-ignore">恶役千金被聚集起来的结果～为了回到原来的世界，性格恶劣的大家以成为善人为目标～</div>
+                                </a>
+                                <p class="chapter">第01话</p>
+                            </div>
+                            <div class="cell comic-item">
+                                <a href="/17506" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17506.webp"></div>
+                                    <div class="name text-ignore">向星辰许愿</div>
+                                </a>
+                                <p class="chapter">短篇</p>
+                            </div>
+                            <div class="cell comic-item">
+                                <a href="/17505" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17505.webp"></div>
+                                    <div class="name text-ignore">蜘蛛格温：盛大首秀</div>
+                                </a>
+                                <p class="chapter">第02话</p>
+                            </div>
+                            <div class="cell comic-item">
+                                <a href="/17504" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17504.webp"></div>
+                                    <div class="name text-ignore">公司女孩</div>
+                                </a>
+                                <p class="chapter">机翻全一卷</p>
+                            </div>
+                            <div class="cell comic-item">
+                                <a href="/17503" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17503.webp"></div>
+                                    <div class="name text-ignore">优子铃作品集＆插画创作技巧 运用透明水彩描绘惹人怜爱的少女</div>
+                                </a>
+                                <p class="chapter">画集</p>
+                            </div>
+                            <div class="cell comic-item">
+                                <a href="/17502" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17502.webp"></div>
+                                    <div class="name text-ignore">和狼哥哥一起</div>
+                                </a>
+                                <p class="chapter">第01话</p>
+                            </div>
+                            <div class="cell comic-item">
+                                <a href="/17501" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17501.webp"></div>
+                                    <div class="name text-ignore">威利的游乐园前传</div>
+                                </a>
+                                <p class="chapter">第02卷</p>
+                            </div>
+                            <div class="cell comic-item">
+                                <a href="/17500" target="_blank">
+                                    <div class="image lazy" data-original="https://img.manhuayu88.com/cover/17500.webp"></div>
+                                    <div class="name text-ignore">蛍光流动东方同人系列</div>
+                                </a>
+                                <p class="chapter">01话黎明中的椛与久侘歌</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="block mt-5">
+            友情链接：
+            <a href="https://www.manhuayu88.com/" target="_blank">漫画鱼</a>
+        </div>
+    </div>
+</main>
+<footer class="footer">
+    <div class="content has-text-centered">
+<p>本站所有漫画均来源于网络，仅提供低品质漫画在线试看，禁止下载！如有侵犯到您的版权，请联系我们，确认之后立即删除。</p>
+<p>© 2024 漫画鱼 · <a href="/sitemap.xml">SITEMAP</a> · <a href="/dmca">DMCA</a> · <a href="/privacy">PRIVACY</a> · manhuayu.com@outlook.com</p>
+    </div>
+</footer>
+<script>var config = {index_url: '\/'};</script>
+<script src="/static/libs/jquery/3.6.4/jquery.min.js"></script>
+<script src="/static/libs/jquery_lazyload/1.9.7/jquery.lazyload.min.js"></script>
+<script src="/static/libs/layer/3.5.1/layer.min.js"></script>
+<script src="/static/js/cms-2.0.1.min.js?v=1.0.10"></script>
+<script src="/static/js/global.js?v=1.0.10"></script>
+</body>
+</html>

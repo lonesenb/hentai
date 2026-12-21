@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+	<meta name="format-detection" content="telephone=no" />
+	<meta charset="UTF-8">
+	<title>搜漫搜索首页</title>
+    <meta content="漫画搜索引擎,在线漫画搜索,日本漫画搜索" name="keywords" />
+    <meta content="搜漫连接了全网多个资源丰富的漫画源，为漫画爱好者提供最新最全的漫画资源搜索服务，带你享受一站式看遍全网漫画的极致体验。" name="Description" />
+	<link rel="stylesheet" type="text/css" href="./static/css/reset.css?202304241413">
+	<link rel="stylesheet" type="text/css" href="./static/css/styleMobile.css?202304241413">
+	<script type="text/javascript" src="./static/js/vue.min.js"></script>
+	<script type="text/javascript" src="./static/js/axios.min.js"></script>
+	<script type="text/javascript" src="./static/js/cookie.js"></script>
+</head>
+<body>
+	<div id="app" v-cloak class="page">
+		<div class="first-page" v-if="!key">
+			<!-- <div class="search-con">
+				<span @click="key=true;" class="search-con-btn">{{holderWords}}</span>
+			</div> -->
+
+			<div class="new-mask" v-if="menu">
+				<div class="new-panel">
+					<a href="javascript:void(0);" @click="menu=false;"><img src="/static/images/index-cross.png" class="new-top-cross"></a>
+
+					<a href="/developer.html" class="new-panel-item">開發者中心</a>
+					<a href="/static/doc/somanDevelop.docx" class="new-panel-item">對接文檔</a>
+				</div>
+			</div>
+
+			<div class="new-top">
+				<img src="/static/images/index-newlogo.png" class="new-top-logo">
+
+				<a href="javascript:void(0);" @click="menu=true;"><img src="/static/images/index-menu.png" class="new-top-menu"></a>
+
+				<div class="new-top-input" @click="key=true;setTimeout(function(){document.getElementById('myInput').focus();},500);">
+					<span class="new-top-input-btn">搜索</span>
+				</div>
+			</div>
+
+			<div class="rec-con">
+				<p class="rec-title">热门推荐</p>
+				<div class="rec-list">
+					<div class="rec-item" @click="goHot(item.Title)" v-for="item in hotKeys">
+						<img :src="item.PicUrl" class="rec-item-cover">
+						<p class="rec-item-title">{{item.Title}}</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="new-footer">
+		        <div class="container">
+		            <p class="new-footer-title">合作伙伴</p>
+		            <div class="new-footer-con">
+		                <a href="http://www.1kkk.com/" target="_blank"><img src="/static/images/soman-site-1.png" class="new-footer-item"></a>
+		                <a href="http://www.dm5.com/" target="_blank"><img src="/static/images/soman-site-2.png" class="new-footer-item"></a>
+		                <a href="http://www.ssoomm.com/" target="_blank"><img src="/static/images/soman-site-3.png" class="new-footer-item"></a>
+		                <a href="http://www.manben.com/" target="_blank"><img src="/static/images/soman-site-4.png" class="new-footer-item"></a>
+		                <a href="http://88sk.com/" target="_blank"><img src="/static/images/soman-site-5.png" class="new-footer-item"></a>
+		                <a href="http://tukucc.com/" target="_blank"><img src="/static/images/soman-site-6.png" class="new-footer-item"></a>
+		            </div>
+		            <p class="new-footer-bottom">Copyright ©2019 搜漫 版权所有</p>
+		            <p class="new-footer-bottom-2">我们一直致力于改善网站的可访问性<br/>如果您在访问网站时遇到困难<br/>也可访问地址：<a href="https://www.soman.com">https://www.soman.com</a></p>
+		        </div>
+		    </div>
+		</div>
+
+		<div class="search-page" v-show="key">
+			<div class="search-top-bar">
+				<form onsubmit="return false;" @keyup="keyCheck($event)" action="">
+				<input type="text" v-model="keyword" class="search-top-input" id="myInput">
+				</form>
+				<img class="top-bar-cross" v-if="keyword != ''" @click="keyword='';tips=[];" src="./static/images/top-bar-cross.png">
+				<span @click="key=false;" class="search-top-btn">取消</span>
+			</div>
+
+			<!-- <div class="new-list-top" v-if="!showDown">
+				<img src="./static/images/detail-top.png" class="new-list-top-img">
+				<a href="javascript:void(0);" @click="keyword='';tips=[];"><img src="./static/images/detail-search.png" class="new-list-top-search"></a>
+			</div>
+
+			<div class="new-result-tip" v-if="!showDown">
+				以下为“{{keyword}}”的相近搜索结果
+			</div> -->
+
+			<div class="downlist" v-if="showDown&&keyword!=''&&!noData">
+				<a href="javascript:void(0);" @click="goHot(item.Title)" class="downlist-item" v-for="item in tips">
+					<span class="downlist-item-con">
+						<span class="downlist-title" v-html="getKeyColorNow(item.Title)"></span>
+						<span class="downlist-right">{{item.LastPartName}}</span>
+					</span>
+				</a>
+			</div>
+
+			<div class="no-data" v-if="noData">
+				<p>很抱歉没有搜到相关漫画<br/>请重新输入漫画名称</p>
+			</div>
+
+			<div class="result-list" id="result-list" v-show="!showDown&&!noData">
+				<div @click="goDetail(getSourceNow(item), $event)" class="result-item" v-for="item in comics">
+					<div class="result-info">
+						<img :src="item.PicUrl?item.PicUrl:'static/images/mrtp.png'" :alt="item.Title" class="result-info-cover">
+						<p class="result-info-title" v-html="getKeyColor(item.Title)"></p>
+						<p class="result-info-tip">作者: {{item.Author}}</p>
+						<p class="result-info-tip"><span class="result-info-right-new">{{item.Status}}</span>| 更新至{{item.LastPartName}}</p>
+						<p class="result-info-tip" v-if="item.Tags.length>0"><span v-for="i in item.Tags">{{i.Name}}</span></p>
+						<p class="result-info-tip" v-if="item.Tags.length<=0">&nbsp;</p>
+						<div class="result-bottom">
+							<span class="result-bottom-left">来源</span>
+							<img src="static/images/left-border.png" class="result-bottom-left-border">
+							<div class="result-bottom-right">
+								<span class="result-bottom-item" :class="{active:index==-1}" v-for="(s,index) in item.Sources" @click="goDetail(s.SourceUrl, $event)">
+									<span class="result-bottom-icon-con">
+										<img :src="'static/images/'+(map[s.Source]!=undefined?map[s.Source]['img']:'detail-logo')+'.png'" class="result-bottom-icon">
+									</span>
+									<span class="result-bottom-title">{{ map[s.Source]!=undefined?map[s.Source]['title']:s.Source }}</span>
+
+									<img src="./static/images/result-bottom-1.png" v-if="s.SignType == 1" class="result-bottom-fast">
+
+									<img src="./static/images/detail-pay.png" v-if="s.SignType == 2" class="result-bottom-pay">
+
+									<img src="./static/images/fire-m.png" v-if="s.SignType == 3" class="result-bottom-fire">
+								</span>
+							</div>
+						</div>
+					</div>
+					
+				</div>
+				<img src="/static/images/loading.gif" class="loading" v-if="moreLock">
+			</div>
+
+			<div class="downlist" v-if="showDown&&keyword==''&&!noData">
+				<a href="javascript:void(0);" @click="goHot(item)" class="downlist-item" v-for="item in history">
+					<span class="downlist-item-con">
+						<span class="downlist-title">{{item}}</span>
+						<img src="/static/images/detail-history-logo.png" class="detail-history-logo">
+					</span>
+				</a>
+				<a href="javascript:void(0);" class="history-btn" @click="showDelete=true;" v-if="history.length>0">清空历史</a>
+			</div>
+			
+			<div class="win-mask" v-if="showDelete">
+				<div class="win-msg-con">
+					<p class="win-msg">不想在看看了吗？<br/>确认删除历史记录</p>
+					<a href="javascript:void(0);" class="win-msg-btn" @click="showDelete=false;">取消</a>
+					<a href="javascript:void(0);" class="win-msg-btn" @click="showDelete=false;delHistory();">删除</a>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script type="text/javascript">
+		var app = new Vue({
+		  el: '#app',
+		  data: {
+		  	map: {
+		  		'Mangabz': {
+		  			'img': 'bz',
+		  			'title': 'Mangabz'
+		  		},
+		  		'tengxun': {
+		  			'img': 'tx',
+		  			'title': '腾讯漫画'
+		  		},
+		  		'bilibili': {
+		  			'img': 'bilibili',
+		  			'title': '哔哩哔哩漫画'
+		  		},
+		  		'dmzj': {
+		  			'img': 'dmzj',
+		  			'title': '动漫之家'
+		  		},
+		  		'动漫屋': {
+		  			'img': 'dm5',
+		  			'title': '动漫屋'
+		  		},
+		  		'极速漫画': {
+		  			'img': '1kkk',
+		  			'title': '极速漫画'
+		  		},
+		  		'漫画人': {
+		  			'img': 'manhuaren',
+		  			'title': '漫画人'
+		  		}
+		  	},
+		  	key: false,
+		  	keyword: '',
+		    hotKeys: [],
+		    comics: [],
+		    pageindex: 1,
+		    hasMore: true,
+		    moreLock: true,
+		    showDown: true,
+		    tips:[],
+		    noData: false,
+		    showDelete: false,
+		    history: [],
+		    watchLock: false,
+		    holderWords: '',
+		    menu: false
+		  },
+		  watch: {
+		  	keyword: function(val){
+		  		this.keyword = val;
+		  		if(this.watchLock){
+					var now = this.keyword;
+		        	var that = this;
+			  		this.key = true;
+			  		this.showDown = true;
+			  		axios.get(location.protocol+'//api.soman.com/soman.ashx?action=getsomankeywordmatch2&keyword=' + this.keyword).then(function(res){
+			  			if(now == that.keyword){
+			  				that.tips = res.data;
+			  				that.noData = false;
+			  			}
+				  	});
+		  		}
+		  	}
+		  },
+		  methods: {
+		  	delHistory: function(){
+		  		delCookie('history');
+		  		this.history = [];
+		  	},
+		  	getRequest: function(key){
+				var url = location.search;
+				if(url.indexOf("?") != -1) {
+					var str = url.substr(1);
+					strs = str.split("&");
+					for(var i = 0; i < strs.length; i ++) {
+						if(strs[i].split("=")[0] == key){
+							return decodeURIComponent(strs[i].split("=")[1]);
+						}
+					}
+				}
+				if(key == 'pageindex'){
+					return '1';
+				}
+				else{
+					return '';
+				}
+			},
+			goDetail: function(url, event){
+				event.stopPropagation();
+				window.location.href = url;
+			},
+			doSearch: function(){
+				window.location.href = '/msearch.html?keyword=' + encodeURIComponent(this.keyword) + '&sitehost=' + this.getRequest('sitehost')
+			},
+			goHot: function(s){
+				window.location.href = '/msearch.html?keyword=' + encodeURIComponent(s) + '&sitehost=' + this.getRequest('sitehost')
+			},
+			menu: function() {
+				// var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+				var scrollTop = document.getElementById('result-list').scrollTop;
+          		var clientHeight = document.documentElement.clientHeight;
+          		var scrollHeight = document.getElementById('result-list').scrollHeight;
+
+          		console.log(scrollTop);
+          		console.log(scrollHeight);
+          		var that = this;
+          		if (scrollTop + clientHeight >= scrollHeight - 150 && this.hasMore && !this.moreLock) {
+          			this.moreLock = true;
+      				this.pageindex = this.pageindex+1;
+      				axios.get(location.protocol+'//api.soman.com/soman.ashx?action=getmobilesomancomics&pageindex='+this.pageindex+'&pagesize=20&keyword=' + this.getRequest('keyword')).then(function(res){
+      					if(res.data.Comics.length > 0){
+      						that.comics = that.comics.concat(res.data.Comics);
+      					}
+			  			else{
+			  				that.hasMore = false;
+			  			}
+			  			that.moreLock = false;
+				  	});
+            	}
+	      	},
+	      	getKeyColor: function(str){
+	      		var htmlStr = '';
+	      		for(var i=0;i<str.length;i++){
+	      			if(this.getRequest('keyword').indexOf(str[i]) != -1){
+	      				htmlStr += '<span>' + str[i] + '</span>';
+	      			}
+	      			else{
+	      				htmlStr += str[i];
+	      			}
+	      		}
+	      		htmlStr+='<span class="new-outsite">外站阅读</span>';
+	      		return htmlStr;
+	      	},
+	      	getKeyColorNow: function(str){
+	      		var htmlStr = '';
+	      		for(var i=0;i<str.length;i++){
+	      			if(this.keyword.indexOf(str[i]) != -1){
+	      				htmlStr += '<span>' + str[i] + '</span>';
+	      			}
+	      			else{
+	      				htmlStr += str[i];
+	      			}
+	      		}
+	      		return htmlStr;
+	      	},
+	      	getSourceNow: function(item){
+	      		return '/comic.html?comicname='+encodeURIComponent(item.Title)+'&source='+item.Sources[0].Source;
+	      		if(item.Sources[0].Source == '动漫屋' || item.Sources[0].Source == '极速漫画' || item.Sources[0].Source == '漫画人'){
+	      			for(var i=0;i<item.Sources.length;i++){
+		      			if(this.getRequest('sitehost').indexOf('dm5')!=-1 && item.Sources[i].Source == '动漫屋'){
+		      				return item.Sources[i].SourceUrl;
+		      			}
+		      			else if(this.getRequest('sitehost').indexOf('1kkk')!=-1 && item.Sources[i].Source == '极速漫画'){
+		      				return item.Sources[i].SourceUrl;
+		      			}
+		      			else if(this.getRequest('sitehost').indexOf('manhuaren')!=-1 && item.Sources[i].Source == '漫画人'){
+		      				return item.Sources[i].SourceUrl;
+		      			}
+		      		}
+	      		}
+	      		return item.Sources[0].SourceUrl;
+	      	},
+	      	keyCheck: function(event){
+	      		var e = event || window.event;
+		        if (e && e.keyCode === 13) {
+		            this.doSearch();
+		        }
+	      	}
+		  },
+		  beforeMount: function() {
+		  	var that = this;
+
+		  	if(getCookie('history')){
+		  		this.history = getCookie('history').split('|');
+		  	}
+
+	  		axios.get(location.protocol+'//api.soman.com/soman.ashx?action=getsomanhotkey').then(function(res){
+	  			that.holderWords = res.data[0].Title;
+	  			that.hotKeys = res.data;
+	  			that.moreLock = false;
+		  	});
+
+		  	if(this.getRequest('keyword') != ''){
+		  		this.keyword = this.getRequest('keyword');
+		  		this.key = true;
+		  		this.showDown = false;
+		  		if(this.history.indexOf(this.getRequest('keyword'))==-1){
+			  		this.history.push(this.getRequest('keyword'));
+			  		if(this.history.length>20){
+			  			this.history.shift();
+			  		}
+			  		setCookie('history', this.history.join('|'));
+		  		}
+		  		axios.get(location.protocol+'//api.soman.com/soman.ashx?action=getmobilesomancomics2&pageindex=1&pagesize=20&keyword=' + this.getRequest('keyword')).then(function(res){
+		  			if(res.data.Comics.length > 0){
+  						that.comics = that.comics.concat(res.data.Comics);
+  						that.noData = false;
+  					}
+		  			else{
+		  				that.noData = true;
+		  			}
+		  			that.moreLock = false;
+		  	
+		  			that.watchLock = true;
+		  			document.title = '全网搜索结果';
+			  	});
+		  	}
+		  	else{
+		  		this.watchLock = true;
+		  	}
+		  },
+		    mounted: function() {
+		        document.getElementById('result-list').addEventListener('scroll', this.menu);
+		    }
+		});
+	</script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZHT4WXEHWS"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+
+      gtag('config', 'G-ZHT4WXEHWS');
+    </script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"667a55cc2dab43e0ac1d16790df813c0","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+{
+  "generated": 12,
+  "written": [
+    "mhua5com",
+    "twmangacom",
+    "manhuaguicom",
+    "manhuaguicc",
+    "dm5com",
+    "dm9com",
+    "1kkkcom",
+    "mangabzcom",
+    "yymanhuacom",
+    "fumanhuacom",
+    "wnacgcom",
+    "twmanhuagui"
+  ],
+  "skipped": [
+    {
+      "key": "baozimhorg",
+      "why": "章节图由 /assets/runtime/chapter-decoder.js 加密，未实现解密器"
+    },
+    {
+      "key": "rawbakasite",
+      "why": "仓库已有同名插件 rawbakasite.js（kvs 模板），不覆盖"
+    },
+    {
+      "key": "manhuayucn",
+      "why": "SPA（Nuxt 客户端渲染，无服务端章节图）"
+    },
+    {
+      "key": "8comiccom",
+      "why": "页面无稳定 img 选择器（图源为 JS 注入），未做"
+    },
+    {
+      "key": "boylovecc",
+      "why": "SPA（Vue 模板渲染章节）"
+    },
+    {
+      "key": "kanmancom",
+      "why": "SPA（章节页由前端拼接）"
+    },
+    {
+      "key": "kuaikanmanhua",
+      "why": "SPA（Nuxt）"
+    },
+    {
+      "key": "acqqcom",
+      "why": "SPA（图片地址由加密 DATA 变量 + 客户端解密）"
+    },
+    {
+      "key": "bilibilicom",
+      "why": "SPA（登录态 + 签名接口）"
+    },
+    {
+      "key": "webtoonszh",
+      "why": "SPA（图片经 Canvas 分片，非 <img> 直链）"
+    },
+    {
+      "key": "dongmanmanhua",
+      "why": "SPA（同 webtoons）"
+    },
+    {
+      "key": "somancom",
+      "why": "SPA（无章节数据）"
+    },
+    {
+      "key": "mangacopy",
+      "why": "SPA（章节走 api/v3 签名接口）"
+    }
+  ],
+  "at": "2026-12-12T08:32:50.359Z"
+}

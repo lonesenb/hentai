@@ -1,0 +1,1407 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<title>漫畫更新日誌 - 無限動漫 - 最新熱門免費動畫漫畫分享觀看</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="keywords" http-equiv="keywords" content="新熱門連載漫畫,這裡擁有最新最熱門的無限動漫,一起分享下載,綫上觀看,在綫討論,感受動漫狂熱!" />
+<meta name="description" http-equiv="description" content="免費漫畫,線上漫畫,最新漫畫,熱門漫畫 - 無限動漫 8comic.com " />
+<link rel="stylesheet" href="/css/updates.css?v=20261110cats1">
+<script defer src="/js/updates.js?v=20261110cats1"></script>
+
+<script data-comic-theme-init="true">
+// 在樣式與外部腳本載入前選定主題，避免夜間模式先繪製白底。
+(function () {
+    var mode = '';
+    try { mode = localStorage.getItem('skinmode') || ''; } catch (ignore) {}
+    if (mode !== 'day' && mode !== 'night') {
+        mode = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'night' : 'day';
+        try { localStorage.setItem('skinmode', mode); } catch (ignore) {}
+    }
+    document.documentElement.setAttribute('data-comic-theme', mode);
+    document.documentElement.setAttribute('data-member-support-theme', mode);
+}());
+</script>
+<style id="comic-theme-base">
+html[data-comic-theme="night"],html[data-comic-theme="night"] body{background-color:#383838}
+html[data-comic-theme="day"],html[data-comic-theme="day"] body{background-color:#f6f6f6}
+</style>
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
+<link rel="preload" href="/css/fonts/materialdesignicons-webfont.woff2?v=2.0.46" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="stylesheet" href="/css/materialdesignicons.min.css?v=20261028font1">
+<link rel="stylesheet" type="text/css" href="/css/bs/bootstrap.min.css">
+<link rel="stylesheet" href="/css/global.css?v=20261112shelves3" />
+<script>
+(function () {
+    var mode = document.documentElement.getAttribute('data-comic-theme');
+    document.write('<link rel="stylesheet" type="text/css" id="skinmode" href="/css/' + (mode === 'night' ? 'nightmode.css' : 'daymode.css') + '">');
+}());
+</script>
+<script src="/js/bs/jquery.min.js"></script>
+<script src="/js/bs/alert.js"></script>
+<script src="/js/bs/bootstrap.min.js"></script>
+<script src="/js/bs/bootstrap.bundle.min.js"></script>
+<script src="/js/global.js?v=20261112shelves3"></script>
+<script src="/msg/xml.js?4422849188"></script>
+<link rel="stylesheet" href="/css/site-header.css?v=20261122-0001" />
+<script defer src="/js/site-header.js?v=20261120-0001"></script>
+<script>
+$(function () {$('[data-toggle="tooltip"]').tooltip()});
+$(function () {$('.tooltip-toggle').tooltip();});
+$(document).ready(function(){
+  $(".top-menus").each(function(index){
+		$(this).mouseover(function(){
+			$(".top-menus").removeClass("top-menu-over").addClass("top-menu-out");
+			$(this).removeClass("top-menu-out").addClass("top-menu-over");
+		});
+	
+	});
+});
+</script>
+</head>
+<body>
+
+<header class="cc-site-head" data-site-header>
+  <div class="cc-head-row">
+    <button type="button" class="cc-head-icon cc-head-menu" data-head-open="menu" aria-label="開啟分類選單" aria-haspopup="dialog"><i class="mdi mdi-menu" aria-hidden="true"></i></button>
+    <a class="cc-head-brand" href="/" aria-label="無限動漫首頁"><img src="/images/logo.png" alt="" width="138"><span>無限動漫</span></a>
+    <form class="cc-head-search" action="/search/" method="get" role="search">
+      <div class="cc-head-searchbox">
+        <button type="submit" class="cc-head-icon" aria-label="搜尋"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.8" cy="10.8" r="5.8"/><path d="m15 15 4.2 4.2"/></svg></button>
+        <input type="search" name="key" placeholder="搜尋作品" aria-label="搜尋動漫作品" autocomplete="off" required>
+        <button type="button" class="cc-head-icon" data-head-clear aria-label="清除搜尋" hidden><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg></button>
+        <button type="button" class="cc-head-icon cc-head-rank" data-head-open="rank" aria-label="熱門排行榜" aria-haspopup="dialog"><svg class="cc-head-bars" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.5 18v-6m6.5 6V6m6.5 12V9"/></svg></button>
+      </div>
+      <div class="cc-head-suggestions" hidden>
+        <div data-head-popular>
+          <div class="cc-head-login-picks" hidden><h2><i class="mdi mdi-lock-outline" aria-hidden="true"></i> 登入後觀看</h2><div data-head-locked class="cc-head-chips"></div></div>
+          <h2><svg class="cc-head-hotmark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21c-3 0-5.5-2.4-5.5-5.6 0-2.7 1.6-4.8 3.8-6.7-.1 2.2 1.3 2.6 1.3 2.6 1-1.6 1.7-4 1.4-7.3 3.1 2.2 5.4 6.6 5.4 10.1 0 4-2.7 6.9-6.4 6.9Z"/></svg>大家都在搜</h2>
+          <div data-head-hot class="cc-head-chips"></div>
+        </div>
+        <div data-head-matches hidden></div>
+        <p class="cc-head-status" data-head-search-status role="status" hidden></p>
+        <button type="submit" class="cc-head-all-results" data-head-all-results hidden>查看全部結果</button>
+      </div>
+    </form>
+    <button type="button" class="cc-head-icon cc-head-theme cc-head-theme-main" data-head-theme aria-label="切換日夜模式"><svg class="cc-head-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 15.3A8.6 8.6 0 0 1 8.7 3.8a8.7 8.7 0 1 0 11.5 11.5Z"/></svg><svg class="cc-head-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.7"/><path d="M12 3v1.4m0 15.2V21M3 12h1.4m15.2 0H21M5.6 5.6l1 1m10.8 10.8 1 1m0-12.8-1 1M6.6 17.4l-1 1"/></svg></button>
+    <a class="cc-head-account" data-head-login href="/member/login/"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19v-1.2c0-2.2 2.9-4 6.5-4s6.5 1.8 6.5 4V19"/></svg><span>登入</span></a>
+    <a class="cc-head-desktop cc-head-secondary" data-head-register href="/member/reg/">註冊</a>
+    <a class="cc-head-desktop cc-head-upgrade" data-head-upgrade href="/member/upgrade" aria-label="升級 VIP" title="升級 VIP" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3.5 7 4.7 3.6L12 5l3.8 5.6L20.5 7l-2 10h-13zM7 20h10"/></svg></a>
+    <a class="cc-head-account cc-head-bookmark" data-head-bookmark href="/bookmark/" aria-label="我的收藏" title="我的收藏" hidden><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 4.5h10v15l-5-3.4-5 3.4z"/></svg></a>
+    <a class="cc-head-desktop cc-head-secondary" data-head-member href="/member/" aria-label="會員中心" title="會員中心" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 19v-1.2c0-2.2 2.9-4 6.5-4s6.5 1.8 6.5 4V19"/></svg></a>
+  </div>
+  <dialog class="cc-head-dialog cc-head-drawer" data-head-dialog="menu" aria-label="網站分類">
+    <div class="cc-head-dialog-title"><h2 tabindex="-1" autofocus>網站分類</h2><div class="cc-head-dialog-actions"><a class="cc-head-icon" href="/" aria-label="返回首頁" title="返回首頁"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 11 9-7 9 7M5.5 10v9h13v-9M10 19v-5h4v5"/></svg></a><button type="button" class="cc-head-icon cc-head-theme" data-head-theme aria-label="切換日夜模式"><svg class="cc-head-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 15.3A8.6 8.6 0 0 1 8.7 3.8a8.7 8.7 0 1 0 11.5 11.5Z"/></svg><svg class="cc-head-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="3.7"/><path d="M12 3v1.4m0 15.2V21M3 12h1.4m15.2 0H21M5.6 5.6l1 1m10.8 10.8 1 1m0-12.8-1 1M6.6 17.4l-1 1"/></svg></button><button type="button" class="cc-head-icon" data-head-close aria-label="關閉分類"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div></div>
+    <div class="cc-head-scroll">
+      <nav aria-label="快速入口" class="cc-head-shortcuts">
+        <a href="/comic/">漫畫專區</a><a href="/anime/">動畫專區</a>
+        <a href="/comic/u-1.html">最新更新</a><a href="/rank/">熱門排行</a>
+        <a href="/comic/h-1.html">熱門連載</a><a href="/comic/n-1.html">新加漫畫</a>
+        <a href="/comic/b-1.html">經典懷舊</a><a href="/list/all_all_all/">動漫大全</a>
+      </nav>
+      <nav aria-label="漫畫分類" class="cc-head-tree">
+<ul class="first-nav">
+<li class="main-cat-css">
+<a href="/html/1">格鬥系列</a>
+<ul>
+
+<li>
+<a href="/comic/24-1.html">武鬥類</a>
+</li>
+
+<li>
+<a href="/comic/4-1.html">刀劍類</a>
+</li>
+
+<li>
+<a href="/comic/58-1.html">熱血類</a>
+</li>
+
+<li>
+<a href="/comic/65-1.html">戰國類</a>
+</li>
+
+<li>
+<a href="/comic/8-1.html">妖魔類</a>
+</li>
+
+<li>
+<a href="/comic/6-1.html">冒險類</a>
+</li>
+
+</ul>
+</li>
+</ul>
+
+<ul class="first-nav">
+<li class="main-cat-css">
+<a href="/html/2">競技系列</a>
+<ul>
+
+<li>
+<a href="/comic/33-1.html">足球類</a>
+</li>
+
+<li>
+<a href="/comic/34-1.html">籃球類</a>
+</li>
+
+<li>
+<a href="/comic/35-1.html">棒球類</a>
+</li>
+
+<li>
+<a href="/comic/36-1.html">網球類</a>
+</li>
+
+<li>
+<a href="/comic/37-1.html">搏擊類</a>
+</li>
+
+<li>
+<a href="/comic/38-1.html">棋牌類</a>
+</li>
+
+<li>
+<a href="/comic/39-1.html">賽車類</a>
+</li>
+
+<li>
+<a href="/comic/16-1.html">亨飪類</a>
+</li>
+
+<li>
+<a href="/comic/315-1.html">排球類</a>
+</li>
+
+<li>
+<a href="/comic/313-1.html">其他競技</a>
+</li>
+
+</ul>
+</li>
+</ul>
+
+<ul class="first-nav">
+<li class="main-cat-css">
+<a href="/html/11">少女系列</a>
+<ul>
+
+<li>
+<a href="/comic/15-1.html">少女幻想</a>
+</li>
+
+<li>
+<a href="/comic/42-1.html">少女職業</a>
+</li>
+
+<li>
+<a href="/comic/14-1.html">校園戀愛</a>
+</li>
+
+<li>
+<a href="/comic/43-1.html">成人戀愛</a>
+</li>
+
+<li>
+<a href="/comic/66-1.html">魔法少女</a>
+</li>
+
+<li>
+<a href="/comic/307-1.html">生活親情</a>
+</li>
+
+<li>
+<a href="/comic/309-1.html">性別轉換</a>
+</li>
+
+<li>
+<a href="/comic/412-1.html">同性愛戀</a>
+</li>
+
+<li>
+<a href="/comic/44-1.html">少女其他</a>
+</li>
+
+</ul>
+</li>
+</ul>
+
+<ul class="first-nav">
+<li class="main-cat-css">
+<a href="/html/12">青春系列</a>
+<ul>
+
+<li>
+<a href="/comic/46-1.html">同窗類</a>
+</li>
+
+<li>
+<a href="/comic/57-1.html">超能類</a>
+</li>
+
+<li>
+<a href="/comic/3-1.html">魔法類</a>
+</li>
+
+<li>
+<a href="/comic/63-1.html">超時代類</a>
+</li>
+
+<li>
+<a href="/comic/67-1.html">歷險類</a>
+</li>
+
+<li>
+<a href="/comic/26-1.html">校園類</a>
+</li>
+
+<li>
+<a href="/comic/45-1.html">生活類</a>
+</li>
+
+<li>
+<a href="/comic/308-1.html">偽娘類</a>
+</li>
+
+<li>
+<a href="/comic/392-1.html">懸疑類</a>
+</li>
+
+</ul>
+</li>
+</ul>
+
+<ul class="first-nav">
+<li class="main-cat-css">
+<a href="/html/13">休閑系列</a>
+<ul>
+
+<li>
+<a href="/comic/47-1.html">童真類</a>
+</li>
+
+<li>
+<a href="/comic/48-1.html">爆笑類</a>
+</li>
+
+<li>
+<a href="/comic/49-1.html">惡搞類</a>
+</li>
+
+<li>
+<a href="/comic/64-1.html">動物類</a>
+</li>
+
+</ul>
+</li>
+</ul>
+
+<ul class="first-nav">
+<li class="main-cat-css">
+<a href="/html/21">職業系列</a>
+<ul>
+
+<li>
+<a href="/comic/5-1.html">偵探類</a>
+</li>
+
+<li>
+<a href="/comic/51-1.html">警察類</a>
+</li>
+
+<li>
+<a href="/comic/52-1.html">醫生類</a>
+</li>
+
+<li>
+<a href="/comic/27-1.html">槍擊類</a>
+</li>
+
+<li>
+<a href="/comic/53-1.html">其他職業</a>
+</li>
+
+</ul>
+</li>
+</ul>
+
+<ul class="first-nav">
+<li class="main-cat-css">
+<a href="/html/22">科幻懸疑</a>
+<ul>
+
+<li>
+<a href="/comic/7-1.html">機械類</a>
+</li>
+
+<li>
+<a href="/comic/17-1.html">戰爭類</a>
+</li>
+
+<li>
+<a href="/comic/19-1.html">恐怖類</a>
+</li>
+
+<li>
+<a href="/comic/410-1.html">奇幻類</a>
+</li>
+
+<li>
+<a href="/comic/25-1.html">改造人類</a>
+</li>
+
+<li>
+<a href="/comic/18-1.html">短篇類</a>
+</li>
+
+</ul>
+</li>
+</ul>
+
+<ul class="first-nav">
+<li class="main-cat-css">
+<a href="/html/20">陸漫系列</a>
+<ul>
+
+<li>
+<a href="/comic/54-1.html">玄幻修仙</a>
+</li>
+
+<li>
+<a href="/comic/419-1.html">現代生活</a>
+</li>
+
+<li>
+<a href="/comic/9-1.html">港漫系列</a>
+</li>
+
+</ul>
+</li>
+</ul>
+</nav>
+      <nav aria-label="會員功能" class="cc-head-shortcuts">
+        <a href="/member/">會員中心</a><a href="/bookmark">我的收藏</a><a href="/member/logout" data-head-logout hidden>登出</a>
+      </nav>
+    </div>
+  </dialog>
+  <dialog class="cc-head-dialog cc-head-rank-dialog" data-head-dialog="rank" aria-label="熱門排行榜">
+    <div class="cc-head-dialog-title"><h2 tabindex="-1" autofocus>熱門排行榜</h2><button type="button" class="cc-head-icon" data-head-close aria-label="關閉排行榜"><svg class="" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m7 7 10 10M17 7 7 17"/></svg></button></div>
+    <div class="cc-head-rank-options" role="group" aria-label="榜單類型">
+      <button type="button" data-rank-kind="SearchCount" aria-pressed="true">搜尋榜</button>
+      <button type="button" data-rank-kind="ClickWeek" aria-pressed="false">週榜</button>
+      <button type="button" data-rank-kind="ClickMonth" aria-pressed="false">月榜</button>
+      <button type="button" data-rank-kind="Click" aria-pressed="false">總榜</button>
+    </div>
+    <div class="cc-head-scroll" data-head-rank-list aria-live="polite"></div>
+    <a class="cc-head-rank-footer" href="/rank/">完整排行榜 ›</a>
+  </dialog>
+</header>
+
+
+<div class="container p-2"> <!-- container 連結def頁面 -->
+
+
+
+<div class="index-top-menu top-menu mb-5 d-none d-lg-block" style="position: relative;z-index: 2;"> <!--pc top menu-->
+<ul class="d-flex align-items-center justify-content-around p-0 h-100">
+<li class="top-menus" onMouse-Over="this.className='top-menu-over'" onMouse-Out="this.className='top-menu-out'">
+<a href="/">首頁</a>
+<div class="top-submenu">
+<ul><li><a href="/comic/">漫畫專區</a></li><li><a href="/anime/">動畫專區</a></li><li><a href="/comic/u-1.html">最新更新</a></li><li><a href="/rank/">熱門排行</a></li></ul></div>
+</li>
+
+<li class="top-menus top-menu-out">
+<a href="/html/1">格鬥系列</a>
+<div class="top-submenu">
+<ul>
+
+<li>
+<a href="/comic/24-1.html">武鬥類</a>
+</li>
+
+<li>
+<a href="/comic/4-1.html">刀劍類</a>
+</li>
+
+<li>
+<a href="/comic/58-1.html">熱血類</a>
+</li>
+
+<li>
+<a href="/comic/65-1.html">戰國類</a>
+</li>
+
+<li>
+<a href="/comic/8-1.html">妖魔類</a>
+</li>
+
+<li>
+<a href="/comic/6-1.html">冒險類</a>
+</li>
+
+</ul>
+</div>
+
+<li class="top-menus top-menu-out">
+<a href="/html/2">競技系列</a>
+<div class="top-submenu">
+<ul>
+
+<li>
+<a href="/comic/33-1.html">足球類</a>
+</li>
+
+<li>
+<a href="/comic/34-1.html">籃球類</a>
+</li>
+
+<li>
+<a href="/comic/35-1.html">棒球類</a>
+</li>
+
+<li>
+<a href="/comic/36-1.html">網球類</a>
+</li>
+
+<li>
+<a href="/comic/37-1.html">搏擊類</a>
+</li>
+
+<li>
+<a href="/comic/38-1.html">棋牌類</a>
+</li>
+
+<li>
+<a href="/comic/39-1.html">賽車類</a>
+</li>
+
+<li>
+<a href="/comic/16-1.html">亨飪類</a>
+</li>
+
+<li>
+<a href="/comic/315-1.html">排球類</a>
+</li>
+
+<li>
+<a href="/comic/313-1.html">其他競技</a>
+</li>
+
+</ul>
+</div>
+
+<li class="top-menus top-menu-out">
+<a href="/html/11">少女系列</a>
+<div class="top-submenu">
+<ul>
+
+<li>
+<a href="/comic/15-1.html">少女幻想</a>
+</li>
+
+<li>
+<a href="/comic/42-1.html">少女職業</a>
+</li>
+
+<li>
+<a href="/comic/14-1.html">校園戀愛</a>
+</li>
+
+<li>
+<a href="/comic/43-1.html">成人戀愛</a>
+</li>
+
+<li>
+<a href="/comic/66-1.html">魔法少女</a>
+</li>
+
+<li>
+<a href="/comic/307-1.html">生活親情</a>
+</li>
+
+<li>
+<a href="/comic/309-1.html">性別轉換</a>
+</li>
+
+<li>
+<a href="/comic/412-1.html">同性愛戀</a>
+</li>
+
+<li>
+<a href="/comic/44-1.html">少女其他</a>
+</li>
+
+</ul>
+</div>
+
+<li class="top-menus top-menu-out">
+<a href="/html/12">青春系列</a>
+<div class="top-submenu">
+<ul>
+
+<li>
+<a href="/comic/46-1.html">同窗類</a>
+</li>
+
+<li>
+<a href="/comic/57-1.html">超能類</a>
+</li>
+
+<li>
+<a href="/comic/3-1.html">魔法類</a>
+</li>
+
+<li>
+<a href="/comic/63-1.html">超時代類</a>
+</li>
+
+<li>
+<a href="/comic/67-1.html">歷險類</a>
+</li>
+
+<li>
+<a href="/comic/26-1.html">校園類</a>
+</li>
+
+<li>
+<a href="/comic/45-1.html">生活類</a>
+</li>
+
+<li>
+<a href="/comic/308-1.html">偽娘類</a>
+</li>
+
+<li>
+<a href="/comic/392-1.html">懸疑類</a>
+</li>
+
+</ul>
+</div>
+
+<li class="top-menus top-menu-out">
+<a href="/html/13">休閑系列</a>
+<div class="top-submenu">
+<ul>
+
+<li>
+<a href="/comic/47-1.html">童真類</a>
+</li>
+
+<li>
+<a href="/comic/48-1.html">爆笑類</a>
+</li>
+
+<li>
+<a href="/comic/49-1.html">惡搞類</a>
+</li>
+
+<li>
+<a href="/comic/64-1.html">動物類</a>
+</li>
+
+</ul>
+</div>
+
+<li class="top-menus top-menu-out">
+<a href="/html/21">職業系列</a>
+<div class="top-submenu">
+<ul>
+
+<li>
+<a href="/comic/5-1.html">偵探類</a>
+</li>
+
+<li>
+<a href="/comic/51-1.html">警察類</a>
+</li>
+
+<li>
+<a href="/comic/52-1.html">醫生類</a>
+</li>
+
+<li>
+<a href="/comic/27-1.html">槍擊類</a>
+</li>
+
+<li>
+<a href="/comic/53-1.html">其他職業</a>
+</li>
+
+</ul>
+</div>
+
+<li class="top-menus top-menu-out">
+<a href="/html/22">科幻懸疑</a>
+<div class="top-submenu">
+<ul>
+
+<li>
+<a href="/comic/7-1.html">機械類</a>
+</li>
+
+<li>
+<a href="/comic/17-1.html">戰爭類</a>
+</li>
+
+<li>
+<a href="/comic/19-1.html">恐怖類</a>
+</li>
+
+<li>
+<a href="/comic/410-1.html">奇幻類</a>
+</li>
+
+<li>
+<a href="/comic/25-1.html">改造人類</a>
+</li>
+
+<li>
+<a href="/comic/18-1.html">短篇類</a>
+</li>
+
+</ul>
+</div>
+
+<li class="top-menus top-menu-out">
+<a href="/html/20">陸漫系列</a>
+<div class="top-submenu">
+<ul>
+
+<li>
+<a href="/comic/54-1.html">玄幻修仙</a>
+</li>
+
+<li>
+<a href="/comic/419-1.html">現代生活</a>
+</li>
+
+<li>
+<a href="/comic/9-1.html">港漫系列</a>
+</li>
+
+</ul>
+</div>
+
+
+<li><a href="//www.mybook101.com" class="top-menus-booklink" target="_top">無限小說</a></li>
+<li><a href="//www.8novel.com" class="top-menus-booklink" target="_top">輕の小說</a></li>
+<li><a class="main-menu-btn p-2" href="/list/all_all_all/">動漫大全</a></li>
+</ul>
+</div> <!--pc top menu-->
+
+<script src="/msg/msg.js"></script>
+<script>
+function viewmode() {
+    var skin = document.getElementById("skinmode");
+    var root = document.documentElement;
+    var mode = root.getAttribute("data-comic-theme") === "night" ? "day" : "night";
+    try { localStorage.setItem("skinmode", mode); } catch (ignore) {}
+    if (skin) skin.href = "/css/" + mode + "mode.css";
+    root.setAttribute("data-comic-theme", mode);
+    root.setAttribute("data-member-support-theme", mode);
+    var frame = document.getElementById("ifr");
+    if (!frame) return;
+    frame.src = "https://www.comicabc.com/include/mode.html?mode=" + mode;
+    setTimeout(function () {
+        if (root.getAttribute("data-comic-theme") === mode) frame.src = "https://v.comicabc.com/include/mode.html?mode=" + mode;
+    }, 1000);
+}
+$(document).ready(function(){
+  $(".showbarcode").mouseenter(function(){
+    $(".barcodediv").css("display","block");
+  });
+  $(".showbarcode").mouseleave(function(){
+    $(".barcodediv").css("display","none");
+  });
+});
+
+$(document).ready(function(){
+  $(".showsetting").mouseenter(function(){
+    $(".settingdiv").css("display","flex");
+  });
+  $(".showsetting").mouseleave(function(){
+    $(".settingdiv").css("display","none");
+  });
+});
+
+var scrolltotop={
+	setting:{
+		startline:100, //起始行
+		scrollto:0, //滚动到指定位置
+		scrollduration:400, //滚动过渡时间
+		fadeduration:[500,100] //淡出淡现消失
+	},
+	controlHTML:'<span class="mdi mdi-arrow-up-drop-circle top-bt"></span>', //返回顶部按钮
+	controlattrs:{offsetx:15,offsety:260},//返回按钮固定位置
+	anchorkeyword:"#top",
+	state:{
+		isvisible:false,
+		shouldvisible:false
+	},scrollup:function(){
+		if(!this.cssfixedsupport){
+			this.$control.css({opacity:0});
+		}
+		var dest=isNaN(this.setting.scrollto)?this.setting.scrollto:parseInt(this.setting.scrollto);
+		if(typeof dest=="string"&&jQuery("#"+dest).length==1){
+			dest=jQuery("#"+dest).offset().top;
+		}else{
+			dest=0;
+		}
+		this.$body.animate({scrollTop:dest},this.setting.scrollduration);
+	},keepfixed:function(){
+		var $window=jQuery(window);
+		var controlx=$window.scrollLeft()+$window.width()-this.$control.width()-this.controlattrs.offsetx;
+		var controly=$window.scrollTop()+$window.height()-this.$control.height()-this.controlattrs.offsety;
+		this.$control.css({left:controlx+"px",top:controly+"px"});
+	},togglecontrol:function(){
+		var scrolltop=jQuery(window).scrollTop();
+		if(!this.cssfixedsupport){
+			this.keepfixed();
+		}
+		this.state.shouldvisible=(scrolltop>=this.setting.startline)?true:false;
+		if(this.state.shouldvisible&&!this.state.isvisible){
+			this.$control.stop().animate({opacity:1},this.setting.fadeduration[0]);
+			this.state.isvisible=true;
+		}else{
+			if(this.state.shouldvisible==false&&this.state.isvisible){
+				this.$control.stop().animate({opacity:0},this.setting.fadeduration[1]);
+				this.state.isvisible=false;
+			}
+		}
+	},init:function(){
+		jQuery(document).ready(function($){
+			var mainobj=scrolltotop;
+			var iebrws=document.all;
+			mainobj.cssfixedsupport=!iebrws||iebrws&&document.compatMode=="CSS1Compat"&&window.XMLHttpRequest;
+			mainobj.$body=(window.opera)?(document.compatMode=="CSS1Compat"?$("html"):$("body")):$("html,body");
+			mainobj.$control=$('<div id="gototopbtn" >'+mainobj.controlHTML+"</div>").css({position:mainobj.cssfixedsupport?"fixed":"absolute",bottom:mainobj.controlattrs.offsety,right:mainobj.controlattrs.offsetx,opacity:0,cursor:"pointer"}).attr({title:"頂部"}).click(function(){mainobj.scrollup();return false;}).appendTo("body");if(document.all&&!window.XMLHttpRequest&&mainobj.$control.text()!=""){mainobj.$control.css({width:mainobj.$control.width()});}mainobj.togglecontrol();
+			$('a[href="'+mainobj.anchorkeyword+'"]').click(function(){mainobj.scrollup();return false;});
+			$(window).bind("scroll resize",function(e){mainobj.togglecontrol();});
+		});
+	}
+};
+scrolltotop.init();
+</script>
+
+
+<main class="comic-updates" data-update-version="1" data-update-scope="comic">
+<header class="cu-header">
+<div class="cu-heading"><h1>最新更新</h1></div>
+<nav class="cu-tabs" aria-label="更新類型">
+<a href="/comic/u-1.html" aria-current="page"><span class="mdi mdi-book-open-page-variant" aria-hidden="true"></span>漫畫</a>
+<a href="/anime/u-1.html"><span class="mdi mdi-play-circle-outline" aria-hidden="true"></span>動畫</a>
+</nav>
+</header>
+
+<noscript><style>.comic-updates img[data-cc-src]{display:none!important}</style></noscript>
+<div class="cu-grid" data-update-list>
+
+<article class="cu-card" data-update-id="368438">
+<a class="cu-cover" href="/html/24547.html" title="稀裡糊塗異世重生">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/24547.jpg" alt="稀裡糊塗異世重生" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/24547.jpg" alt="稀裡糊塗異世重生"></noscript>
+<span class="cu-range" title="漫畫 76-77">漫畫 76-77</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/24547.html" title="稀裡糊塗異世重生">稀裡糊塗異世重生</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368439">
+<a class="cu-cover" href="/html/16856.html" title="從領民0人開始的邊境領主生活">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/16856.jpg" alt="從領民0人開始的邊境領主生活" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/16856.jpg" alt="從領民0人開始的邊境領主生活"></noscript>
+<span class="cu-range" title="漫畫 74">漫畫 74</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/16856.html" title="從領民0人開始的邊境領主生活">從領民0人開始的邊境領主生活</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368440">
+<a class="cu-cover" href="/html/19976.html" title="後宮開在離婚時">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/19976.jpg" alt="後宮開在離婚時" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/19976.jpg" alt="後宮開在離婚時"></noscript>
+<span class="cu-range" title="漫畫 209">漫畫 209</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/19976.html" title="後宮開在離婚時">後宮開在離婚時</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368441">
+<a class="cu-cover" href="/html/21307.html" title="完成復仇者的人生二周目異世界譚">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/21307.jpg" alt="完成復仇者的人生二周目異世界譚" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/21307.jpg" alt="完成復仇者的人生二周目異世界譚"></noscript>
+<span class="cu-range" title="漫畫 22">漫畫 22</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/21307.html" title="完成復仇者的人生二周目異世界譚">完成復仇者的人生二周目異世界譚</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368442">
+<a class="cu-cover" href="/html/17382.html" title="女高中生的虛度日常">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/17382.jpg" alt="女高中生的虛度日常" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/17382.jpg" alt="女高中生的虛度日常"></noscript>
+<span class="cu-range" title="漫畫 126">漫畫 126</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/17382.html" title="女高中生的虛度日常">女高中生的虛度日常</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368443">
+<a class="cu-cover" href="/html/21697.html" title="三流反派的學院生存記">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/21697.jpg" alt="三流反派的學院生存記" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/21697.jpg" alt="三流反派的學院生存記"></noscript>
+<span class="cu-range" title="漫畫 136">漫畫 136</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/21697.html" title="三流反派的學院生存記">三流反派的學院生存記</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368431">
+<a class="cu-cover" href="/html/29634.html" title="魔王寵孫物語">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/29634.jpg" alt="魔王寵孫物語" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/29634.jpg" alt="魔王寵孫物語"></noscript>
+<span class="cu-range" title="漫畫 11">漫畫 11</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/29634.html" title="魔王寵孫物語">魔王寵孫物語</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368432">
+<a class="cu-cover" href="/html/10977.html" title="輪回的花瓣">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/10977.jpg" alt="輪回的花瓣" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/10977.jpg" alt="輪回的花瓣"></noscript>
+<span class="cu-range" title="漫畫 130">漫畫 130</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/10977.html" title="輪回的花瓣">輪回的花瓣</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368433">
+<a class="cu-cover" href="/html/23095.html" title="賽馬娘:星光綻放">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/23095.jpg" alt="賽馬娘:星光綻放" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/23095.jpg" alt="賽馬娘:星光綻放"></noscript>
+<span class="cu-range" title="漫畫 71">漫畫 71</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/23095.html" title="賽馬娘:星光綻放">賽馬娘:星光綻放</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368434">
+<a class="cu-cover" href="/html/23552.html" title="男女比1:39的平行世界">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/23552.jpg" alt="男女比1:39的平行世界" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/23552.jpg" alt="男女比1:39的平行世界"></noscript>
+<span class="cu-range" title="漫畫 306-308">漫畫 306-308</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/23552.html" title="男女比1:39的平行世界">男女比1:39的平行世界</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368435">
+<a class="cu-cover" href="/html/28145.html" title="玻璃工房的鍊金術師">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/28145.jpg" alt="玻璃工房的鍊金術師" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/28145.jpg" alt="玻璃工房的鍊金術師"></noscript>
+<span class="cu-range" title="漫畫 13">漫畫 13</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/28145.html" title="玻璃工房的鍊金術師">玻璃工房的鍊金術師</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368436">
+<a class="cu-cover" href="/html/8064.html" title="人馬小姐不迷茫">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/8064.jpg" alt="人馬小姐不迷茫" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/8064.jpg" alt="人馬小姐不迷茫"></noscript>
+<span class="cu-range" title="漫畫 216">漫畫 216</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/8064.html" title="人馬小姐不迷茫">人馬小姐不迷茫</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368437">
+<a class="cu-cover" href="/html/28317.html" title="漫畫家(笑)今天的下酒菜">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/28317.jpg" alt="漫畫家(笑)今天的下酒菜" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/28317.jpg" alt="漫畫家(笑)今天的下酒菜"></noscript>
+<span class="cu-range" title="漫畫 5">漫畫 5</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/28317.html" title="漫畫家(笑)今天的下酒菜">漫畫家(笑)今天的下酒菜</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368411">
+<a class="cu-cover" href="/html/31677.html" title="養成了偏執男二">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/31677.jpg" alt="養成了偏執男二" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/31677.jpg" alt="養成了偏執男二"></noscript>
+<span class="cu-range" title="漫畫 122-125">漫畫 122-125</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/31677.html" title="養成了偏執男二">養成了偏執男二</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368412">
+<a class="cu-cover" href="/html/31462.html" title="這一世,我定會活到最後!">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/31462.jpg" alt="這一世,我定會活到最後!" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/31462.jpg" alt="這一世,我定會活到最後!"></noscript>
+<span class="cu-range" title="漫畫 15">漫畫 15</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/31462.html" title="這一世,我定會活到最後!">這一世,我定會活到最後!</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368413">
+<a class="cu-cover" href="/html/18400.html" title="科學存在的人外娘觀察日記">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/18400.jpg" alt="科學存在的人外娘觀察日記" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/18400.jpg" alt="科學存在的人外娘觀察日記"></noscript>
+<span class="cu-range" title="漫畫 91">漫畫 91</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/18400.html" title="科學存在的人外娘觀察日記">科學存在的人外娘觀察日記</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368414">
+<a class="cu-cover" href="/html/16228.html" title="無良公會">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/16228.jpg" alt="無良公會" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/16228.jpg" alt="無良公會"></noscript>
+<span class="cu-range" title="漫畫 114">漫畫 114</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/16228.html" title="無良公會">無良公會</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368415">
+<a class="cu-cover" href="/html/17001.html" title="渴望復仇的最強勇者 以黑暗之力所向披靡">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/17001.jpg" alt="渴望復仇的最強勇者 以黑暗之力所向披靡" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/17001.jpg" alt="渴望復仇的最強勇者 以黑暗之力所向披靡"></noscript>
+<span class="cu-range" title="漫畫 109">漫畫 109</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/17001.html" title="渴望復仇的最強勇者 以黑暗之力所向披靡">渴望復仇的最強勇者 以黑暗之力所向披靡</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368416">
+<a class="cu-cover" href="/html/20146.html" title="極樂街">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/20146.jpg" alt="極樂街" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/20146.jpg" alt="極樂街"></noscript>
+<span class="cu-range" title="漫畫 40">漫畫 40</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/20146.html" title="極樂街">極樂街</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368417">
+<a class="cu-cover" href="/html/14796.html" title="我立于百萬生命之上">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/14796.jpg" alt="我立于百萬生命之上" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/14796.jpg" alt="我立于百萬生命之上"></noscript>
+<span class="cu-range" title="漫畫 126">漫畫 126</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/14796.html" title="我立于百萬生命之上">我立于百萬生命之上</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368418">
+<a class="cu-cover" href="/html/28474.html" title="成了流氓大王子">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/28474.jpg" alt="成了流氓大王子" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/28474.jpg" alt="成了流氓大王子"></noscript>
+<span class="cu-range" title="漫畫 63-64">漫畫 63-64</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/28474.html" title="成了流氓大王子">成了流氓大王子</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368419">
+<a class="cu-cover" href="/html/20433.html" title="弱弱老師">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/20433.jpg" alt="弱弱老師" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/20433.jpg" alt="弱弱老師"></noscript>
+<span class="cu-range" title="漫畫 130-131">漫畫 130-131</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/20433.html" title="弱弱老師">弱弱老師</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368420">
+<a class="cu-cover" href="/html/17382.html" title="女高中生的虛度日常">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/17382.jpg" alt="女高中生的虛度日常" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/17382.jpg" alt="女高中生的虛度日常"></noscript>
+<span class="cu-range" title="漫畫 120-125">漫畫 120-125</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/17382.html" title="女高中生的虛度日常">女高中生的虛度日常</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368421">
+<a class="cu-cover" href="/html/31623.html" title="夜晚盡頭相見">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/31623.jpg" alt="夜晚盡頭相見" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/31623.jpg" alt="夜晚盡頭相見"></noscript>
+<span class="cu-range" title="漫畫 13">漫畫 13</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/31623.html" title="夜晚盡頭相見">夜晚盡頭相見</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368422">
+<a class="cu-cover" href="/html/22147.html" title="BLADE ＆ BASTARD">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/22147.jpg" alt="BLADE ＆ BASTARD" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/22147.jpg" alt="BLADE ＆ BASTARD"></noscript>
+<span class="cu-range" title="漫畫 22">漫畫 22</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/22147.html" title="BLADE ＆ BASTARD">BLADE ＆ BASTARD</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368423">
+<a class="cu-cover" href="/html/29525.html" title="腦洞少女上原同學初戀中">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/29525.jpg" alt="腦洞少女上原同學初戀中" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/29525.jpg" alt="腦洞少女上原同學初戀中"></noscript>
+<span class="cu-range" title="漫畫 7">漫畫 7</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/29525.html" title="腦洞少女上原同學初戀中">腦洞少女上原同學初戀中</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368424">
+<a class="cu-cover" href="/html/29416.html" title="欺妻復妻欺">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/29416.jpg" alt="欺妻復妻欺" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/29416.jpg" alt="欺妻復妻欺"></noscript>
+<span class="cu-range" title="漫畫 17">漫畫 17</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/29416.html" title="欺妻復妻欺">欺妻復妻欺</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368425">
+<a class="cu-cover" href="/html/31549.html" title="拜田同學想看我的窩囊相">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/31549.jpg" alt="拜田同學想看我的窩囊相" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/31549.jpg" alt="拜田同學想看我的窩囊相"></noscript>
+<span class="cu-range" title="漫畫 8">漫畫 8</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/31549.html" title="拜田同學想看我的窩囊相">拜田同學想看我的窩囊相</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368426">
+<a class="cu-cover" href="/html/27807.html" title="快住手!不然我就要喜歡上你了啊">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/27807.jpg" alt="快住手!不然我就要喜歡上你了啊" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/27807.jpg" alt="快住手!不然我就要喜歡上你了啊"></noscript>
+<span class="cu-range" title="漫畫 75">漫畫 75</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/27807.html" title="快住手!不然我就要喜歡上你了啊">快住手!不然我就要喜歡上你了啊</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368427">
+<a class="cu-cover" href="/html/20044.html" title="帝乃三姐妹原來很好搞定">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/20044.jpg" alt="帝乃三姐妹原來很好搞定" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/20044.jpg" alt="帝乃三姐妹原來很好搞定"></noscript>
+<span class="cu-range" title="漫畫 208-210">漫畫 208-210</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/20044.html" title="帝乃三姐妹原來很好搞定">帝乃三姐妹原來很好搞定</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368428">
+<a class="cu-cover" href="/html/26999.html" title="在意的來見同學(新連載)">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/26999.jpg" alt="在意的來見同學(新連載)" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/26999.jpg" alt="在意的來見同學(新連載)"></noscript>
+<span class="cu-range" title="漫畫 28-34">漫畫 28-34</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/26999.html" title="在意的來見同學(新連載)">在意的來見同學(新連載)</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368429">
+<a class="cu-cover" href="/html/28371.html" title="關于件的那件事">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/28371.jpg" alt="關于件的那件事" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/28371.jpg" alt="關于件的那件事"></noscript>
+<span class="cu-range" title="漫畫 11">漫畫 11</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/28371.html" title="關于件的那件事">關于件的那件事</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368430">
+<a class="cu-cover" href="/html/26693.html" title="與被封印了3000年的邪龍成為了朋友">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/26693.jpg" alt="與被封印了3000年的邪龍成為了朋友" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/26693.jpg" alt="與被封印了3000年的邪龍成為了朋友"></noscript>
+<span class="cu-range" title="漫畫 10">漫畫 10</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/26693.html" title="與被封印了3000年的邪龍成為了朋友">與被封印了3000年的邪龍成為了朋友</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368410">
+<a class="cu-cover" href="/html/14581.html" title="長騎美眉">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/14581.jpg" alt="長騎美眉" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/14581.jpg" alt="長騎美眉"></noscript>
+<span class="cu-range" title="漫畫 5-16">漫畫 5-16</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/14581.html" title="長騎美眉">長騎美眉</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368397">
+<a class="cu-cover" href="/html/27211.html" title="魔王大人,大豐收!">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/27211.jpg" alt="魔王大人,大豐收!" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/27211.jpg" alt="魔王大人,大豐收!"></noscript>
+<span class="cu-range" title="漫畫 69">漫畫 69</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/27211.html" title="魔王大人,大豐收!">魔王大人,大豐收!</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368398">
+<a class="cu-cover" href="/html/29758.html" title="魔獸獵人的生存法則">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/29758.jpg" alt="魔獸獵人的生存法則" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/29758.jpg" alt="魔獸獵人的生存法則"></noscript>
+<span class="cu-range" title="漫畫 32">漫畫 32</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/29758.html" title="魔獸獵人的生存法則">魔獸獵人的生存法則</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368399">
+<a class="cu-cover" href="/html/30840.html" title="錯愛">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/30840.jpg" alt="錯愛" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/30840.jpg" alt="錯愛"></noscript>
+<span class="cu-range" title="漫畫 57">漫畫 57</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/30840.html" title="錯愛">錯愛</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368400">
+<a class="cu-cover" href="/html/29757.html" title="請拯救我">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/29757.jpg" alt="請拯救我" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/29757.jpg" alt="請拯救我"></noscript>
+<span class="cu-range" title="漫畫 49">漫畫 49</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/29757.html" title="請拯救我">請拯救我</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368401">
+<a class="cu-cover" href="/html/29761.html" title="被誤認為S級的異世界獵人">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/29761.jpg" alt="被誤認為S級的異世界獵人" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/29761.jpg" alt="被誤認為S級的異世界獵人"></noscript>
+<span class="cu-range" title="漫畫 45">漫畫 45</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/29761.html" title="被誤認為S級的異世界獵人">被誤認為S級的異世界獵人</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368402">
+<a class="cu-cover" href="/html/23874.html" title="穿越成為大勢偶像忙內團員">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/23874.jpg" alt="穿越成為大勢偶像忙內團員" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/23874.jpg" alt="穿越成為大勢偶像忙內團員"></noscript>
+<span class="cu-range" title="漫畫 95">漫畫 95</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/23874.html" title="穿越成為大勢偶像忙內團員">穿越成為大勢偶像忙內團員</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368403">
+<a class="cu-cover" href="/html/23876.html" title="異世界打工仔">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/23876.jpg" alt="異世界打工仔" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/23876.jpg" alt="異世界打工仔"></noscript>
+<span class="cu-range" title="漫畫 115">漫畫 115</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/23876.html" title="異世界打工仔">異世界打工仔</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368404">
+<a class="cu-cover" href="/html/25682.html" title="瑟琳娜">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/25682.jpg" alt="瑟琳娜" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/25682.jpg" alt="瑟琳娜"></noscript>
+<span class="cu-range" title="漫畫 147">漫畫 147</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/25682.html" title="瑟琳娜">瑟琳娜</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368405">
+<a class="cu-cover" href="/html/31254.html" title="殺人魔訪談">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/31254.jpg" alt="殺人魔訪談" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/31254.jpg" alt="殺人魔訪談"></noscript>
+<span class="cu-range" title="漫畫 17">漫畫 17</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/31254.html" title="殺人魔訪談">殺人魔訪談</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368406">
+<a class="cu-cover" href="/html/29963.html" title="我的女兒是滅世大魔王">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/29963.jpg" alt="我的女兒是滅世大魔王" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/29963.jpg" alt="我的女兒是滅世大魔王"></noscript>
+<span class="cu-range" title="漫畫 21">漫畫 21</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/29963.html" title="我的女兒是滅世大魔王">我的女兒是滅世大魔王</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368407">
+<a class="cu-cover" href="/html/23867.html" title="我的專屬高塔攻略">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/23867.jpg" alt="我的專屬高塔攻略" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/23867.jpg" alt="我的專屬高塔攻略"></noscript>
+<span class="cu-range" title="漫畫 129">漫畫 129</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/23867.html" title="我的專屬高塔攻略">我的專屬高塔攻略</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368408">
+<a class="cu-cover" href="/html/23916.html" title="懶惰公子成長記">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/23916.jpg" alt="懶惰公子成長記" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/23916.jpg" alt="懶惰公子成長記"></noscript>
+<span class="cu-range" title="漫畫 153">漫畫 153</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/23916.html" title="懶惰公子成長記">懶惰公子成長記</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368409">
+<a class="cu-cover" href="/html/29962.html" title="一夜成為格鬥天才">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/29962.jpg" alt="一夜成為格鬥天才" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/29962.jpg" alt="一夜成為格鬥天才"></noscript>
+<span class="cu-range" title="漫畫 190">漫畫 190</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/29962.html" title="一夜成為格鬥天才">一夜成為格鬥天才</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+<article class="cu-card" data-update-id="368379">
+<a class="cu-cover" href="/html/29627.html" title="隱居公爵的家臣大叔,行俠仗義之旅中左擁右抱走起">
+<img src="https://www.8comic.com/images/cover-placeholder.jpg" data-cc-src="/pics/0/29627.jpg" alt="隱居公爵的家臣大叔,行俠仗義之旅中左擁右抱走起" decoding="async" style="width:100%;height:100%;aspect-ratio:3/4;object-fit:cover">
+<noscript><img src="/pics/0/29627.jpg" alt="隱居公爵的家臣大叔,行俠仗義之旅中左擁右抱走起"></noscript>
+<span class="cu-range" title="漫畫 9">漫畫 9</span>
+</a>
+<div class="cu-info">
+<a class="cu-title" href="/html/29627.html" title="隱居公爵的家臣大叔,行俠仗義之旅中左擁右抱走起">隱居公爵的家臣大叔,行俠仗義之旅中左擁右抱走起</a>
+<div class="cu-date"><span class="mdi mdi-clock-outline" aria-hidden="true"></span><time datetime="2026-12-12">2026-12-12</time></div>
+</div>
+</article>
+
+</div>
+<div class="cu-pager" data-update-pager>
+<div id="ctl00_pager">
+	<div class="pager text-center" ><ul><li><span class='mdi mdi-skip-backward'></span></li><li><span class='mdi mdi-skip-previous'></span></li><li  onclick="document.location.href='u-1.html'" >1</li><li  onclick="document.location.href='u-2.html'" ><font color="">2</font></li><li  onclick="document.location.href='u-3.html'" ><font color="">3</font></li><li><a href="u-2.html"><span class='mdi mdi-skip-next'></span></a></li><li><a href="u-10.html"><span class='mdi mdi-skip-forward'></span></a></li></ul></div>
+</div>
+</div>
+
+<div class="cu-loader" data-update-loader hidden aria-busy="false">
+<p class="cu-status" data-update-status role="status" aria-live="polite"></p>
+<button type="button" hidden>重新載入</button>
+</div>
+</main>
+
+</div> <!-- container 連結top-8頁面 -->
+<div class="py-2 bottom_div">
+<li>
+<a href="//www.8book.com" target="_top" >無限小說</a> | <a href="//www.8novel.com" target="_top" >輕の小說</a> | <a href=/member/terms.aspx >服務條款</a> | <a href="/member/help.aspx">使用幫助</a>
+</li>
+<li class="text_gray">
+8comic僅作為免費閱覽平臺，如涉及他方權益，請聯絡：<a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4a29252723293e2529252723290a22253e272b232664292527">[email&#160;protected]</a>
+</li>
+</div>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="//www.8comic.com/js/bottom.js?9882348341"></script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"d22f6665436b404eb541ac436f7b33f2","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
+
